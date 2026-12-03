@@ -30,7 +30,7 @@ SELIC_DEC = {2013: 0.10, 2014: 0.1175, 2015: 0.1425, 2016: 0.1375, 2017: 0.07, 2
              2020: 0.02, 2021: 0.0925, 2022: 0.1375, 2023: 0.1175, 2024: 0.1225, 2025: 0.15}
 YEARS = sorted(SELIC_DEC)
 OUT = Path("backtest_out/rolling")
-QUALITY_GATE = 60.0
+QUALITY_GATE = 0.0  # gate removed
 IMPROVED_WEIGHTS = {**config.STAGE_WEIGHTS, "quality": config.STAGE_WEIGHTS["quality"] + 0.05,
                     "price": config.STAGE_WEIGHTS["price"] - 0.05}
 
@@ -93,7 +93,7 @@ def improve(conn, ranking: pd.DataFrame, selic: float, ipca_last: float) -> pd.D
         q = s.get("score_quality")
         r.update({"total": s["total"], "score_quality": q,
                   "eligible": bool(r["eligible"]) and sane and "check" not in flags and "low coverage" not in flags
-                  and q is not None and q >= QUALITY_GATE})
+                  and (QUALITY_GATE <= 0 or (q is not None and q >= QUALITY_GATE))})
         rows.append(r)
     out = pd.DataFrame(rows)
     ok = out["eligible"] & out["total"].notna()
