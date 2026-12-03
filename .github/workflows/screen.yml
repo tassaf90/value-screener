@@ -12,7 +12,11 @@ on:
     - cron: "0 9 1 * *"   # full run on the 1st of every month, 09:00 UTC (06:00 Brasília)
 
 permissions:
-  contents: read
+  contents: write   # to publish results to the `results` branch
+
+defaults:
+  run:
+    shell: bash   # bash -eo pipefail, so `| tee` keeps failures
 
 jobs:
   screen:
@@ -29,15 +33,18 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - name: Install
+        run: |
+          mkdir -p logs output
+          pip install -r requirements.txt 2>&1 | tail -20 | tee -a logs/run.log
 
       - name: Tests
-        run: python -m pytest -q
+        run: python -m pytest -q 2>&1 | tee -a logs/run.log
 
       - name: Check the SEC contact secret
         run: |
           if [ -z "$SEC_USER_AGENT" ]; then
-            echo "::error::Add a repository secret named SEC_USER_AGENT (your name and email). See the README."
+            echo "::error::Add a repository secret named SEC_USER_AGENT (your name and email). See the README." | tee -a logs/run.log
             exit 1
           fi
 
@@ -56,27 +63,27 @@ jobs:
       - name: Ingest US (SEC EDGAR)
         run: |
           if [ "$MODE" = "quick" ]; then
-            python -m value_screener -v ingest-sec --tickers AAPL KO MSFT COST TXRH NVR GOOGL V MA ADBE
+            python -m value_screener -v ingest-sec --tickers AAPL KO MSFT COST TXRH NVR GOOGL V MA ADBE 2>&1 | tee -a logs/run.log
           else
-            python -m value_screener -v ingest-sec
+            python -m value_screener -v ingest-sec 2>&1 | tee -a logs/run.log
           fi
 
       - name: Ingest Brazil (CVM)
         run: |
           if [ "$MODE" = "quick" ]; then
-            python -m value_screener -v ingest-cvm --first-year 2015
+            python -m value_screener -v ingest-cvm --first-year 2015 2>&1 | tee -a logs/run.log
           else
-            python -m value_screener -v ingest-cvm
+            python -m value_screener -v ingest-cvm 2>&1 | tee -a logs/run.log
           fi
 
       - name: Prices and rates
-        run: python -m value_screener -v prices
+        run: python -m value_screener -v prices 2>&1 | tee -a logs/run.log
 
       - name: Rank
         run: |
-          python -m value_screener rank --out output --top 20
-          python -m value_screener rank --out output/brazil --top 20 --market BR
-          python -m value_screener rank --out output/us --top 20 --market US
+          python -m value_screener rank --out output --top 20 2>&1 | tee -a logs/run.log
+          python -m value_screener rank --out output/brazil --top 20 --market BR 2>&1 | tee -a logs/run.log
+          python -m value_screener rank --out output/us --top 20 --market US 2>&1 | tee -a logs/run.log
           {
             echo "## Combined"; cat output/top_*.md
             echo; echo "## Brazil"; cat output/brazil/top_*.md
@@ -89,6 +96,21 @@ jobs:
           name: value-screen-${{ env.MODE }}-${{ github.run_number }}
           path: |
             output/
+            logs/
             data/screener.db
           if-no-files-found: warn
           retention-days: 90
+
+      # Keep the latest reports and log on the `results` branch, readable without downloading artifacts.
+      - name: Publish results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/results && cp -r output logs /tmp/results/ 2>/dev/null || true
+          echo "run ${{ github.run_number }} (${{ env.MODE }}), ${{ job.status }}, $(date -u +%FT%TZ)" > /tmp/results/STATUS.txt
+          find /tmp/results -name '*.csv' -size +40M -delete
+          cd /tmp/results
+          git init -q -b results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Results of run ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" results
