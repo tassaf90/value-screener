@@ -264,6 +264,6 @@ def test_fcfe_and_fcf_to_ev():
     fcf3 = (df["ocf"] - df["capex"]).tail(3).mean()
     ev = 1820 + (150 - 200)
     assert m["fcf_yield"] == pytest.approx(fcf3 / ev)
-    # other outflows 40, net repayment 40
+    # other outflows 40, net borrowing -40
     assert m["fcfe_yield"] == pytest.approx((fcf3 - 40 - 40) / 1820)
-    assert metrics.fcfe_year({"ocf": 100, "capex": 10, "debt_repaid": 50, "debt_raised": 80, "fin_outflows": 55}) == 85
+    assert metrics.fcfe_year({"ocf": 100, "capex": 10, "debt_repaid": 50, "debt_raised": 80, "fin_outflows": 55}) == 115

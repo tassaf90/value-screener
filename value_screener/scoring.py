@@ -113,6 +113,8 @@ def build_ranking(conn) -> pd.DataFrame:
         suspicious = []
         if (m.get("fcf_yield") or 0) > 0.5:
             suspicious.append("FCF yield")
+        if (m.get("fcfe_yield") or 0) > 0.5:
+            suspicious.append("FCFE yield")
         if (m.get("earnings_yield") or 0) > 0.5:
             suspicious.append("EBIT/EV")
         if (m.get("roic_avg") or 0) > 1.0:

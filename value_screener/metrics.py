@@ -134,9 +134,8 @@ def dcf_equity_value(base_fcf, growth, rate, net_debt) -> float | None:
 
 
 def fcfe_year(r) -> float | None:
-    """Free cash flow to equity: FCF minus interest paid outside OCF, leases and other financing
-    outflows, minus debt repaid beyond new borrowing. Refinancing a loan is not an outflow, and new
-    debt never adds to FCFE (conservative)."""
+    """Standard free cash flow to equity: FCF minus interest paid outside OCF, leases and other
+    financing outflows, plus net borrowing (new debt minus debt repaid)."""
     fcf = _fcf(r)
     if fcf is None:
         return None
@@ -144,7 +143,7 @@ def fcfe_year(r) -> float | None:
     raised = r.get("debt_raised") if _ok(r.get("debt_raised")) else 0.0
     outflows = r.get("fin_outflows") if _ok(r.get("fin_outflows")) else repaid
     other = max(0.0, outflows - repaid)
-    return fcf - other - max(0.0, repaid - raised)
+    return fcf - other + (raised - repaid)
 
 
 def compute(df: pd.DataFrame, ctx: Context) -> dict:
