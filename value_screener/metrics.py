@@ -143,9 +143,7 @@ def fcfe_year(r) -> float | None:
     raised = r.get("debt_raised") if _ok(r.get("debt_raised")) else 0.0
     outflows = r.get("fin_outflows") if _ok(r.get("fin_outflows")) else repaid
     other = max(0.0, outflows - repaid)
-    # Net repayment reduces FCFE; net new borrowing (e.g. a refinancing surplus) is ignored so it cannot inflate FCFE.
-    # The extra debt still lowers FCFE later through its interest and repayments.
-    return fcf - other + min(0.0, raised - repaid)
+    return fcf - other + (raised - repaid)
 
 
 def compute(df: pd.DataFrame, ctx: Context) -> dict:

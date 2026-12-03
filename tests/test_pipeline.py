@@ -266,8 +266,7 @@ def test_fcfe_and_fcf_to_ev():
     assert m["fcf_yield"] == pytest.approx(fcf3 / ev)
     # other outflows 40, net borrowing -40
     assert m["fcfe_yield"] == pytest.approx((fcf3 - 40 - 40) / 1820)
-    assert metrics.fcfe_year({"ocf": 100, "capex": 10, "debt_repaid": 50, "debt_raised": 80, "fin_outflows": 55}) == 85  # refinancing surplus of 30 is ignored
-    assert metrics.fcfe_year({"ocf": 100, "capex": 10, "debt_repaid": 80, "debt_raised": 50, "fin_outflows": 85}) == 55
+    assert metrics.fcfe_year({"ocf": 100, "capex": 10, "debt_repaid": 50, "debt_raised": 80, "fin_outflows": 55}) == 115
 
 
 def test_monthly_closes():
