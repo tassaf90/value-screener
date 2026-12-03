@@ -20,18 +20,19 @@ html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(22px,3.4vw,48px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1{font:600 clamp(30px,4.2vw,46px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h1{font:600 clamp(26px,3.2vw,38px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
 h2{font:600 26px/1.15 Spectral,Georgia,serif;margin:0 0 6px}
 .lede{color:var(--q);margin:0;max-width:70ch}
 .head{border-bottom:1px solid var(--rule)}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px 28px;margin-top:22px}
-.fig b{display:block;font:600 clamp(24px,3vw,32px)/1.1 Spectral,Georgia,serif;font-variant-numeric:tabular-nums}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 28px;margin-top:14px}
+.fig b{display:block;font:600 clamp(22px,2.4vw,28px)/1.1 Spectral,Georgia,serif;font-variant-numeric:tabular-nums}
 .fig span{color:var(--q);font-size:13px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px;padding:0 max(4vw,16px)}
 nav a{color:var(--q);text-decoration:none;padding:13px 12px 11px;border-bottom:3px solid transparent;font-weight:500}
 nav a[aria-current]{color:var(--ink);border-color:var(--acc)}
 nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 16px}
+#f-sector{max-width:18em}
 select,input[type=search],input[type=number]{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--q) 55%,transparent);border-radius:6px;padding:8px 10px;min-height:44px}
 input[type=number]{width:6.5em}
 label.ck{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--q)}
@@ -74,7 +75,7 @@ svg text{font:12px Inter,sans-serif;fill:var(--q);paint-order:stroke;stroke:var(
 </style>
 </head>
 <body>
-<header class="band head"><div class="wrap">
+<header class="band head" style="padding-block:clamp(18px,2.4vw,32px)"><div class="wrap">
   <h1 id="title">Loading the latest screen…</h1>
   <p class="lede" id="lede">Buffett, Munger and Pabrai style screen of US and Brazilian stocks.</p>
   <div class="figs" id="figs"></div>
@@ -84,7 +85,7 @@ svg text{font:12px Inter,sans-serif;fill:var(--q);paint-order:stroke;stroke:var(
   <a href="#companies">All companies</a>
   <a href="#changes">What changed</a>
 </nav>
-<main class="band"><div class="wrap" id="view"><p class="empty" id="status">Loading data…</p></div></main>
+<main class="band" style="padding-top:20px"><div class="wrap" id="view"><p class="empty" id="status">Loading data…</p></div></main>
 <footer class="band foot"><div class="wrap">This is a screen, not advice. Data: SEC EDGAR, CVM, Yahoo Finance, Banco Central do Brasil. Scores run 0 to 100: each metric earns points on a straight line between its zero and full values.</div></footer>
 <script>
 {
@@ -154,7 +155,7 @@ function ranking(keepFocus) {
   const html = '<div class="scroll"><table><thead><tr><th>#</th><th class="l">Company</th><th>Total</th><th>Stages</th><th>P/E</th><th>PEG</th><th class="hide-s">FCF yield</th><th class="hide-s">ROIC avg</th><th class="hide-s">DCF discount</th><th class="hide-s">Off high</th></tr></thead><tbody>' +
     (body || '<tr><td colspan="10" class="l empty">No company matches these filters.</td></tr>') + '</tbody></table></div>';
   if (keepFocus && $('#res')) { $('#res').innerHTML = html; return wireRows(); }
-  $('#view').innerHTML = '<h2>Top ranked ideas</h2><p class="lede" style="margin-bottom:16px">Ranked by the weighted total. Bars show the five stages, left to right: ' +
+  $('#view').innerHTML = '<p class="lede" style="margin-bottom:12px">Top 50 by weighted total. Bars: ' +
     STG.map(s => esc(D.stages[s]) + ' ' + Math.round(D.weights[s] * 100) + '%').join(', ') + '. Click a company for its scorecard.</p>' +
     toolsHTML() + '<div id="res">' + html + '</div>';
   bindTools(ranking); wireRows();
@@ -176,7 +177,7 @@ function companies(keepFocus) {
   const html = '<p class="lede" style="margin:0 0 10px">' + list.length + ' companies. Click a column to sort. The thin line under each value shows the points it earned.</p>' +
     '<div class="scroll"><table><thead>' + head + '</thead><tbody>' + (body || '<tr><td class="l empty" colspan="9">No company matches these filters.</td></tr>') + '</tbody></table></div>';
   if (keepFocus && $('#res')) { $('#res').innerHTML = html; wireSort(); return wireRows(); }
-  $('#view').innerHTML = '<h2>All companies in the database</h2><p class="lede" style="margin-bottom:16px">Every metric used in the scoring, one column each.</p>' +
+  $('#view').innerHTML = ""+
     toolsHTML('<label class="ck"><input type="checkbox" id="f-all"> Include unranked (short history, no price, financials)</label>') + '<div id="res">' + html + '</div>';
   bindTools(companies); wireSort(); wireRows();
 }
