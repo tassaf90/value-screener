@@ -28,6 +28,8 @@ def main(argv=None) -> None:
     r.add_argument("--out", type=Path, default=Path("output"))
     r.add_argument("--top", type=int, default=config.TOP_N)
     r.add_argument("--market", choices=["US", "BR"])
+    r.add_argument("--dashboard", type=Path, help="also write the dashboard JSON here")
+    r.add_argument("--previous", type=Path, help="last run's dashboard JSON, for 'what changed'")
 
     d = sub.add_parser("debug-cvm", help="dump raw CVM lines for some companies")
     d.add_argument("--year", type=int, default=2025)
@@ -68,6 +70,9 @@ def main(argv=None) -> None:
         csv_path, md_path = report.write(df, getattr(args, "out", Path("output")), getattr(args, "top", config.TOP_N),
                                          getattr(args, "market", None))
         print(f"Ranked {int(df['eligible'].sum())} companies. Wrote {csv_path} and {md_path}")
+        if getattr(args, "dashboard", None):
+            from . import dashboard
+            print(f"Dashboard data: {dashboard.export(conn, df, args.dashboard, getattr(args, 'previous', None))}")
 
 
 if __name__ == "__main__":

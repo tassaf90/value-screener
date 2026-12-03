@@ -217,3 +217,20 @@ def test_capex_label_variants(label, val, expected):
                                  cvm._norm("Aquisição de empresa")],
                         "VALUE": [val, 49783.0, -200575.0]})
     assert cvm._capex(sub) == expected
+
+
+def test_dashboard_export(tmp_path):
+    import json
+    from value_screener import dashboard
+    conn = db.connect(tmp_path / "t.db")
+    df = sec.parse_companyfacts(make_companyfacts())
+    db.upsert_company(conn, company_id="US:1", market="US", name="Good Co", ticker="GOOD", is_financial=0)
+    db.replace_fundamentals(conn, "US:1", df)
+    db.upsert_market(conn, company_id="US:1", as_of="2026-12-01", price=20.0, shares_outstanding=91,
+                     high_52w=32.0, avg_daily_value=1e6, dividend_yield=0.01)
+    conn.commit()
+    out = dashboard.export(conn, scoring.build_ranking(conn), tmp_path / "d.json")
+    data = json.loads(out.read_text())
+    c = data["companies"][0]
+    assert c["ticker"] == "GOOD" and c["rank"] == 1 and len(c["h"]["year"]) == 10
+    assert c["pts"]["roic_avg"] == 100 and "pe" in c["m"]

@@ -88,7 +88,8 @@ jobs:
 
       - name: Rank
         run: |
-          python -m value_screener rank --out output --top 20 2>&1 | tee -a logs/run.log
+          git fetch --depth 1 origin results 2>/dev/null && git show origin/results:output/dashboard.json > /tmp/prev.json 2>/dev/null || rm -f /tmp/prev.json
+          python -m value_screener rank --out output --top 20 --dashboard output/dashboard.json --previous /tmp/prev.json 2>&1 | tee -a logs/run.log
           python -m value_screener rank --out output/brazil --top 20 --market BR 2>&1 | tee -a logs/run.log
           python -m value_screener rank --out output/us --top 20 --market US 2>&1 | tee -a logs/run.log
           {
