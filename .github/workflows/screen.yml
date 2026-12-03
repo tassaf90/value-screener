@@ -11,7 +11,7 @@ on:
   push:
     branches: [run-quick]   # pushing to this branch starts a quick run
   schedule:
-    - cron: "0 9 1 * *"   # full run on the 1st of every month, 09:00 UTC (06:00 Brasília)
+    - cron: "0 9 * * 1"   # full run every Monday, 09:00 UTC (06:00 Brasília); also keeps the download cache alive
 
 permissions:
   contents: write   # to publish results to the `results` branch

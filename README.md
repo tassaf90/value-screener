@@ -57,7 +57,7 @@ The workflow in `.github/workflows/screen.yml` runs the screen on GitHub's serve
 3. When it finishes, the top 20 tables (combined, Brazil, US) are on the run's summary page,
    and the full CSV and database are under **Artifacts**.
 
-It also runs a full screen on the 1st of every month.
+It also runs a full screen every Monday at 06:00 Brasília time, which keeps the download cache warm.
 
 ## Layout
 
