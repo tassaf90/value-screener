@@ -37,11 +37,27 @@ def main(argv=None) -> None:
 
     mq = sub.add_parser("merge-qual", help="add research/qualitative.json to a dashboard data file")
     mq.add_argument("file", type=Path)
+    ds = sub.add_parser("debug-sec", help="list the XBRL tags a US filer reports, with their latest annual value")
+    ds.add_argument("ciks", nargs="+", type=int)
     sub.add_parser("all", help="ingest-sec, ingest-cvm, prices and rank in one go")
 
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose or args.cmd == "all" else logging.WARNING,
                         format="%(asctime)s %(levelname)s %(message)s")
+    if args.cmd == "debug-sec":
+        from .sources import sec
+        client = sec.SecClient()
+        for cik in args.ciks:
+            facts = client.companyfacts(cik).get("facts", {})
+            print(f"=== SEC tags for CIK {cik}")
+            for ns, tags in facts.items():
+                for tag, body in sorted(tags.items()):
+                    for unit, vals in body.get("units", {}).items():
+                        annual = [v for v in vals if v.get("form", "").startswith("10-K") and v.get("fy")]
+                        if annual:
+                            last = max(annual, key=lambda v: v["end"])
+                            print(f"{ns}:{tag} [{unit}] {last['end']} {last['val']}")
+        return
     if args.cmd == "merge-qual":
         from . import dashboard
         print(f"Qualitative data added for {dashboard.merge_qualitative(args.file)} companies")

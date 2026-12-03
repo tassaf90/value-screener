@@ -81,7 +81,9 @@ jobs:
       - name: Debug dump (quick runs only)
         if: env.MODE == 'quick'
         continue-on-error: true
-        run: python -m value_screener debug-cvm --year 2025 25330 5410 25100 20931 4170 2>&1 | tee -a logs/run.log
+        run: |
+          python -m value_screener debug-cvm --year 2025 25330 5410 25100 20931 4170 2>&1 | tee -a logs/run.log
+          python -m value_screener debug-sec 906163 > output/debug_sec.txt 2>&1 || true
 
       - name: Prices and rates
         run: python -m value_screener -v prices 2>&1 | tee -a logs/run.log
