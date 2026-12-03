@@ -81,6 +81,8 @@ def test_metrics_and_scores_for_a_quality_compounder():
     assert s["score_pabrai"] > 80
     assert 0 <= s["total"] <= 100
     assert s["coverage"] > 0.8
+    assert m["pe"] == pytest.approx(1820 / df["net_income"].iloc[-1])
+    assert m["peg"] == pytest.approx(m["pe"] / (m["eps_cagr"] * 100))
 
 
 def test_score_metric_direction():

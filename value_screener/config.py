@@ -66,6 +66,8 @@ THRESHOLDS: dict[str, tuple[str, float, float]] = {
     "fcf_yield": ("price", 0.02, 0.08),
     "dcf_discount": ("price", 0.00, 0.40),
     "pe_vs_history": ("price", 0.20, -0.30),
+    "pe": ("price", 25.0, 10.0),            # price / last year's earnings
+    "peg": ("price", 2.0, 0.8),             # P/E / EPS growth in % (real growth in Brazil)
     "dividend_yield": ("price", 0.02, 0.08),  # Brazil only
     # Pabrai: cheap after bad news
     "drawdown_52w": ("pabrai", 0.10, 0.40),

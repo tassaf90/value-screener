@@ -238,6 +238,14 @@ def compute(df: pd.DataFrame, ctx: Context) -> dict:
         # P/E now vs its own history. Past market caps are rebuilt from split-adjusted
         # year-end closes, so buybacks and issuance are ignored (good enough for a screen).
         ni = last.get("net_income")
+        if _ok(ni):
+            # Loss-makers get a P/E of 99, which scores zero.
+            m["pe"] = mcap / ni if ni > 0 else 99.0
+            g_eps = m.get("eps_cagr")
+            if g_eps is None:
+                g_eps = growth("net_income")
+            if ni > 0 and g_eps is not None:
+                m["peg"] = m["pe"] / (g_eps * 100) if g_eps > 0 else 99.0
         if _ok(ni) and ni > 0 and ctx.yearly_close:
             pe_now = mcap / ni
             close_now = ctx.price
