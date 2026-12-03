@@ -35,7 +35,7 @@ def main(argv=None) -> None:
     d.add_argument("--year", type=int, default=2025)
     d.add_argument("cd_cvm", nargs="+")
 
-    mq = sub.add_parser("merge-qual", help="add data/qualitative.json to a dashboard data file")
+    mq = sub.add_parser("merge-qual", help="add research/qualitative.json to a dashboard data file")
     mq.add_argument("file", type=Path)
     sub.add_parser("all", help="ingest-sec, ingest-cvm, prices and rank in one go")
 

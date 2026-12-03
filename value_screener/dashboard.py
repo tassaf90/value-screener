@@ -56,7 +56,7 @@ def _history(f: pd.DataFrame) -> dict:
     }
 
 
-QUAL_PATH = Path(__file__).resolve().parent.parent / "data" / "qualitative.json"
+QUAL_PATH = Path(__file__).resolve().parent.parent / "research" / "qualitative.json"
 
 
 def load_qualitative(path: Path = QUAL_PATH) -> dict:

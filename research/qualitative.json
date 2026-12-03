@@ -1,0 +1,786 @@
+{
+ "note": "Qualitative research for information only, not used in scoring. Static fields refreshed yearly; bad press and risks updated weekly with news since 'updated'.",
+ "last_run": "2026-12-03",
+ "companies": {
+  "US:796343": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Adobe makes creative, document and marketing software: Creative Cloud (Photoshop, Illustrator, Premiere), Acrobat/Document Cloud, Firefly generative AI and Experience Cloud.",
+   "business_model": "Subscription software sold to creative professionals, consumers and enterprises, with very high gross margins and recurring revenue.",
+   "competitors": [
+    "Canva",
+    "Figma",
+    "Microsoft",
+    "Salesforce (marketing cloud)",
+    "Generative AI tools (OpenAI, Midjourney)"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About 40% of revenue outside the US: EUR, GBP, JPY and other currencies"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Non-US staff and operations (India, Europe), partly hedged"
+   },
+   "bad_press": [
+    {
+     "date": "2024-03",
+     "headline": "Shares fell ~14% after weak revenue guidance",
+     "impact": "-14% in a day"
+    },
+    {
+     "date": "2024-12",
+     "headline": "Shares fell ~14% on disappointing fiscal 2025 outlook",
+     "impact": "-14% in a day"
+    },
+    {
+     "date": "2026-02",
+     "headline": "Shares down 26% year to date as Wall Street questions defense against AI competition",
+     "impact": "-26% YTD"
+    },
+    {
+     "date": "2026-03",
+     "headline": "Stock tumbled 8% despite record earnings as CEO announced departure",
+     "impact": "-8% in a day"
+    },
+    {
+     "date": "2026-06",
+     "headline": "Shares fell after Q2 beat as freemium AI pivot raised margin worries",
+     "impact": "Drop after results"
+    }
+   ],
+   "risks": [
+    "Generative AI lowering the barrier for creative work and pressuring seat-based pricing",
+    "Cheaper rivals (Canva, Figma) winning casual and team users",
+    "Leadership transition after CEO departure",
+    "Rising AI compute costs squeezing margins",
+    "Regulatory scrutiny of subscription cancellation practices (FTC case)"
+   ]
+  },
+  "US:906163": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "NVR is a US homebuilder (Ryan Homes, NVHomes, Heartland) mainly in the Mid-Atlantic and East, with a mortgage banking arm.",
+   "business_model": "Asset-light homebuilding: controls land through lot purchase options instead of owning it, builds to order, and earns fees on mortgages for its buyers.",
+   "competitors": [
+    "D.R. Horton",
+    "Lennar",
+    "PulteGroup",
+    "Toll Brothers",
+    "Regional private builders"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2025-04",
+     "headline": "Q1 2025 profit dropped and missed estimates",
+     "impact": "Shares fell after results"
+    },
+    {
+     "date": "2026-04",
+     "headline": "Q1 2026 earnings missed estimates as homebuilding revenue fell year over year",
+     "impact": "Shares fell after results"
+    },
+    {
+     "date": "2026-07",
+     "headline": "Q2 2026 earnings and revenue missed on margin pressure",
+     "impact": "Shares fell after results"
+    }
+   ],
+   "risks": [
+    "High mortgage rates hurting affordability and orders",
+    "Higher incentives squeezing gross margins",
+    "Concentration in Mid-Atlantic markets",
+    "Lumber, labor and lot cost inflation",
+    "Housing cycle downturn hitting volumes"
+   ]
+  },
+  "BR:25100": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Cury builds and sells affordable housing in São Paulo and Rio de Janeiro, mostly under the Minha Casa Minha Vida (MCMV) program.",
+   "business_model": "Develops apartments for lower-middle-income buyers with fast sales and construction cycles, financed largely by Caixa through FGTS funds, giving high returns on equity.",
+   "competitors": [
+    "MRV",
+    "Direcional",
+    "Tenda",
+    "Plano & Plano",
+    "Vivaz (Cyrela)"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2026-04",
+     "headline": "Shares fell after the 1Q26 operating preview",
+     "impact": "Drop on the day"
+    },
+    {
+     "date": "2026-07",
+     "headline": "Shares fell ~5% after the 2Q26 operating preview",
+     "impact": "-5%"
+    },
+    {
+     "date": "2026",
+     "headline": "Shares slumped nearly 8% in one session on sector and preview concerns",
+     "impact": "-8%"
+    }
+   ],
+   "risks": [
+    "Changes in MCMV rules or FGTS funding availability",
+    "Construction cost inflation (INCC) above sale price increases",
+    "High Selic hurting buyer credit outside MCMV",
+    "Concentration in São Paulo and Rio",
+    "Political risk around the 2026 election and housing programs"
+   ]
+  },
+  "BR:20800": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Tegma is Brazil's largest logistics provider for new vehicles, transporting cars from factories and ports to dealers, plus integrated logistics for industry.",
+   "business_model": "Asset-light transport using mostly outsourced truck drivers (cegonheiros), paid per vehicle moved; revenue tracks Brazilian vehicle production and sales.",
+   "competitors": [
+    "Brazul",
+    "Transauto",
+    "Sada",
+    "JSL"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2024",
+     "headline": "Cartel investigation by CADE resurfaced and a bank downgraded the shares",
+     "impact": "Shares fell"
+    },
+    {
+     "date": "2025-11",
+     "headline": "Quarterly profit fell 54%, citing the impact of the Toyota plant stoppage",
+     "impact": "Shares fell"
+    },
+    {
+     "date": "2026-02",
+     "headline": "Fourth-quarter profit fell 39%",
+     "impact": "Shares fell"
+    }
+   ],
+   "risks": [
+    "Dependence on Brazilian vehicle sales and a few automakers",
+    "Imported Chinese cars arriving by sea changing logistics flows",
+    "Antitrust (CADE) fines",
+    "Diesel prices and driver costs",
+    "Plant stoppages at client automakers"
+   ]
+  },
+  "BR:2100": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Cambuci makes sports apparel, footwear and balls under the Penalty brand, plus Stadium, sold mainly in Brazil and Latin America.",
+   "business_model": "Designs and manufactures sporting goods in its own plants and sells through retailers and e-commerce; also sponsors football clubs.",
+   "competitors": [
+    "Adidas",
+    "Nike",
+    "Puma",
+    "Topper",
+    "Umbro"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Some exports to Latin America (USD)"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Imported raw materials and finished goods priced in USD"
+   },
+   "bad_press": [],
+   "risks": [
+    "Competition from global brands with larger marketing budgets",
+    "Imported cost inflation if the real weakens",
+    "Small, illiquid company with concentrated control",
+    "Weak Brazilian consumer demand",
+    "Expansion plan to 2030 requiring capex"
+   ]
+  },
+  "BR:25208": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Track & Field is a Brazilian premium sportswear and wellness brand with stores mostly run as franchises, plus the TF Sports app and events.",
+   "business_model": "Sells own-brand activewear through company stores, franchises and online, with high gross margins and a community model built around running and fitness events.",
+   "competitors": [
+    "Lululemon",
+    "Nike",
+    "Adidas",
+    "Centauro (Grupo SBF)",
+    "Alo Yoga"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Some imported fabrics and products priced in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2025",
+     "headline": "Shares fell 2.5% after the company denied a possible acquisition of Grupo SBF",
+     "impact": "-2.5%"
+    }
+   ],
+   "risks": [
+    "Slowdown in high-income discretionary spending",
+    "Franchisee financial health",
+    "Competition from international premium brands entering Brazil",
+    "Imported inputs if the real weakens",
+    "Small free float and controlling shareholder concentration"
+   ]
+  },
+  "BR:25526": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Cruzeiro do Sul Educacional is a Brazilian higher-education group (Cruzeiro do Sul, Unicid, Positivo, Braz Cubas and others) with on-campus and distance learning.",
+   "business_model": "Charges tuition for undergraduate, graduate and medical courses; distance learning (EAD) gives scale, and medical schools give high-margin, regulated seats.",
+   "competitors": [
+    "Cogna",
+    "Yduqs",
+    "Ânima",
+    "Vitru",
+    "Ser Educacional"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2025-03",
+     "headline": "Shares fell almost 10% after 4Q24 results",
+     "impact": "-10%"
+    },
+    {
+     "date": "2025-05",
+     "headline": "New MEC rules restricting distance learning in health and other courses hit education stocks",
+     "impact": "Sector-wide drop"
+    }
+   ],
+   "risks": [
+    "MEC regulation of distance learning and medical courses",
+    "Student default and dropout rates",
+    "Cuts or changes to FIES and Prouni student finance",
+    "Price competition in distance learning",
+    "Leverage from past acquisitions"
+   ]
+  },
+  "BR:20044": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "CSU Digital provides card processing, payment and digital platforms (CSU Pays) plus contact-center and customer-experience services for banks and retailers.",
+   "business_model": "Earns recurring processing and service fees per account or transaction from financial institutions and retailers under multi-year contracts.",
+   "competitors": [
+    "Fiserv",
+    "Dock",
+    "Pismo",
+    "Atento",
+    "Conductor"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Some technology licenses and cloud services priced in USD"
+   },
+   "bad_press": [],
+   "risks": [
+    "Client concentration among a few banks and retailers",
+    "Technology change and competition from cloud-native processors",
+    "Contract renewals at lower prices",
+    "Labor costs in contact centers",
+    "Small, illiquid stock"
+   ]
+  },
+  "BR:25070": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Plano & Plano builds affordable housing in the São Paulo metro area, mainly under the Minha Casa Minha Vida program.",
+   "business_model": "Develops and sells low-income apartments with Caixa/FGTS financing, with fast turnover; Cyrela was a founding shareholder.",
+   "competitors": [
+    "Cury",
+    "MRV",
+    "Direcional",
+    "Tenda",
+    "Vivaz (Cyrela)"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2026-04",
+     "headline": "Shares fell up to 7% after the 1Q26 operating preview",
+     "impact": "-7%"
+    },
+    {
+     "date": "2026",
+     "headline": "Shares fell sharply after quarterly results, alongside Direcional",
+     "impact": "Drop after results"
+    },
+    {
+     "date": "2026-08",
+     "headline": "Cyrela reduced its role under a new shareholder agreement, raising overhang concerns",
+     "impact": "Shares pressured"
+    }
+   ],
+   "risks": [
+    "Changes in MCMV rules or FGTS funding",
+    "Construction cost inflation",
+    "Concentration in São Paulo",
+    "Possible share sales by Cyrela (overhang)",
+    "Election-year policy risk"
+   ]
+  },
+  "BR:8575": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Mahle Metal Leve makes engine components (pistons, rings, bearings, filters, thermal management) in Brazil, controlled by Germany's Mahle group.",
+   "business_model": "Supplies automakers (OEM) and the higher-margin aftermarket for parts replacement, and exports a large share of production.",
+   "competitors": [
+    "Tenneco (Federal-Mogul)",
+    "Rheinmetall (Kolbenschmidt)",
+    "Bosch",
+    "Aftermarket importers"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Exports to North America and Europe (USD, EUR)"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Imported raw materials and parts, and royalties to the parent (USD, EUR)"
+   },
+   "bad_press": [],
+   "risks": [
+    "Shift to electric vehicles reducing demand for combustion engine parts",
+    "Brazilian and export vehicle volumes",
+    "Steel and aluminum prices",
+    "Related-party royalties and transfer pricing with the German parent",
+    "Cheap Asian aftermarket imports"
+   ]
+  },
+  "BR:24805": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Vivara is Brazil's largest jewelry retailer, with the Vivara and Life by Vivara brands and its own factory in Manaus.",
+   "business_model": "Vertically integrated: designs and makes jewelry in its own plant (with tax incentives) and sells through its stores and online at high gross margins.",
+   "competitors": [
+    "Pandora",
+    "H.Stern",
+    "Monte Carlo",
+    "Swarovski"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Gold, silver and stones priced in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2024-03",
+     "headline": "Shares fell ~21% in five days after the founder's surprise return as CEO and weak 4Q23",
+     "impact": "-21% in 5 days"
+    },
+    {
+     "date": "2024-11",
+     "headline": "Shares plunged after third-quarter results",
+     "impact": "Drop after results"
+    },
+    {
+     "date": "2025",
+     "headline": "Shares fell more than 14% on another change in leadership",
+     "impact": "-14%"
+    }
+   ],
+   "risks": [
+    "Gold and silver price spikes raising costs",
+    "Governance and leadership instability",
+    "Expiry or change of Manaus free-zone tax incentives",
+    "Slowing discretionary spending",
+    "Store expansion returns"
+   ]
+  },
+  "BR:8133": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Lojas Renner is Brazil's largest fashion retailer (Renner, Camicado, Youcom, Ashua) with a financial services arm (Realize).",
+   "business_model": "Sells own-label apparel through about 400+ stores and online, sourcing partly from Asia, and earns credit card and financing income through Realize.",
+   "competitors": [
+    "C&A",
+    "Riachuelo (Guararapes)",
+    "Shein",
+    "Zara",
+    "Marisa"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Imported apparel from Asia priced in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2026-08",
+     "headline": "Cut its sales guidance after 2Q26 results",
+     "impact": "Shares fell"
+    },
+    {
+     "date": "2026-11",
+     "headline": "3Q26 revenue and profit disappointed and guidance was lowered",
+     "impact": "-12% after results"
+    }
+   ],
+   "risks": [
+    "Cross-border e-commerce competition (Shein, Shopee)",
+    "Credit losses in the Realize card portfolio",
+    "Weak consumer spending under high interest rates",
+    "Imported cost inflation if the real weakens",
+    "Weather affecting seasonal collections"
+   ]
+  },
+  "BR:11762": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Vulcabras makes athletic footwear and apparel, owning Olympikus and Mizuno's Brazil license, plus Under Armour distribution in Brazil.",
+   "business_model": "Manufactures shoes in its own factories in Brazil's northeast (with tax incentives) and sells to retailers and online.",
+   "competitors": [
+    "Nike",
+    "Adidas",
+    "Asics",
+    "Grendene",
+    "Chinese imported brands"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Some imported materials and licensed product costs in USD; royalties to Mizuno"
+   },
+   "bad_press": [
+    {
+     "date": "2026-10",
+     "headline": "Genial downgraded to neutral ahead of 3Q26 on weak retail",
+     "impact": "Shares fell"
+    }
+   ],
+   "risks": [
+    "Weak footwear retail demand",
+    "Loss of tax incentives in the northeast",
+    "Renewal of the Mizuno license",
+    "Asian imports and cross-border e-commerce",
+    "Raw material costs"
+   ]
+  },
+  "BR:20931": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Minerva is South America's largest beef exporter, with slaughterhouses in Brazil, Paraguay, Uruguay, Argentina, Colombia, Chile and Australia.",
+   "business_model": "Buys cattle, processes beef and exports most of it to China, the US, the Middle East and other markets; earnings follow the cattle cycle and export spreads.",
+   "competitors": [
+    "JBS",
+    "Marfrig/BRF (MBRF)",
+    "Frigol",
+    "Australian and US beef packers"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Most revenue from exports in USD, plus local currencies of Paraguay, Uruguay, Argentina and Australia"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Cattle bought in local currencies; USD-denominated debt"
+   },
+   "bad_press": [
+    {
+     "date": "2025-11",
+     "headline": "Shares fell more than 10% after 3Q25 results",
+     "impact": "-10%"
+    },
+    {
+     "date": "2026-03",
+     "headline": "Shares fell 10% after 4Q25 results; BB Investimentos downgraded",
+     "impact": "-10%"
+    },
+    {
+     "date": "2026",
+     "headline": "XP downgraded the stock to neutral, leading Ibovespa losses",
+     "impact": "-4.4%"
+    },
+    {
+     "date": "2026",
+     "headline": "Itaú BBA cut its recommendation and shares plunged",
+     "impact": "Sharp drop"
+    }
+   ],
+   "risks": [
+    "Cattle cycle raising cattle prices",
+    "Trade barriers or tariffs from China and the US",
+    "High leverage after buying Marfrig's South American plants",
+    "Disease outbreaks (BSE, foot-and-mouth) closing export markets",
+    "Currency swings across six countries"
+   ]
+  },
+  "BR:18724": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Bradespar is a holding company whose main asset is a stake in Vale, the iron ore and base metals miner.",
+   "business_model": "Collects dividends from Vale and passes them to shareholders; trades at a discount to the value of its Vale stake.",
+   "competitors": [
+    "Vale itself (direct holding)",
+    "Other iron ore producers: Rio Tinto, BHP, Fortescue"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Indirect: Vale's revenue is mostly in USD"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2023-12",
+     "headline": "Shares tracked Vale lower on falling iron ore prices and Mariana dam settlement costs",
+     "impact": "Fell with Vale"
+    }
+   ],
+   "risks": [
+    "Iron ore price and Chinese steel demand",
+    "Vale's dam liabilities and settlements",
+    "Changes to Vale's dividend policy",
+    "Holding-company discount widening",
+    "Brazilian taxation of dividends"
+   ]
+  },
+  "BR:25500": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Bemobi runs digital payment and subscription platforms for utilities, telecoms and other recurring billers in Brazil and abroad.",
+   "business_model": "Charges transaction fees and revenue shares on digital bills and subscriptions processed for large utility and telecom clients.",
+   "competitors": [
+    "Stone",
+    "PagSeguro",
+    "Pix-based bank solutions",
+    "Global app subscription platforms"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Mobile subscription revenue from operations abroad"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [],
+   "risks": [
+    "Concentration in a few large telecom and utility clients",
+    "Pix and free bank payments reducing fees",
+    "Decline of the legacy mobile subscription business",
+    "Acquisition integration",
+    "Small, illiquid stock"
+   ]
+  },
+  "BR:23264": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Ambev is the largest brewer in Latin America (Brahma, Skol, Antarctica, Stella, Corona licenses) and AB InBev's subsidiary, also bottling Pepsi soft drinks in Brazil.",
+   "business_model": "Brews and distributes beer and soft drinks through its own network across Brazil, Central America, Canada and South America, with strong scale economics.",
+   "competitors": [
+    "Heineken",
+    "Grupo Petrópolis",
+    "Coca-Cola FEMSA",
+    "Craft brewers"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Operations in Canada (CAD), Argentina (ARS) and Central America"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Aluminum, barley, malt and hops priced in USD (hedged)"
+   },
+   "bad_press": [
+    {
+     "date": "2025-08",
+     "headline": "UBS BB downgraded the shares to sell after a rally",
+     "impact": "-2.5%"
+    },
+    {
+     "date": "2025-11",
+     "headline": "Shares fell after 3Q25 results on weak Brazil beer volumes",
+     "impact": "Drop after results"
+    },
+    {
+     "date": "2026",
+     "headline": "Analysts expected pessimism to continue into 2026 on weak volumes",
+     "impact": "Shares pressured"
+    }
+   ],
+   "risks": [
+    "Falling beer volumes in Brazil and changing consumer habits",
+    "Brazilian tax reform and excise (selective tax) on alcohol",
+    "Commodity and aluminum costs",
+    "Argentine currency devaluation",
+    "Competition from Heineken in premium beer"
+   ]
+  },
+  "US:789019": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Microsoft makes software and cloud services: Azure, Microsoft 365, Windows, LinkedIn, Dynamics, GitHub and Xbox gaming.",
+   "business_model": "Recurring subscription and consumption revenue from businesses and consumers, plus a large and growing AI infrastructure business.",
+   "competitors": [
+    "Amazon (AWS)",
+    "Google",
+    "Oracle",
+    "Salesforce",
+    "Apple"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About half of revenue outside the US, in EUR, GBP, JPY and other currencies"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Global data centers and staff, partly hedged"
+   },
+   "bad_press": [
+    {
+     "date": "2026-01",
+     "headline": "Shares fell about 10% after results as AI capex surged and Azure growth slowed; worst day since 2020",
+     "impact": "-10% in a day"
+    },
+    {
+     "date": "2026-03",
+     "headline": "Had its worst quarter in nearly two decades, down ~28% in six months",
+     "impact": "-28% in 6 months"
+    }
+   ],
+   "risks": [
+    "Very high AI data center capex with uncertain returns",
+    "Dependence on the OpenAI partnership",
+    "Antitrust and EU regulatory action",
+    "Competition in cloud and AI",
+    "AI pressure on per-seat software pricing"
+   ]
+  },
+  "BR:25763": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Vittia makes biological and specialty agricultural inputs: biologicals, foliar fertilizers, micronutrients and seed treatments.",
+   "business_model": "Produces and sells high-margin agricultural inputs to farmers and distributors across Brazil's grain and sugarcane regions.",
+   "competitors": [
+    "Koppert",
+    "Biotrop (Biobest)",
+    "Agrivalle",
+    "Yara",
+    "Syngenta Biologicals"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Imported raw materials for fertilizers priced in USD"
+   },
+   "bad_press": [],
+   "risks": [
+    "Farmer income falling with grain prices and high credit costs",
+    "Rising farmer defaults and judicial recovery filings in agribusiness",
+    "Competition in biologicals",
+    "Seasonality and weather",
+    "Imported input costs"
+   ]
+  },
+  "US:1403161": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Visa runs the world's largest card payment network, connecting card-issuing banks, merchants and acquirers.",
+   "business_model": "Earns fees on payment volume, transactions processed and cross-border payments without taking credit risk; very high margins.",
+   "competitors": [
+    "Mastercard",
+    "American Express",
+    "Real-time payments (Pix, UPI, FedNow)",
+    "PayPal"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About 60%+ of revenue from outside the US"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2026-01",
+     "headline": "Shares fell after Trump backed the Credit Card Competition Act and a cap on card interest",
+     "impact": "Shares fell"
+    },
+    {
+     "date": "2026-07",
+     "headline": "Stock sank after Q3 results on margin concerns",
+     "impact": "Drop after results"
+    },
+    {
+     "date": "2026-10",
+     "headline": "Shares fell after Q4 beat as investors weighed the 2027 outlook",
+     "impact": "Drop after results"
+    }
+   ],
+   "risks": [
+    "US legislation on interchange fees (Credit Card Competition Act)",
+    "Antitrust lawsuits (DOJ debit case) and merchant litigation",
+    "Real-time payment systems (Pix, UPI) replacing cards",
+    "Stablecoins and new payment rails",
+    "Slowdown in cross-border travel"
+   ]
+  }
+ }
+}
