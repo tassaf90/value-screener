@@ -45,6 +45,20 @@ python -m value_screener all
 For the whole US universe, `ingest-sec --bulk` downloads the nightly `companyfacts.zip`
 (about 1 GB) instead of one request per company.
 
+## Run it on GitHub (no computer needed)
+
+The workflow in `.github/workflows/screen.yml` runs the screen on GitHub's servers.
+
+1. Add the SEC contact once: in the repo go to **Settings → Secrets and variables → Actions →
+   New repository secret**. Name it `SEC_USER_AGENT`, and set the value to your name and email,
+   for example `Jane Doe jane@example.com`.
+2. Go to **Actions → Run value screen → Run workflow**. Pick `quick` for a test on a few names
+   or `full` for every company.
+3. When it finishes, the top 20 tables (combined, Brazil, US) are on the run's summary page,
+   and the full CSV and database are under **Artifacts**.
+
+It also runs a full screen on the 1st of every month.
+
 ## Layout
 
 ```
