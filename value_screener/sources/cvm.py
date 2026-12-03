@@ -166,6 +166,22 @@ def _sum_matching(sub: pd.DataFrame, prefix: str, words_any: list[str], words_al
     return float(vals[depth == depth.min()].abs().sum())
 
 
+CAPEX_EXCLUDE = re.compile(r"venda|baixa|alienac|recebimento|resgate")
+
+
+def _capex(sub: pd.DataFrame) -> float | None:
+    """Purchases of fixed and intangible assets. Labels vary a lot between companies:
+    'Imobilizado', 'Adicoes ao Imobilizado', '(Acrescimo) reducao do imobilizado', ..."""
+    lines = sub[sub["CD_CONTA"].str.startswith("6.02.")]
+    mask = lines["DESC"].str.contains("imobilizado|intangivel") & ~lines["DESC"].str.contains(CAPEX_EXCLUDE)
+    vals = lines.loc[mask, "VALUE"].dropna()
+    if vals.empty:
+        return None
+    depth = lines.loc[vals.index, "CD_CONTA"].str.count(r"\.")
+    vals = vals[depth == depth.min()]
+    return float(-vals[vals < 0].sum())
+
+
 def company_year(sub: pd.DataFrame) -> dict:
     """Map one company's lines of one year into the common yearly fields."""
     by_code = sub.drop_duplicates("CD_CONTA", keep="last").set_index("CD_CONTA")["VALUE"]
@@ -181,8 +197,7 @@ def company_year(sub: pd.DataFrame) -> dict:
         if row.get(field) is not None:
             row[field] = -row[field] if field == "income_tax" else abs(row[field])
 
-    row["capex"] = _sum_matching(sub, "6.02", ["imobilizado", "intangivel"],
-                                 ["aquisi", "adic", "compra", "investimento", "aplicac"], negative_only=True)
+    row["capex"] = _capex(sub)
     row["depreciation"] = _sum_matching(sub, "6.01", ["deprecia", "amortiza", "exaust"])
     row["dividends_paid"] = _sum_matching(sub, "6.03", ["dividend", "juros sobre"], negative_only=True)
     return row
@@ -191,18 +206,21 @@ def company_year(sub: pd.DataFrame) -> dict:
 def shares_by_company(shares: pd.DataFrame | None) -> dict[str, float]:
     if shares is None or shares.empty:
         return {}
-    cvm = _col(shares, "CD_CVM")
+    """Shares outstanding (total minus treasury) keyed by CNPJ digits. The file has no CD_CVM."""
     cnpj = _col(shares, "CNPJ_CIA")
     total = _col(shares, "QT_ACAO_TOTAL_CAP_INTEGR")
     treasury = _col(shares, "QT_ACAO_TOTAL_TESOURO")
-    if not total or not (cvm or cnpj):
+    if not total or not cnpj:
         return {}
     df = shares.copy()
     df["_n"] = pd.to_numeric(df[total], errors="coerce") - (
         pd.to_numeric(df[treasury], errors="coerce").fillna(0) if treasury else 0
     )
-    key = cvm or cnpj
-    return df.groupby(key)["_n"].last().dropna().to_dict()
+    df["_k"] = df[cnpj].map(_cnpj)
+    if "VERSAO" in df:
+        df = df.sort_values("VERSAO", key=lambda v: pd.to_numeric(v, errors="coerce"))
+    out = df.groupby("_k")["_n"].last().dropna()
+    return out[out > 0].to_dict()
 
 
 def parse_dfp_year(path: Path) -> pd.DataFrame:
@@ -214,14 +232,15 @@ def parse_dfp_year(path: Path) -> pd.DataFrame:
     for cd_cvm, sub in lines.groupby("CD_CVM"):
         row = company_year(sub)
         end = sub["DT_FIM_EXERC"].dropna().max() if "DT_FIM_EXERC" in sub else sub["DT_REFER"].iloc[0]
+        cnpj = _cnpj(sub["CNPJ_CIA"].iloc[0])
         row.update(
             cd_cvm=str(cd_cvm).lstrip("0") or "0",
-            cnpj=_cnpj(sub["CNPJ_CIA"].iloc[0]),
+            cnpj=cnpj,
             name=sub["DENOM_CIA"].iloc[0],
             period_end=end,
             fiscal_year=int(str(end)[:4]),
             currency="BRL",
-            shares_diluted=share_map.get(cd_cvm),
+            shares_diluted=share_map.get(cnpj),
         )
         if row["shares_diluted"] and row["net_income"] is not None:
             row["eps_diluted"] = row["net_income"] / row["shares_diluted"]

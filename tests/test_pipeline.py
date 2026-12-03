@@ -125,8 +125,8 @@ def make_dfp_zip(path, year):
         for stmt, rows in stmts.items():
             zf.writestr(f"dfp_cia_aberta_{stmt}_con_{year}.csv", _dfp_csv(rows, stmt, year))
         zf.writestr(f"dfp_cia_aberta_composicao_capital_{year}.csv",
-                    "CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;QT_ACAO_TOTAL_CAP_INTEGR;QT_ACAO_TOTAL_TESOURO\n"
-                    "12.345.678/0001-90;2024-12-31;1;ACME SA;009999;1000;20\n".encode("latin-1"))
+                    "CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;QT_ACAO_TOTAL_CAP_INTEGR;QT_ACAO_TOTAL_TESOURO\n"
+                    "12.345.678/0001-90;2024-12-31;1;ACME SA;1000;20\n".encode("latin-1"))
 
 
 def test_cvm_parse_year(tmp_path):
@@ -204,3 +204,16 @@ def test_update_rates(tmp_path, monkeypatch):
     out = market.update_rates(conn)
     assert out["selic"] == pytest.approx(0.15)
     assert db.get_macro(conn, "ipca_2017") == pytest.approx(1.005 ** 12 - 1)
+
+
+@pytest.mark.parametrize("label,val,expected", [
+    ("Imobilizado", -2563450, 2563450),                    # WEG
+    ("Adições ao Imobilizado", -33390000, 33390000),       # Vale
+    ("(Acréscimo) reduçãodo imobilizado", -34480, 34480),  # Cury
+])
+def test_capex_label_variants(label, val, expected):
+    sub = pd.DataFrame({"CD_CONTA": ["6.02.02", "6.02.04", "6.02.09"],
+                        "DESC": [cvm._norm(label), cvm._norm("Recebimento na venda de Ativo Imobilizado"),
+                                 cvm._norm("Aquisição de empresa")],
+                        "VALUE": [val, 49783.0, -200575.0]})
+    assert cvm._capex(sub) == expected

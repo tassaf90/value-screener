@@ -92,6 +92,16 @@ def build_ranking(conn) -> pd.DataFrame:
             flags.append("no price")
         elif liquidity is not None and liquidity < floor:
             flags.append("illiquid")
+        # Implausible values are usually data problems (or one-off working-capital swings): flag, keep ranked.
+        suspicious = []
+        if (m.get("fcf_yield") or 0) > 0.5:
+            suspicious.append("FCF yield")
+        if (m.get("earnings_yield") or 0) > 0.5:
+            suspicious.append("EBIT/EV")
+        if (m.get("roic_avg") or 0) > 1.0:
+            suspicious.append("ROIC")
+        if suspicious:
+            flags.append("check " + "/".join(suspicious))
         if m["years"] < config.MIN_YEARS_HISTORY:
             flags.append("short history")
         if s["coverage"] < config.MIN_METRIC_COVERAGE:
@@ -99,7 +109,7 @@ def build_ranking(conn) -> pd.DataFrame:
         records.append({
             "company_id": c.company_id, "market": c.market, "ticker": c.ticker, "name": c.name,
             "segment": c.listing_segment, **s, **m,
-            "price": ctx.price, "flags": ", ".join(flags), "eligible": not flags or flags == ["state-controlled"],
+            "price": ctx.price, "flags": ", ".join(flags), "eligible": all(f == "state-controlled" or f.startswith("check ") for f in flags),
         })
     df = pd.DataFrame(records)
     if df.empty:
