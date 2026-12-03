@@ -1,0 +1,70 @@
+# Value screener
+
+Ranks US and Brazilian stocks by how well they fit the value investing framework of
+Warren Buffett, Charlie Munger and Mohnish Pabrai. It uses free official data only:
+SEC EDGAR for US companies, CVM open data for Brazilian companies, Yahoo Finance for
+prices and the Central Bank (BCB) for the Selic rate and IPCA.
+
+Every company gets a 0 to 100 score in five stages, then a weighted total:
+
+| Stage | Weight | What it checks |
+| --- | --- | --- |
+| Business quality | 35% | ROIC, ROE, margin stability, free cash flow, growth |
+| Price | 25% | EBIT/EV, FCF yield, discount to a conservative DCF, P/E vs history |
+| Financial safety | 20% | Net debt/EBITDA, debt payback, interest coverage, Piotroski, Altman Z |
+| Capital allocation | 10% | Share count trend, capex intensity |
+| Pabrai | 10% | Drop from the 52-week high while quality holds |
+
+There is no market cap filter. Only a small liquidity floor removes stocks you cannot buy.
+Banks, insurers and REITs are flagged and left out of the ranking for now.
+All thresholds and weights live in `value_screener/config.py`.
+
+## Setup
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+export SEC_USER_AGENT="Your Name your@email.com"   # the SEC requires a contact
+```
+
+## Run
+
+```bash
+# Quick test on a few names first
+python -m value_screener ingest-sec --tickers AAPL KO MSFT
+python -m value_screener ingest-cvm --first-year 2015
+python -m value_screener prices
+python -m value_screener rank --top 20
+
+# Full run (US alone takes about 30 minutes at the SEC rate limit)
+python -m value_screener all
+```
+
+`rank` writes `output/ranking_<date>.csv` (every company, every metric) and
+`output/top_<date>.md` (the top ideas). Use `--market BR` or `--market US` for one market.
+For the whole US universe, `ingest-sec --bulk` downloads the nightly `companyfacts.zip`
+(about 1 GB) instead of one request per company.
+
+## Layout
+
+```
+value_screener/
+  config.py        thresholds, weights, rates
+  db.py            SQLite schema (data/screener.db)
+  sources/sec.py   EDGAR companyfacts -> yearly rows
+  sources/cvm.py   CVM DFP zips, register and FCA tickers -> yearly rows
+  sources/market.py  Yahoo prices, BCB Selic and IPCA
+  metrics.py       all metrics
+  scoring.py       0-100 scores, weights, ranking
+  report.py        CSV and Markdown output
+tests/             offline tests with synthetic filings
+```
+
+## Known limits
+
+- Free XBRL data is messy. Some companies tag items differently, so a few metrics may be
+  missing. The `coverage` column shows how much of the checklist each company had data for.
+- P/E history uses year-end prices and today's share count, so buybacks are ignored there.
+- Brazilian share counts come from the DFP capital composition file. Prices for companies with
+  ON and PN classes use the ON ticker.
+- This is a screen, not advice.

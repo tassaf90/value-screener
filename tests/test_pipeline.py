@@ -1,0 +1,184 @@
+import io
+import zipfile
+
+import pandas as pd
+import pytest
+
+from value_screener import db, metrics, scoring
+from value_screener.sources import cvm, sec
+
+
+def fact(val, end, start=None, form="10-K", filed=None):
+    f = {"val": val, "end": end, "form": form, "filed": filed or f"{int(end[:4]) + 1}-02-15"}
+    if start:
+        f["start"] = start
+    return f
+
+
+def make_companyfacts(years=range(2015, 2025)):
+    def dur(tag, fn, unit="USD"):
+        return {tag: {"units": {unit: [fact(fn(y), f"{y}-12-31", f"{y}-01-01") for y in years]}}}
+
+    def inst(tag, fn):
+        return {tag: {"units": {"USD": [fact(fn(y), f"{y}-12-31") for y in years]}}}
+
+    g = {}
+    g.update(dur("Revenues", lambda y: 1000 * 1.08 ** (y - 2015)))
+    g.update(dur("CostOfRevenue", lambda y: 400 * 1.08 ** (y - 2015)))
+    g.update(dur("OperatingIncomeLoss", lambda y: 300 * 1.08 ** (y - 2015)))
+    g.update(dur("InterestExpense", lambda y: 10))
+    g.update(dur("NetIncomeLoss", lambda y: 220 * 1.08 ** (y - 2015)))
+    g.update(dur("NetCashProvidedByUsedInOperatingActivities", lambda y: 260 * 1.08 ** (y - 2015)))
+    g.update(dur("PaymentsToAcquirePropertyPlantAndEquipment", lambda y: 50))
+    g.update(dur("DepreciationDepletionAndAmortization", lambda y: 40))
+    g.update(dur("IncomeTaxExpenseBenefit", lambda y: 60))
+    g.update(dur("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest", lambda y: 280))
+    g.update(dur("WeightedAverageNumberOfDilutedSharesOutstanding", lambda y: 100 - (y - 2015), "shares"))
+    g.update(dur("EarningsPerShareDiluted", lambda y: 2.2 * 1.1 ** (y - 2015), "USD/shares"))
+    g.update(inst("Assets", lambda y: 2000))
+    g.update(inst("AssetsCurrent", lambda y: 800))
+    g.update(inst("LiabilitiesCurrent", lambda y: 300))
+    g.update(inst("Liabilities", lambda y: 700))
+    g.update(inst("StockholdersEquity", lambda y: 1300))
+    g.update(inst("RetainedEarningsAccumulatedDeficit", lambda y: 900))
+    g.update(inst("CashAndCashEquivalentsAtCarryingValue", lambda y: 200))
+    g.update(inst("LongTermDebt", lambda y: 150))
+    # A quarterly fact and a restatement that must be handled.
+    g["Revenues"]["units"]["USD"].append(fact(999, "2024-03-31", "2024-01-01", form="10-Q"))
+    g["NetIncomeLoss"]["units"]["USD"].append(fact(500, "2023-12-31", "2023-01-01", filed="2025-02-15"))
+    return {"cik": 1, "facts": {"us-gaap": g}}
+
+
+def test_sec_parse_annual_rows():
+    df = parse = sec.parse_companyfacts(make_companyfacts())
+    assert list(df["fiscal_year"]) == list(range(2015, 2025))
+    r2023 = df[df.fiscal_year == 2023].iloc[0]
+    assert r2023["net_income"] == 500  # latest filing wins
+    assert r2023["gross_profit"] == pytest.approx(r2023["revenue"] - r2023["cogs"])
+    assert r2023["total_debt"] == 150
+    assert df["revenue"].iloc[-1] != 999  # 10-Q ignored
+
+
+def test_financial_sic():
+    assert sec.is_financial_sic(6022) and sec.is_financial_sic(6798)
+    assert not sec.is_financial_sic(3571) and not sec.is_financial_sic(None)
+
+
+def test_metrics_and_scores_for_a_quality_compounder():
+    df = sec.parse_companyfacts(make_companyfacts())
+    ctx = metrics.Context(market="US", price=20.0, shares_outstanding=91, high_52w=32.0,
+                          yearly_close={y: 25.0 for y in range(2015, 2025)})
+    m = metrics.compute(df, ctx)
+    assert m["roic_avg"] > 0.15
+    assert m["roic_hit_rate"] == 1.0
+    assert m["fcf_positive_rate"] == 1.0
+    assert m["revenue_cagr"] == pytest.approx(0.08, abs=0.005)
+    assert m["share_change"] < 0
+    assert m["net_debt_ebitda"] == 0.0  # net cash
+    assert m["drawdown_52w"] == pytest.approx(0.375)
+    s = scoring.score_company(m, "US")
+    assert s["score_quality"] > 70
+    assert s["score_pabrai"] > 80
+    assert 0 <= s["total"] <= 100
+    assert s["coverage"] > 0.8
+
+
+def test_score_metric_direction():
+    assert scoring.score_metric("roic_avg", 0.20) == 100
+    assert scoring.score_metric("roic_avg", 0.05) == 0
+    assert scoring.score_metric("net_debt_ebitda", 0.0) == 100  # lower is better
+    assert scoring.score_metric("net_debt_ebitda", 2.0) == pytest.approx(50)
+    assert scoring.score_metric("roic_avg", None) is None
+
+
+def _dfp_csv(rows, stmt, year):
+    cols = ["CNPJ_CIA", "DT_REFER", "VERSAO", "DENOM_CIA", "CD_CVM", "GRUPO_DFP", "MOEDA", "ESCALA_MOEDA",
+            "ORDEM_EXERC", "DT_INI_EXERC", "DT_FIM_EXERC", "CD_CONTA", "DS_CONTA", "VL_CONTA", "ST_CONTA_FIXA"]
+    out = [";".join(cols)]
+    for code, desc, val in rows:
+        out.append(";".join(["12.345.678/0001-90", f"{year}-12-31", "1", "ACME SA", "009999", "x", "REAL", "MIL",
+                             "ÚLTIMO", f"{year}-01-01", f"{year}-12-31", code, desc, str(val), "S"]))
+        out.append(";".join(["12.345.678/0001-90", f"{year}-12-31", "1", "ACME SA", "009999", "x", "REAL", "MIL",
+                             "PENÚLTIMO", f"{year-1}-01-01", f"{year-1}-12-31", code, desc, "1", "S"]))
+    return "\n".join(out).encode("latin-1")
+
+
+def make_dfp_zip(path, year):
+    stmts = {
+        "BPA": [("1", "Ativo Total", 2000), ("1.01", "Ativo Circulante", 800), ("1.01.01", "Caixa", 150),
+                ("1.01.02", "Aplicações Financeiras", 50)],
+        "BPP": [("2.01", "Passivo Circulante", 300), ("2.01.04", "Empréstimos e Financiamentos", 40),
+                ("2.02", "Passivo Não Circulante", 400), ("2.02.01", "Empréstimos e Financiamentos", 110),
+                ("2.03", "Patrimônio Líquido Consolidado", 1300), ("2.03.04", "Reservas de Lucros", 900)],
+        "DRE": [("3.01", "Receita de Venda", 1000), ("3.02", "Custo dos Bens", -400), ("3.03", "Resultado Bruto", 600),
+                ("3.05", "Resultado Antes do Resultado Financeiro", 300), ("3.06.02", "Despesas Financeiras", -20),
+                ("3.07", "Resultado Antes dos Tributos", 280), ("3.08", "Imposto de Renda e CSLL", -80),
+                ("3.11", "Lucro/Prejuízo Consolidado do Período", 200)],
+        "DFC_MI": [("6.01", "Caixa Líquido Atividades Operacionais", 260),
+                   ("6.01.01.02", "Depreciação e amortização", 40),
+                   ("6.02.01", "Aquisição de imobilizado", -45), ("6.02.02", "Adições ao intangível", -5),
+                   ("6.03.01", "Dividendos pagos", -60)],
+    }
+    with zipfile.ZipFile(path, "w") as zf:
+        for stmt, rows in stmts.items():
+            zf.writestr(f"dfp_cia_aberta_{stmt}_con_{year}.csv", _dfp_csv(rows, stmt, year))
+        zf.writestr(f"dfp_cia_aberta_composicao_capital_{year}.csv",
+                    "CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;QT_ACAO_TOTAL_CAP_INTEGR;QT_ACAO_TOTAL_TESOURO\n"
+                    "12.345.678/0001-90;2024-12-31;1;ACME SA;009999;1000;20\n".encode("latin-1"))
+
+
+def test_cvm_parse_year(tmp_path):
+    path = tmp_path / "dfp_cia_aberta_2024.zip"
+    make_dfp_zip(path, 2024)
+    df = cvm.parse_dfp_year(path)
+    assert len(df) == 1
+    r = df.iloc[0]
+    assert r["revenue"] == 1_000_000  # thousands -> units
+    assert r["cogs"] == 400_000 and r["interest_expense"] == 20_000 and r["income_tax"] == 80_000
+    assert r["cash"] == 200_000 and r["total_debt"] == 150_000 and r["total_liabilities"] == 700_000
+    assert r["capex"] == 50_000 and r["depreciation"] == 40_000 and r["dividends_paid"] == 60_000
+    assert r["shares_diluted"] == 980
+    assert r["fiscal_year"] == 2024 and r["cd_cvm"] == "9999"
+
+
+def test_register_flags():
+    cad = pd.DataFrame({"CNPJ_CIA": ["1", "2"], "CD_CVM": ["1", "2"], "SIT": ["ATIVO", "CANCELADA"],
+                        "SETOR_ATIV": ["Bancos", "Energia Elétrica"], "CONTROLE_ACIONARIO": ["PRIVADO", "ESTATAL"]})
+    reg = cvm.parse_register(cad)
+    assert list(reg["is_financial"]) == [True, False]
+    assert list(reg["state_controlled"]) == [False, True]
+    assert list(reg["active"]) == [True, False]
+
+
+def test_end_to_end_ranking(tmp_path):
+    conn = db.connect(tmp_path / "t.db")
+    df = sec.parse_companyfacts(make_companyfacts())
+    db.upsert_company(conn, company_id="US:1", market="US", name="Good Co", ticker="GOOD", is_financial=0)
+    db.replace_fundamentals(conn, "US:1", df)
+    db.upsert_market(conn, company_id="US:1", as_of="2026-12-01", price=20.0, shares_outstanding=91,
+                     high_52w=32.0, avg_daily_value=1e6, dividend_yield=0.01)
+    db.upsert_company(conn, company_id="US:2", market="US", name="Thin Co", ticker="THIN", is_financial=0)
+    db.replace_fundamentals(conn, "US:2", df.tail(2))
+    conn.commit()
+    ranking = scoring.build_ranking(conn)
+    top = ranking.iloc[0]
+    assert top["ticker"] == "GOOD" and top["rank"] == 1 and top["eligible"]
+    thin = ranking[ranking.ticker == "THIN"].iloc[0]
+    assert not thin["eligible"] and "short history" in thin["flags"]
+
+    from value_screener import report
+    csv_path, md_path = report.write(ranking, tmp_path / "out")
+    assert "GOOD" in md_path.read_text()
+
+
+def test_market_snapshot():
+    from value_screener.sources import market
+    idx = pd.date_range("2016-01-01", periods=2600, freq="D")
+    hist = pd.DataFrame({"Close": [10.0] * 2599 + [8.0], "Volume": 1000, "Dividends": 0.0}, index=idx)
+    hist.loc[idx[-10], "Dividends"] = 0.4
+    snap = market.market_snapshot(hist, 50.0)
+    assert snap["price"] == 8.0 and snap["high_52w"] == 10.0
+    assert snap["dividend_yield"] == pytest.approx(0.05)
+    closes = market.yearly_closes(hist)
+    assert closes[2016] == 10.0 and closes[max(closes)] == 8.0
+    assert market.yahoo_symbol("BR", "WEGE3") == "WEGE3.SA" and market.yahoo_symbol("US", "BRK.B") == "BRK-B"

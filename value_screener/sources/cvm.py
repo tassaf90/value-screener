@@ -1,0 +1,312 @@
+"""CVM open data: DFP annual statements -> yearly fundamentals for Brazilian companies.
+
+Files (all public, no key):
+  * DFP, one ZIP per year:  dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_<YEAR>.zip
+  * Company register:       dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv
+  * FCA (tickers, B3 listing segment): dados/CIA_ABERTA/DOC/FCA/DADOS/fca_cia_aberta_<YEAR>.zip
+CSV files are ';'-separated and latin-1 encoded. Values are in thousands when ESCALA_MOEDA is 'MIL'.
+"""
+from __future__ import annotations
+
+import io
+import logging
+import re
+import unicodedata
+import zipfile
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+from .. import config, db
+
+log = logging.getLogger(__name__)
+
+BASE = "https://dados.cvm.gov.br/dados/CIA_ABERTA"
+DFP_URL = BASE + "/DOC/DFP/DADOS/dfp_cia_aberta_{year}.zip"
+FCA_URL = BASE + "/DOC/FCA/DADOS/fca_cia_aberta_{year}.zip"
+CAD_URL = BASE + "/CAD/DADOS/cad_cia_aberta.csv"
+
+FIRST_YEAR = 2010
+STATEMENTS = ["BPA", "BPP", "DRE", "DFC_MI", "DFC_MD"]
+
+# Standard account codes for non-financial companies.
+CODE_MAP = {
+    "revenue": "3.01",
+    "cogs": "3.02",
+    "gross_profit": "3.03",
+    "ebit": "3.05",
+    "interest_expense": "3.06.02",
+    "pretax_income": "3.07",
+    "income_tax": "3.08",
+    "net_income": "3.11",
+    "total_assets": "1",
+    "current_assets": "1.01",
+    "current_liabilities": "2.01",
+    "equity": "2.03",
+    "ocf": "6.01",
+}
+SUM_MAP = {
+    "cash": ["1.01.01", "1.01.02"],               # cash + short-term investments
+    "total_debt": ["2.01.04", "2.02.01"],         # loans and financing, current + non-current
+    "total_liabilities": ["2.01", "2.02"],
+    "retained_earnings": ["2.03.04", "2.03.05"],  # profit reserves + retained earnings
+}
+NEGATE = {"cogs", "interest_expense", "income_tax"}  # stored as negatives in the DRE
+
+FINANCIAL_SECTOR = re.compile(r"banc|segur|financ|previd|capitaliza|securitiza|arrendamento|resseguro")
+
+
+def _norm(text: str) -> str:
+    text = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode()
+    return text.lower().strip()
+
+
+def _col(df: pd.DataFrame, *candidates: str) -> str | None:
+    """Find a column by name, ignoring case, accents and underscores."""
+    norm = {re.sub(r"[^a-z0-9]", "", _norm(c)): c for c in df.columns}
+    for cand in candidates:
+        key = re.sub(r"[^a-z0-9]", "", _norm(cand))
+        if key in norm:
+            return norm[key]
+    return None
+
+
+def _cnpj(value) -> str:
+    return re.sub(r"\D", "", str(value)).zfill(14)
+
+
+class CvmClient:
+    def __init__(self, cache_dir: Path | None = None):
+        self.cache_dir = Path(cache_dir or config.DATA_DIR / "cvm")
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.session = requests.Session()
+
+    def _download(self, url: str, refresh: bool) -> Path | None:
+        path = self.cache_dir / url.rsplit("/", 1)[1]
+        if path.exists() and not refresh:
+            return path
+        resp = self.session.get(url, timeout=600)
+        if resp.status_code == 404:
+            return None
+        resp.raise_for_status()
+        path.write_bytes(resp.content)
+        return path
+
+    def dfp_zip(self, year: int, refresh: bool = False) -> Path | None:
+        # Recent years change as late filings arrive, so always refresh the last two.
+        return self._download(DFP_URL.format(year=year), refresh or year >= date.today().year - 1)
+
+    def fca_zip(self, year: int, refresh: bool = False) -> Path | None:
+        return self._download(FCA_URL.format(year=year), refresh)
+
+    def register(self, refresh: bool = True) -> pd.DataFrame:
+        path = self._download(CAD_URL, refresh)
+        return pd.read_csv(path, sep=";", encoding="latin-1", dtype=str)
+
+
+# ---------------------------------------------------------------- parsing
+
+def _read_member(zf: zipfile.ZipFile, pattern: str) -> pd.DataFrame | None:
+    names = [n for n in zf.namelist() if re.search(pattern, n, re.I)]
+    if not names:
+        return None
+    with zf.open(names[0]) as fh:
+        return pd.read_csv(io.TextIOWrapper(fh, encoding="latin-1"), sep=";", dtype=str)
+
+
+def read_dfp_zip(path: Path) -> tuple[pd.DataFrame, pd.DataFrame | None]:
+    """Return (statement lines, share counts) of one DFP year.
+
+    Lines are consolidated when the company files consolidated statements,
+    otherwise individual. Only the current year (ORDEM_EXERC = 'ULTIMO') and the
+    latest version of each filing are kept.
+    """
+    frames = []
+    with zipfile.ZipFile(path) as zf:
+        for stmt in STATEMENTS:
+            for scope in ("con", "ind"):
+                df = _read_member(zf, rf"_{stmt}_{scope}_\d{{4}}\.csv$")
+                if df is not None and not df.empty:
+                    df["SCOPE"] = scope
+                    df["STMT"] = stmt
+                    frames.append(df)
+        shares = _read_member(zf, r"composicao_capital_\d{4}\.csv$")
+    if not frames:
+        return pd.DataFrame(), shares
+    lines = pd.concat(frames, ignore_index=True)
+
+    lines = lines[lines["ORDEM_EXERC"].map(_norm) == "ultimo"].copy()
+    lines["VERSAO"] = pd.to_numeric(lines["VERSAO"], errors="coerce")
+    latest = lines.groupby("CD_CVM")["VERSAO"].transform("max")
+    lines = lines[lines["VERSAO"] == latest]
+    # Prefer consolidated per company.
+    has_con = lines[lines["SCOPE"] == "con"].groupby("CD_CVM").size()
+    lines = lines[(lines["SCOPE"] == "con") | ~lines["CD_CVM"].isin(has_con.index)]
+
+    scale = lines["ESCALA_MOEDA"].map(_norm).map({"mil": 1000.0}).fillna(1.0)
+    lines["VALUE"] = pd.to_numeric(lines["VL_CONTA"], errors="coerce") * scale
+    lines["DESC"] = lines["DS_CONTA"].map(_norm)
+    return lines, shares
+
+
+def _sum_matching(sub: pd.DataFrame, prefix: str, words_any: list[str], words_also: list[str] | None = None,
+                  negative_only: bool = False) -> float | None:
+    mask = sub["CD_CONTA"].str.startswith(prefix + ".") & sub["DESC"].map(lambda d: any(w in d for w in words_any))
+    if words_also:
+        mask &= sub["DESC"].map(lambda d: any(w in d for w in words_also))
+    vals = sub.loc[mask, "VALUE"].dropna()
+    if negative_only:
+        vals = vals[vals < 0]
+    # Avoid double counting a parent line and its children: keep the shallowest codes.
+    if vals.empty:
+        return None
+    depth = sub.loc[vals.index, "CD_CONTA"].str.count(r"\.")
+    return float(vals[depth == depth.min()].abs().sum())
+
+
+def company_year(sub: pd.DataFrame) -> dict:
+    """Map one company's lines of one year into the common yearly fields."""
+    by_code = sub.drop_duplicates("CD_CONTA", keep="last").set_index("CD_CONTA")["VALUE"]
+    row: dict = {}
+    for field, code in CODE_MAP.items():
+        val = by_code.get(code)
+        row[field] = None if val is None or pd.isna(val) else float(val)
+    for field, codes in SUM_MAP.items():
+        vals = [by_code.get(c) for c in codes]
+        vals = [v for v in vals if v is not None and not pd.isna(v)]
+        row[field] = float(sum(vals)) if vals else None
+    for field in NEGATE:
+        if row.get(field) is not None:
+            row[field] = -row[field] if field == "income_tax" else abs(row[field])
+
+    row["capex"] = _sum_matching(sub, "6.02", ["imobilizado", "intangivel"],
+                                 ["aquisi", "adic", "compra", "investimento", "aplicac"], negative_only=True)
+    row["depreciation"] = _sum_matching(sub, "6.01", ["deprecia", "amortiza", "exaust"])
+    row["dividends_paid"] = _sum_matching(sub, "6.03", ["dividend", "juros sobre"], negative_only=True)
+    return row
+
+
+def shares_by_company(shares: pd.DataFrame | None) -> dict[str, float]:
+    if shares is None or shares.empty:
+        return {}
+    cvm = _col(shares, "CD_CVM")
+    cnpj = _col(shares, "CNPJ_CIA")
+    total = _col(shares, "QT_ACAO_TOTAL_CAP_INTEGR")
+    treasury = _col(shares, "QT_ACAO_TOTAL_TESOURO")
+    if not total or not (cvm or cnpj):
+        return {}
+    df = shares.copy()
+    df["_n"] = pd.to_numeric(df[total], errors="coerce") - (
+        pd.to_numeric(df[treasury], errors="coerce").fillna(0) if treasury else 0
+    )
+    key = cvm or cnpj
+    return df.groupby(key)["_n"].last().dropna().to_dict()
+
+
+def parse_dfp_year(path: Path) -> pd.DataFrame:
+    lines, shares = read_dfp_zip(path)
+    if lines.empty:
+        return pd.DataFrame()
+    share_map = shares_by_company(shares)
+    rows = []
+    for cd_cvm, sub in lines.groupby("CD_CVM"):
+        row = company_year(sub)
+        end = sub["DT_FIM_EXERC"].dropna().max() if "DT_FIM_EXERC" in sub else sub["DT_REFER"].iloc[0]
+        row.update(
+            cd_cvm=str(cd_cvm).lstrip("0") or "0",
+            cnpj=_cnpj(sub["CNPJ_CIA"].iloc[0]),
+            name=sub["DENOM_CIA"].iloc[0],
+            period_end=end,
+            fiscal_year=int(str(end)[:4]),
+            currency="BRL",
+            shares_diluted=share_map.get(cd_cvm),
+        )
+        if row["shares_diluted"] and row["net_income"] is not None:
+            row["eps_diluted"] = row["net_income"] / row["shares_diluted"]
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def parse_register(cad: pd.DataFrame) -> pd.DataFrame:
+    """Company register -> cnpj, sector, active flag, state control, financial flag."""
+    out = pd.DataFrame({
+        "cnpj": cad[_col(cad, "CNPJ_CIA")].map(_cnpj),
+        "cd_cvm": cad[_col(cad, "CD_CVM")].astype(str).str.lstrip("0"),
+        "sector": cad[_col(cad, "SETOR_ATIV")].fillna(""),
+        "status": cad[_col(cad, "SIT")].fillna(""),
+        "control": cad[_col(cad, "CONTROLE_ACIONARIO")].fillna("") if _col(cad, "CONTROLE_ACIONARIO") else "",
+    })
+    out["active"] = out["status"].map(_norm).str.startswith("ativo")
+    out["state_controlled"] = out["control"].map(_norm).str.contains("estatal")
+    out["is_financial"] = out["sector"].map(_norm).str.contains(FINANCIAL_SECTOR)
+    return out.drop_duplicates("cd_cvm", keep="last")
+
+
+def parse_tickers(fca_zip: Path) -> pd.DataFrame:
+    """FCA securities file -> cnpj, ticker (ON share preferred), B3 listing segment."""
+    with zipfile.ZipFile(fca_zip) as zf:
+        vm = _read_member(zf, r"valor_mobiliario_\d{4}\.csv$")
+    if vm is None:
+        return pd.DataFrame(columns=["cnpj", "ticker", "segment"])
+    cnpj, code = _col(vm, "CNPJ_Companhia", "CNPJ_CIA"), _col(vm, "Codigo_Negociacao")
+    seg, end = _col(vm, "Segmento"), _col(vm, "Data_Fim_Negociacao")
+    df = pd.DataFrame({"cnpj": vm[cnpj].map(_cnpj), "ticker": vm[code].fillna("").str.strip().str.upper(),
+                       "segment": vm[seg].fillna("") if seg else ""})
+    if end:
+        df = df[vm[end].isna() | (vm[end].fillna("") == "")]
+    df = df[df["ticker"].str.match(r"^[A-Z]{4}\d{1,2}$")]
+    # Prefer ON (…3), then PN (…4), then units (…11).
+    rank = {"3": 0, "4": 1, "11": 2}
+    df["rank"] = df["ticker"].str.extract(r"(\d+)$")[0].map(rank).fillna(9)
+    return df.sort_values("rank").drop_duplicates("cnpj")[["cnpj", "ticker", "segment"]]
+
+
+# ---------------------------------------------------------------- ingestion
+
+def ingest(conn, client: CvmClient, first_year: int = FIRST_YEAR, last_year: int | None = None) -> int:
+    last_year = last_year or date.today().year
+    years = []
+    for year in range(first_year, last_year + 1):
+        path = client.dfp_zip(year)
+        if path is None:
+            continue
+        log.info("CVM: parsing DFP %d", year)
+        years.append(parse_dfp_year(path))
+    if not years:
+        return 0
+    allyears = pd.concat(years, ignore_index=True)
+
+    register = parse_register(client.register())
+    tickers = pd.DataFrame(columns=["cnpj", "ticker", "segment"])
+    for year in range(last_year, last_year - 3, -1):
+        fca = client.fca_zip(year)
+        if fca is not None:
+            tickers = parse_tickers(fca)
+            break
+
+    reg = register.set_index("cd_cvm")
+    tick = tickers.set_index("cnpj")
+    stored = 0
+    for cd_cvm, df in allyears.groupby("cd_cvm"):
+        info = reg.loc[cd_cvm] if cd_cvm in reg.index else None
+        if info is not None and not info["active"]:
+            continue
+        cnpj = df["cnpj"].iloc[-1]
+        ticker = tick.loc[cnpj, "ticker"] if cnpj in tick.index else None
+        if not ticker:
+            continue  # not listed on B3 (debt-only issuers, delisted)
+        cid = f"BR:{cd_cvm}"
+        db.upsert_company(
+            conn, company_id=cid, market="BR", name=df["name"].iloc[-1], ticker=ticker,
+            sector=None if info is None else info["sector"],
+            is_financial=int(bool(info is not None and info["is_financial"])),
+            state_controlled=int(bool(info is not None and info["state_controlled"])),
+            listing_segment=tick.loc[cnpj, "segment"] or None,
+        )
+        yearly = df.sort_values("period_end").drop_duplicates("fiscal_year", keep="last")
+        db.replace_fundamentals(conn, cid, yearly)
+        stored += 1
+    conn.commit()
+    return stored
