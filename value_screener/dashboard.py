@@ -70,6 +70,7 @@ def load_qualitative(path: Path = QUAL_PATH) -> dict:
     cutoff = (pd.Timestamp.today() - pd.DateOffset(months=36)).strftime("%Y-%m")
     for q in cache.values():
         q["bad_press"] = [b for b in q.get("bad_press") or [] if str(b.get("date") or "9999")[:7] >= cutoff]
+        q["bad_press"].sort(key=lambda b: str(b.get("date") or ""), reverse=True)
     return cache
 
 

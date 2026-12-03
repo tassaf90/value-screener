@@ -267,7 +267,7 @@ function qualBlock(c) {
   const list = a => (a && a.length) ? '<ul>' + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p style="color:var(--q)">None found</p>';
   const fx = (t, o) => { o = o || {}; const y = o.exposed === 'Yes';
     return '<div><h4>' + t + '</h4><p><span class="yn' + (y ? ' y' : '') + '">' + esc(o.exposed || 'n/a') + '</span>' + (y && o.which ? ' ' + esc(o.which) : '') + '</p></div>'; };
-  const press = (q.bad_press || []).map(b => (b.date ? b.date + ': ' : '') + b.headline + (b.impact ? ' (' + b.impact + ')' : ''));
+  const press = (q.bad_press || []).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).map(b => (b.date ? b.date + ': ' : '') + b.headline + (b.impact ? ' (' + b.impact + ')' : ''));
   return '<h2 style="font-size:22px;margin-top:28px">About the company</h2><p class="lede" style="font-size:13px">For information only, not part of the score. Researched ' + esc(q.updated || '') + '.</p>' +
     '<div class="qual"><div><h4>Company overview</h4><p>' + esc(q.overview || '') + '</p>' + (q.business_model ? '<p><b>Business model.</b> ' + esc(q.business_model) + '</p>' : '') + '</div>' +
     '<div><h4>Main competitors</h4>' + list(q.competitors) + '</div>' +
