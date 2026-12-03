@@ -50,7 +50,7 @@ def main(argv=None) -> None:
     if args.cmd in ("prices", "all"):
         from .sources import market
         rates = market.update_rates(conn)
-        print(f"Selic {rates['selic']:.2%}")
+        print(f"Selic {rates['selic']:.2%}" if "selic" in rates else "Selic unavailable, using the fallback rate")
         print(f"Prices: updated {market.update_prices(conn)} companies")
     if args.cmd in ("rank", "all"):
         df = scoring.build_ranking(conn)

@@ -187,3 +187,18 @@ def test_market_snapshot():
 def test_sec_user_agent_is_cleaned(tmp_path):
     client = sec.SecClient(user_agent="Jane Doe\njane@example.com \n", cache_dir=tmp_path)
     assert client.session.headers["User-Agent"] == "Jane Doe jane@example.com"
+
+
+def test_update_rates(tmp_path, monkeypatch):
+    from value_screener.sources import market
+
+    def fake(series, start, end):
+        if series == market.SELIC_TARGET:
+            return [{"data": "10/12/2026", "valor": "15,00"}]
+        return [{"data": f"01/{m:02d}/{start.year}", "valor": "0,50"} for m in range(1, 13)]
+
+    monkeypatch.setattr(market, "_sgs", fake)
+    conn = db.connect(tmp_path / "r.db")
+    out = market.update_rates(conn)
+    assert out["selic"] == pytest.approx(0.15)
+    assert db.get_macro(conn, "ipca_2017") == pytest.approx(1.005 ** 12 - 1)

@@ -12,7 +12,8 @@ from .. import db
 
 log = logging.getLogger(__name__)
 
-SGS_URL = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{series}/dados/ultimos/{n}?formato=json"
+SGS_RANGE_URL = ("https://api.bcb.gov.br/dados/serie/bcdata.sgs.{series}/dados"
+                 "?formato=json&dataInicial={start}&dataFinal={end}")
 SELIC_TARGET = 432   # % per year
 IPCA_MONTHLY = 433   # % per month
 
@@ -85,18 +86,38 @@ def update_prices(conn, only_missing: bool = False, pause: float = 0.2) -> int:
     return done
 
 
+def _sgs(series: int, start: date, end: date) -> list[dict]:
+    """One SGS series between two dates. The API caps windows at 10 years and `ultimos` at 20 points."""
+    url = SGS_RANGE_URL.format(series=series, start=start.strftime("%d/%m/%Y"), end=end.strftime("%d/%m/%Y"))
+    data = requests.get(url, timeout=30).json()
+    if not isinstance(data, list):
+        raise ValueError(f"BCB series {series}: unexpected answer {str(data)[:200]}")
+    return data
+
+
 def update_rates(conn) -> dict:
-    """Store the current Selic target and IPCA inflation for each calendar year."""
-    sel = requests.get(SGS_URL.format(series=SELIC_TARGET, n=1), timeout=30).json()
-    ipca = requests.get(SGS_URL.format(series=IPCA_MONTHLY, n=240), timeout=30).json()
-    selic = float(sel[-1]["valor"].replace(",", ".")) / 100
-    today = date.today().isoformat()
-    db.set_macro(conn, "selic", selic, today)
-    yearly: dict[int, float] = {}
-    for m in ipca:  # data like "01/03/2025"
-        year = int(m["data"][-4:])
-        yearly[year] = yearly.get(year, 1.0) * (1 + float(m["valor"].replace(",", ".")) / 100)
-    for year, factor in yearly.items():
-        db.set_macro(conn, f"ipca_{year}", factor - 1, today)
+    """Store the current Selic target and IPCA inflation for each calendar year (since 2006)."""
+    today = date.today()
+    result: dict = {}
+    try:
+        sel = _sgs(SELIC_TARGET, date(today.year - 1, 1, 1), today)
+        selic = float(sel[-1]["valor"].replace(",", ".")) / 100
+        db.set_macro(conn, "selic", selic, today.isoformat())
+        result["selic"] = selic
+    except Exception as exc:  # fall back to config.BR_FALLBACK_SELIC in scoring
+        log.warning("Selic download failed: %s", exc)
+    try:
+        months: list[dict] = []
+        for start_year in (today.year - 19, today.year - 9):
+            months += _sgs(IPCA_MONTHLY, date(start_year, 1, 1), date(min(start_year + 9, today.year), 12, 31))
+        yearly: dict[int, float] = {}
+        for m in months:  # "data" looks like "01/03/2025"
+            year = int(m["data"][-4:])
+            yearly[year] = yearly.get(year, 1.0) * (1 + float(m["valor"].replace(",", ".")) / 100)
+        for year, factor in yearly.items():
+            db.set_macro(conn, f"ipca_{year}", factor - 1, today.isoformat())
+        result["ipca_years"] = len(yearly)
+    except Exception as exc:
+        log.warning("IPCA download failed: %s", exc)
     conn.commit()
-    return {"selic": selic, "ipca_years": len(yearly)}
+    return result
