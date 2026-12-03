@@ -218,11 +218,14 @@ def parse_companyfacts(facts_json: dict) -> pd.DataFrame:
 
         if row["gross_profit"] is None and row["revenue"] is not None and row["cogs"] is not None:
             row["gross_profit"] = row["revenue"] - row["cogs"]
-        if row["total_liabilities"] is None and row["total_assets"] is not None and row["equity"] is not None:
-            row["total_liabilities"] = row["total_assets"] - row["equity"]
         for pos in ("interest_expense", "capex", "dividends_paid"):
             if row[pos] is not None:
                 row[pos] = abs(row[pos])
+        # Some filers (e.g. homebuilders) do not tag operating income: rebuild it from pre-tax income.
+        if row["ebit"] is None and row["pretax_income"] is not None:
+            row["ebit"] = row["pretax_income"] + (row["interest_expense"] or 0.0)
+        if row["total_liabilities"] is None and row["total_assets"] is not None and row["equity"] is not None:
+            row["total_liabilities"] = row["total_assets"] - row["equity"]
         rows.append(row)
 
     df = pd.DataFrame(rows)
