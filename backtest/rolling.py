@@ -190,7 +190,11 @@ def main(src_db: str) -> None:
                     r = [x for x in r if x is not None]
                     per[f"{vname}_{scope}_top{n}"] = {
                         "return": float(np.mean(r)) if r else None,
-                        "picks": [f"{t} ({rets.get(c, float('nan')):+.0%})" for t, c in zip(picks["ticker"], picks["company_id"])]}
+                        "picks": [f"{t} ({rets.get(c, float('nan')):+.0%})" for t, c in zip(picks["ticker"], picks["company_id"])],
+                        "detail": [{"ticker": t, "name": nm, "rank_overall": int(rk_), "rank_in_scope": i + 1,
+                                    "score": round(float(sc), 1), "return": rets.get(c)}
+                                   for i, (t, nm, rk_, sc, c) in enumerate(zip(picks["ticker"], picks["name"], picks["rank"],
+                                                                                picks["total"], picks["company_id"]))]}
             per[f"{vname}_ranked"] = int(len(ranked))
         per["improved_ranked"] = per["all_changes_ranked"]
         periods.append(per)
