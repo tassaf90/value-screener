@@ -14,7 +14,9 @@ def _pct(x):
 
 
 def _num(x, fmt="{:.0f}"):
-    return "" if pd.isna(x) else fmt.format(x)
+    if pd.isna(x):
+        return ""
+    return "n/m" if x >= 99 else fmt.format(x)
 
 
 def write(df: pd.DataFrame, out_dir: Path, top_n: int = config.TOP_N, market: str | None = None) -> tuple[Path, Path]:

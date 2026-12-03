@@ -60,6 +60,7 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
     funds = pd.read_sql("SELECT * FROM fundamentals", conn)
     funds_by = dict(tuple(funds.groupby("company_id")))
     sectors = dict(conn.execute("SELECT company_id, COALESCE(sector, '') FROM companies").fetchall())
+    mshares = dict(conn.execute("SELECT company_id, shares_outstanding FROM market").fetchall())
     companies = []
     for r in ranking.to_dict("records"):
         mk = r["market"]
@@ -74,7 +75,8 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
             "scores": {s: _clean(r.get(f"score_{s}")) for s in scoring.STAGES},
             "m": {k: _clean(r.get(k)) for k in names},
             "pts": {k: _clean(scoring.score_metric(k, r.get(k))) for k in names},
-            "h": _history(funds_by[r["company_id"]]) if r["company_id"] in funds_by else None,
+            "h": _history(scoring.fix_share_units(funds_by[r["company_id"]], mshares.get(r["company_id"]))
+                          if mk == "BR" else funds_by[r["company_id"]]) if r["company_id"] in funds_by else None,
         })
     prev_top: list[str] = []
     if previous and previous.exists():

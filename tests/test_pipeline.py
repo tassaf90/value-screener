@@ -234,3 +234,11 @@ def test_dashboard_export(tmp_path):
     c = data["companies"][0]
     assert c["ticker"] == "GOOD" and c["rank"] == 1 and len(c["h"]["year"]) == 10
     assert c["pts"]["roic_avg"] == 100 and "pe" in c["m"]
+
+
+def test_fix_share_units():
+    f = pd.DataFrame({"fiscal_year": [2024, 2025], "shares_diluted": [4268.72e3, 4268779e3],
+                      "net_income": [30e9, 12e9], "eps_diluted": [7000.0, 2.8]})
+    out = scoring.fix_share_units(f, 4.27e9)
+    assert out["shares_diluted"].tolist() == pytest.approx([4268.72e6, 4268.779e6])
+    assert out["eps_diluted"].iloc[0] == pytest.approx(30e9 / 4268.72e6)

@@ -49,6 +49,21 @@ def score_company(m: dict, market: str) -> dict:
     return out
 
 
+def fix_share_units(f: pd.DataFrame, market_shares) -> pd.DataFrame:
+    """Some CVM filers report share counts in thousands. Rescale years whose count is about
+    1000x below the market's share count, and rebuild EPS from net income."""
+    if not market_shares or market_shares <= 0 or f["shares_diluted"].isna().all():
+        return f
+    f = f.copy()
+    ratio = market_shares / f["shares_diluted"]
+    scale = ratio.between(300, 3000)
+    if scale.any():
+        f.loc[scale, "shares_diluted"] = f.loc[scale, "shares_diluted"] * 1000
+        ok = f["shares_diluted"] > 0
+        f.loc[ok, "eps_diluted"] = f.loc[ok, "net_income"] / f.loc[ok, "shares_diluted"]
+    return f
+
+
 def build_ranking(conn) -> pd.DataFrame:
     companies = pd.read_sql("SELECT * FROM companies", conn)
     funds = pd.read_sql("SELECT * FROM fundamentals", conn)
@@ -77,6 +92,8 @@ def build_ranking(conn) -> pd.DataFrame:
             inflation=inflation,
             yearly_close=closes_by.get(c.company_id, {}),
         )
+        if c.market == "BR":
+            f = fix_share_units(f, ctx.shares_outstanding)
         m = metrics.compute(f, ctx)
         s = score_company(m, c.market)
         flags = []
