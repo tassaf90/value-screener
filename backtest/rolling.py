@@ -30,6 +30,7 @@ SELIC_DEC = {2013: 0.10, 2014: 0.1175, 2015: 0.1425, 2016: 0.1375, 2017: 0.07, 2
              2020: 0.02, 2021: 0.0925, 2022: 0.1375, 2023: 0.1175, 2024: 0.1225, 2025: 0.15}
 YEARS = sorted(SELIC_DEC)
 OUT = Path("backtest_out/rolling")
+FACTORS: list[dict] = []
 QUALITY_GATE = 0.0  # gate removed
 IMPROVED_WEIGHTS = {**config.STAGE_WEIGHTS, "quality": config.STAGE_WEIGHTS["quality"] + 0.05,
                     "price": config.STAGE_WEIGHTS["price"] - 0.05}
@@ -146,7 +147,7 @@ def main(src_db: str) -> None:
         pit_shares = dict(conn.execute(
             "SELECT company_id, shares_diluted FROM fundamentals f WHERE fiscal_year = "
             "(SELECT MAX(fiscal_year) FROM fundamentals g WHERE g.company_id = f.company_id AND g.shares_diluted > 0)").fetchall())
-        rets = {}
+        rets, mom = {}, {}
         for cid, (mk, ticker, shares_now, h) in hists.items():
             before = h[h.index <= start]
             if before.empty or (start - before.index[-1]).days > 10:
@@ -165,6 +166,9 @@ def main(src_db: str) -> None:
             conn.executemany("INSERT OR REPLACE INTO prices_yearly VALUES (?, ?, ?)",
                              [(cid, y, c) for y, c in yearly_closes(before).items()])
             _, a0 = last_on_or_before(h["Adj Close"], start)
+            _, am = last_on_or_before(h["Adj Close"], start - pd.Timedelta(days=365))
+            if a0 and am:
+                mom[cid] = a0 / am - 1
             d1, a1 = last_on_or_before(h["Adj Close"], end)
             if a0 and a1:
                 rets[cid] = a1 / a0 - 1   # a stock that stopped trading keeps its last price
@@ -175,6 +179,18 @@ def main(src_db: str) -> None:
         for o in ("flags", "roe", "drop", "dcf", "weights"):
             variants[f"only_{o}"] = improve(conn, ranking, SELIC_DEC[year], ipca, frozenset([o]))
         conn.close()
+        fund_pit = pd.read_sql("SELECT company_id, fiscal_year, net_income, ebit, revenue FROM fundamentals ORDER BY fiscal_year", sqlite3_connect(work))
+        chg = {}
+        for cid, g in fund_pit.groupby("company_id"):
+            g = g.dropna(subset=["ebit"])
+            if len(g) >= 2 and g["ebit"].iloc[-2] > 0:
+                chg[cid] = g["ebit"].iloc[-1] / g["ebit"].iloc[-2] - 1
+        cols = list(config.THRESHOLDS) + [f"score_{st}" for st in scoring.STAGES] + ["total", "market_cap"]
+        for r in ranking[ranking["eligible"] & (ranking["market"] == "BR")].to_dict("records"):
+            if r["company_id"] in rets:
+                FACTORS.append({"year": year, "ticker": r["ticker"], "ret": rets[r["company_id"]],
+                                "momentum_12m": mom.get(r["company_id"]), "ebit_change_1y": chg.get(r["company_id"]),
+                                **{k: r.get(k) for k in cols}})
         per = {"year": year, "start": str(start.date()), "end": str(end.date()), "benchmarks": {}}
         for name, s in bench.items():
             _, b0 = last_on_or_before(s, start)
@@ -212,6 +228,25 @@ def main(src_db: str) -> None:
                       "years_beating_ibov": sum(x > p["benchmarks"]["Ibovespa"] for x, p in zip(rs, periods))}
     (OUT / "rolling.json").write_text(json.dumps({"summary": summary, "periods": periods}, indent=1, default=str))
     print(json.dumps(summary, indent=1))
+    fx = pd.DataFrame(FACTORS)
+    fx.to_csv(OUT / "factors.csv", index=False)
+    res = {}
+    for col in fx.columns:
+        if col in ("year", "ticker", "ret"):
+            continue
+        ics, spreads = [], []
+        for y, g in fx[fx["year"] >= 2015].groupby("year"):
+            g = g[[col, "ret"]].apply(pd.to_numeric, errors="coerce").dropna()
+            if len(g) < 20:
+                continue
+            ics.append(g[col].rank().corr(g["ret"].rank()))
+            q = pd.qcut(g[col].rank(method="first"), 5, labels=False)
+            spreads.append(g["ret"][q == 4].mean() - g["ret"][q == 0].mean())
+        if ics:
+            res[col] = {"ic_mean": float(np.mean(ics)), "ic_positive_years": int(sum(i > 0 for i in ics)), "years": len(ics),
+                        "top_minus_bottom_quintile": float(np.mean(spreads))}
+    (OUT / "factor_ic.json").write_text(json.dumps(dict(sorted(res.items(), key=lambda kv: -kv[1]["ic_mean"])), indent=1))
+    print(json.dumps(res, indent=1))
 
 
 def sqlite3_connect(path):
