@@ -23,7 +23,9 @@ jobs:
           git fetch --depth 1 origin results
           mkdir -p backtest_out
           git show origin/results:data/screener.db > /tmp/screener.db
-          python backtest/run_backtest.py /tmp/screener.db 2>&1 | tee backtest_out/log.txt
+          # Add Brazilian filings back to 2010 to the copy only, so a December 2016 screen has history.
+          python -m value_screener --db /tmp/screener.db -v ingest-cvm --first-year 2010 2>&1 | tail -20 | tee backtest_out/ingest.txt
+          python backtest/run_backtest.py /tmp/screener.db --as-of 2016-12-29 --cutoff 2016-09-30 --selic 0.1375 2>&1 | tee backtest_out/log_2016.txt
       - name: Publish to the backtest-results branch
         if: always()
         run: |
