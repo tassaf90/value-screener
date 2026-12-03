@@ -45,7 +45,7 @@ def last_on_or_before(s: pd.Series, when: pd.Timestamp):
     return (s.index[-1], float(s.iloc[-1])) if len(s) else (None, None)
 
 
-def improve(conn, ranking: pd.DataFrame, selic: float, ipca_last: float) -> pd.DataFrame:
+def improve(conn, ranking: pd.DataFrame, selic: float, ipca_last: float, opts=frozenset("flags roe drop dcf weights".split())) -> pd.DataFrame:
     funds = pd.read_sql("SELECT * FROM fundamentals ORDER BY fiscal_year", conn)
     funds_by = dict(tuple(funds.groupby("company_id")))
     state = dict(conn.execute("SELECT company_id, state_controlled FROM companies").fetchall())
@@ -58,20 +58,21 @@ def improve(conn, ranking: pd.DataFrame, selic: float, ipca_last: float) -> pd.D
         if f is not None and len(f):
             f = f.tail(metrics.WINDOW)
             # ROE only over years where equity is a meaningful share of assets
-            roe = [row.net_income / row.equity for row in f.itertuples()
+            roe = None if "roe" not in opts else [row.net_income / row.equity for row in f.itertuples()
                    if _ok(row.net_income) and _ok(row.equity) and row.equity > 0
                    and (not _ok(row.total_assets) or row.equity >= 0.10 * row.total_assets)]
-            m["roe_avg"] = float(np.mean(roe)) if roe else None
-            if m["roe_avg"] is not None and abs(m["roe_avg"]) > 1.0:
-                sane = False
+            if roe is not None:
+                m["roe_avg"] = float(np.mean(roe)) if roe else None
+                if m["roe_avg"] is not None and abs(m["roe_avg"]) > 1.0:
+                    sane = False
             # 52-week drop rewarded only if the latest earnings held up (>= 80% of the prior 3-year average)
             ni = f["net_income"].dropna()
-            if _ok(m.get("drawdown_52w")) and len(ni) >= 2:
+            if "drop" in opts and _ok(m.get("drawdown_52w")) and len(ni) >= 2:
                 prior = ni.iloc[-4:-1].mean()
                 if not (ni.iloc[-1] > 0 and prior > 0 and ni.iloc[-1] >= 0.8 * prior):
                     m["drawdown_52w"] = 0.0
             # Brazil DCF in real terms: real discount rate, real revenue growth (revenue_cagr is already real)
-            if mk == "BR" and _ok(r.get("market_cap")):
+            if "dcf" in opts and mk == "BR" and _ok(r.get("market_cap")):
                 fcf = (f["ocf"] - f["capex"].fillna(0)).dropna().tail(5)
                 base = fcf.mean() if len(fcf) else None
                 last = f.iloc[-1]
@@ -82,7 +83,7 @@ def improve(conn, ranking: pd.DataFrame, selic: float, ipca_last: float) -> pd.D
                     v = metrics.dcf_equity_value(base, g, rate, net_debt)
                     m["dcf_discount"] = (1 - r["market_cap"] / v) if v and v > 0 else -1.0
         saved = config.STAGE_WEIGHTS
-        config.STAGE_WEIGHTS = IMPROVED_WEIGHTS
+        config.STAGE_WEIGHTS = IMPROVED_WEIGHTS if "weights" in opts else saved
         try:
             s = scoring.score_company(m, mk)
         finally:
@@ -92,7 +93,7 @@ def improve(conn, ranking: pd.DataFrame, selic: float, ipca_last: float) -> pd.D
         flags = r.get("flags") or ""
         q = s.get("score_quality")
         r.update({"total": s["total"], "score_quality": q,
-                  "eligible": bool(r["eligible"]) and sane and "check" not in flags and "low coverage" not in flags
+                  "eligible": bool(r["eligible"]) and (("flags" not in opts) or (sane and "check" not in flags and "low coverage" not in flags))
                   and (QUALITY_GATE <= 0 or (q is not None and q >= QUALITY_GATE))})
         rows.append(r)
     out = pd.DataFrame(rows)
@@ -170,7 +171,9 @@ def main(src_db: str) -> None:
         conn.commit()
         ipca = db.get_macro(conn, f"ipca_{year}") or 0.04
         ranking = scoring.build_ranking(conn)
-        variants = {"baseline": ranking, "improved": improve(conn, ranking, SELIC_DEC[year], ipca)}
+        variants = {"baseline": ranking, "all_changes": improve(conn, ranking, SELIC_DEC[year], ipca)}
+        for o in ("flags", "roe", "drop", "dcf", "weights"):
+            variants[f"only_{o}"] = improve(conn, ranking, SELIC_DEC[year], ipca, frozenset([o]))
         conn.close()
         per = {"year": year, "start": str(start.date()), "end": str(end.date()), "benchmarks": {}}
         for name, s in bench.items():
@@ -189,6 +192,7 @@ def main(src_db: str) -> None:
                         "return": float(np.mean(r)) if r else None,
                         "picks": [f"{t} ({rets.get(c, float('nan')):+.0%})" for t, c in zip(picks["ticker"], picks["company_id"])]}
             per[f"{vname}_ranked"] = int(len(ranked))
+        per["improved_ranked"] = per["all_changes_ranked"]
         periods.append(per)
         print(year, {k: (v["return"] if isinstance(v, dict) and "return" in v else v) for k, v in per.items()
                      if k.endswith("top10") or k == "benchmarks"}, flush=True)
