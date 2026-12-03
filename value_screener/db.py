@@ -25,6 +25,7 @@ FIELDS = [
     "ocf",
     "capex",  # positive number
     "debt_repaid",  # positive: gross repayments of loans, bonds and debentures
+    "debt_raised",  # positive: gross new borrowing
     "fin_outflows",  # positive: all financing outflows except payments to shareholders
                      # (interest paid outside OCF, debt repaid, leases, other)
     "total_assets",

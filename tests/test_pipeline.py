@@ -251,15 +251,19 @@ def test_cvm_financing_outflows():
             ("6.03.07", "Recompra de ações", -40.0), ("6.03.02.01", "detalhe", -300.0)]
     sub = pd.DataFrame({"CD_CONTA": [r[0] for r in rows], "DESC": [cvm._norm(r[1]) for r in rows],
                         "VALUE": [r[2] for r in rows]})
-    repaid, out = cvm._financing_outflows(sub)
-    assert repaid == 300 and out == 400  # repayments + interest + leases; shareholders excluded
+    repaid, raised, out = cvm._financing_outflows(sub)
+    assert repaid == 300 and raised == 500 and out == 400  # shareholders excluded
 
 
 def test_fcfe_and_fcf_to_ev():
     df = sec.parse_companyfacts(make_companyfacts())
     df["fin_outflows"] = 100.0
+    df["debt_repaid"] = 60.0
+    df["debt_raised"] = 20.0
     m = metrics.compute(df, metrics.Context(market="US", price=20.0, shares_outstanding=91, high_52w=32.0))
     fcf3 = (df["ocf"] - df["capex"]).tail(3).mean()
     ev = 1820 + (150 - 200)
     assert m["fcf_yield"] == pytest.approx(fcf3 / ev)
-    assert m["fcfe_yield"] == pytest.approx((fcf3 - 100) / 1820)
+    # other outflows 40, net repayment 40
+    assert m["fcfe_yield"] == pytest.approx((fcf3 - 40 - 40) / 1820)
+    assert metrics.fcfe_year({"ocf": 100, "capex": 10, "debt_repaid": 50, "debt_raised": 80, "fin_outflows": 55}) == 85

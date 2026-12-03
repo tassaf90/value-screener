@@ -133,6 +133,20 @@ def dcf_equity_value(base_fcf, growth, rate, net_debt) -> float | None:
     return value - (net_debt or 0.0)
 
 
+def fcfe_year(r) -> float | None:
+    """Free cash flow to equity: FCF minus interest paid outside OCF, leases and other financing
+    outflows, minus debt repaid beyond new borrowing. Refinancing a loan is not an outflow, and new
+    debt never adds to FCFE (conservative)."""
+    fcf = _fcf(r)
+    if fcf is None:
+        return None
+    repaid = r.get("debt_repaid") if _ok(r.get("debt_repaid")) else 0.0
+    raised = r.get("debt_raised") if _ok(r.get("debt_raised")) else 0.0
+    outflows = r.get("fin_outflows") if _ok(r.get("fin_outflows")) else repaid
+    other = max(0.0, outflows - repaid)
+    return fcf - other - max(0.0, repaid - raised)
+
+
 def compute(df: pd.DataFrame, ctx: Context) -> dict:
     """All metrics for one company. `df` = yearly fundamentals, any order."""
     df = df.sort_values("fiscal_year").tail(WINDOW).reset_index(drop=True)
@@ -227,9 +241,7 @@ def compute(df: pd.DataFrame, ctx: Context) -> dict:
         # FCF to the whole firm, against enterprise value (market cap + net debt)
         if fcf3 is not None:
             m["fcf_yield"] = fcf3 / ev if ev > 0 else (1.0 if fcf3 > 0 else None)
-        # FCF to equity: FCF minus interest paid outside OCF, debt repaid and other financing outflows
-        fcfe = [(_fcf(r) - r["fin_outflows"]) if _fcf(r) is not None and _ok(r.get("fin_outflows")) else None
-                for r in rows[-3:]]
+        fcfe = [fcfe_year(r) for r in rows[-3:]]
         fcfe3 = _mean(fcfe)
         m["fcfe_yield"] = fcfe3 / mcap if fcfe3 is not None else None
         base = _mean(fcfs[-5:])

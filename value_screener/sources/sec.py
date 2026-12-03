@@ -73,9 +73,16 @@ INSTANT_TAGS = {
 # Financing outflows other than payments to shareholders. Under US GAAP interest paid is
 # already inside operating cash flow, so it is not subtracted again.
 REPAYMENT_TAGS = [["RepaymentsOfLongTermDebt", "RepaymentsOfDebt", "RepaymentsOfSeniorDebt",
-                   "RepaymentsOfLongTermDebtAndCapitalSecurities"],
+                   "RepaymentsOfLongTermDebtAndCapitalSecurities", "RepaymentsOfDebtMaturingInMoreThanThreeMonths"],
                   ["RepaymentsOfShortTermDebt", "RepaymentsOfCommercialPaper"],
                   ["RepaymentsOfNotesPayable"], ["RepaymentsOfLinesOfCredit"]]
+BORROWING_TAGS = [["ProceedsFromIssuanceOfLongTermDebt", "ProceedsFromIssuanceOfDebt", "ProceedsFromIssuanceOfSeniorLongTermDebt",
+                   "ProceedsFromDebtMaturingInMoreThanThreeMonths"],
+                  ["ProceedsFromShortTermDebt", "ProceedsFromIssuanceOfCommercialPaper"],
+                  ["ProceedsFromNotesPayable"], ["ProceedsFromLinesOfCredit"]]
+# Net short-term borrowing is reported as one signed number.
+NET_SHORT_TERM_TAG = ["ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess",
+                      "ProceedsFromRepaymentsOfCommercialPaper", "ProceedsFromRepaymentsOfShortTermDebt"]
 OTHER_FIN_OUT_TAGS = [["FinanceLeasePrincipalPayments", "RepaymentsOfLongTermCapitalLeaseObligations"],
                       ["PaymentsOfDebtIssuanceCosts"], ["PaymentsOfDebtExtinguishmentCosts"]]
 # Debt is a sum of parts; each part takes the first tag that has a value.
@@ -230,6 +237,11 @@ def parse_companyfacts(facts_json: dict) -> pd.DataFrame:
             vals = [abs(v) for v in vals if v is not None]
             return sum(vals) if vals else None
         row["debt_repaid"] = sum_parts(REPAYMENT_TAGS)
+        row["debt_raised"] = sum_parts(BORROWING_TAGS)
+        net_st = _first_available(cache, facts, NET_SHORT_TERM_TAG, "USD", True, end)
+        if net_st is not None:
+            key = "debt_raised" if net_st > 0 else "debt_repaid"
+            row[key] = (row[key] or 0.0) + abs(net_st)
         other = sum_parts(OTHER_FIN_OUT_TAGS)
         row["fin_outflows"] = (None if row["debt_repaid"] is None and other is None
                                else (row["debt_repaid"] or 0.0) + (other or 0.0))
