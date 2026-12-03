@@ -72,7 +72,8 @@ INSTANT_TAGS = {
 }
 # Debt is a sum of parts; each part takes the first tag that has a value.
 DEBT_PARTS = [
-    ["LongTermDebt", "LongTermDebtAndCapitalLeaseObligations"],  # total long-term, incl. current part
+    ["LongTermDebt", "LongTermDebtAndCapitalLeaseObligations", "SeniorNotes", "DebtInstrumentCarryingAmount",
+     "NotesPayable"],  # total long-term, incl. current part
     ["ShortTermBorrowings", "CommercialPaper", "DebtCurrent"],
 ]
 DEBT_SPLIT = [["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligationsNoncurrent"],

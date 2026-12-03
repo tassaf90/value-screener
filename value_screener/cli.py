@@ -29,6 +29,10 @@ def main(argv=None) -> None:
     r.add_argument("--top", type=int, default=config.TOP_N)
     r.add_argument("--market", choices=["US", "BR"])
 
+    d = sub.add_parser("debug-cvm", help="dump raw CVM lines for some companies")
+    d.add_argument("--year", type=int, default=2025)
+    d.add_argument("cd_cvm", nargs="+")
+
     sub.add_parser("all", help="ingest-sec, ingest-cvm, prices and rank in one go")
 
     args = p.parse_args(argv)
@@ -52,6 +56,10 @@ def main(argv=None) -> None:
         rates = market.update_rates(conn)
         print(f"Selic {rates['selic']:.2%}" if "selic" in rates else "Selic unavailable, using the fallback rate")
         print(f"Prices: updated {market.update_prices(conn)} companies")
+    if args.cmd == "debug-cvm":
+        from . import debug
+        debug.dump(args.year, args.cd_cvm, Path("output/debug"))
+        return
     if args.cmd in ("rank", "all"):
         df = scoring.build_ranking(conn)
         if df.empty:

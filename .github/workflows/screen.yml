@@ -78,6 +78,11 @@ jobs:
             python -m value_screener -v ingest-cvm 2>&1 | tee -a logs/run.log
           fi
 
+      - name: Debug dump (quick runs only)
+        if: env.MODE == 'quick'
+        continue-on-error: true
+        run: python -m value_screener debug-cvm --year 2025 25330 5410 25100 20931 4170 2>&1 | tee -a logs/run.log
+
       - name: Prices and rates
         run: python -m value_screener -v prices 2>&1 | tee -a logs/run.log
 
