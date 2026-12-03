@@ -242,3 +242,24 @@ def test_fix_share_units():
     out = scoring.fix_share_units(f, 4.27e9)
     assert out["shares_diluted"].tolist() == pytest.approx([4268.72e6, 4268.779e6])
     assert out["eps_diluted"].iloc[0] == pytest.approx(30e9 / 4268.72e6)
+
+
+def test_cvm_financing_outflows():
+    rows = [("6.03.01", "Captação de empréstimos", 500.0), ("6.03.02", "Amortização de empréstimos e financiamentos", -300.0),
+            ("6.03.03", "Juros pagos", -80.0), ("6.03.04", "Pagamento de arrendamento", -20.0),
+            ("6.03.05", "Dividendos pagos", -100.0), ("6.03.06", "Juros sobre capital próprio pagos", -50.0),
+            ("6.03.07", "Recompra de ações", -40.0), ("6.03.02.01", "detalhe", -300.0)]
+    sub = pd.DataFrame({"CD_CONTA": [r[0] for r in rows], "DESC": [cvm._norm(r[1]) for r in rows],
+                        "VALUE": [r[2] for r in rows]})
+    repaid, out = cvm._financing_outflows(sub)
+    assert repaid == 300 and out == 400  # repayments + interest + leases; shareholders excluded
+
+
+def test_fcfe_and_fcf_to_ev():
+    df = sec.parse_companyfacts(make_companyfacts())
+    df["fin_outflows"] = 100.0
+    m = metrics.compute(df, metrics.Context(market="US", price=20.0, shares_outstanding=91, high_52w=32.0))
+    fcf3 = (df["ocf"] - df["capex"]).tail(3).mean()
+    ev = 1820 + (150 - 200)
+    assert m["fcf_yield"] == pytest.approx(fcf3 / ev)
+    assert m["fcfe_yield"] == pytest.approx((fcf3 - 100) / 1820)

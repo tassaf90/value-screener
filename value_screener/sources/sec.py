@@ -70,6 +70,14 @@ INSTANT_TAGS = {
     "retained_earnings": ["RetainedEarningsAccumulatedDeficit"],
     "cash": ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"],
 }
+# Financing outflows other than payments to shareholders. Under US GAAP interest paid is
+# already inside operating cash flow, so it is not subtracted again.
+REPAYMENT_TAGS = [["RepaymentsOfLongTermDebt", "RepaymentsOfDebt", "RepaymentsOfSeniorDebt",
+                   "RepaymentsOfLongTermDebtAndCapitalSecurities"],
+                  ["RepaymentsOfShortTermDebt", "RepaymentsOfCommercialPaper"],
+                  ["RepaymentsOfNotesPayable"], ["RepaymentsOfLinesOfCredit"]]
+OTHER_FIN_OUT_TAGS = [["FinanceLeasePrincipalPayments", "RepaymentsOfLongTermCapitalLeaseObligations"],
+                      ["PaymentsOfDebtIssuanceCosts"], ["PaymentsOfDebtExtinguishmentCosts"]]
 # Debt is a sum of parts; each part takes the first tag that has a value.
 DEBT_PARTS = [
     ["LongTermDebt", "LongTermDebtAndCapitalLeaseObligations", "SeniorNotes", "DebtInstrumentCarryingAmount",
@@ -216,6 +224,15 @@ def parse_companyfacts(facts_json: dict) -> pd.DataFrame:
         row["total_debt"] = (
             None if long_term is None and short_term is None else (long_term or 0.0) + (short_term or 0.0)
         )
+
+        def sum_parts(groups):
+            vals = [_first_available(cache, facts, g, "USD", True, end) for g in groups]
+            vals = [abs(v) for v in vals if v is not None]
+            return sum(vals) if vals else None
+        row["debt_repaid"] = sum_parts(REPAYMENT_TAGS)
+        other = sum_parts(OTHER_FIN_OUT_TAGS)
+        row["fin_outflows"] = (None if row["debt_repaid"] is None and other is None
+                               else (row["debt_repaid"] or 0.0) + (other or 0.0))
 
         if row["gross_profit"] is None and row["revenue"] is not None and row["cogs"] is not None:
             row["gross_profit"] = row["revenue"] - row["cogs"]

@@ -24,6 +24,9 @@ FIELDS = [
     "depreciation",
     "ocf",
     "capex",  # positive number
+    "debt_repaid",  # positive: gross repayments of loans, bonds and debentures
+    "fin_outflows",  # positive: all financing outflows except payments to shareholders
+                     # (interest paid outside OCF, debt repaid, leases, other)
     "total_assets",
     "current_assets",
     "current_liabilities",
@@ -83,6 +86,10 @@ def connect(path: Path | None = None) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
     conn.executescript(SCHEMA)
+    have = {r[1] for r in conn.execute("PRAGMA table_info(fundamentals)")}
+    for f in FIELDS:  # databases from older versions get new columns added
+        if f not in have:
+            conn.execute(f"ALTER TABLE fundamentals ADD COLUMN {f} REAL")
     return conn
 
 

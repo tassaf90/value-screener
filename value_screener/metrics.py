@@ -224,7 +224,14 @@ def compute(df: pd.DataFrame, ctx: Context) -> dict:
         ebit = last.get("ebit")
         if _ok(ebit):
             m["earnings_yield"] = ebit / ev if ev > 0 else (1.0 if ebit > 0 else None)
-        m["fcf_yield"] = fcf3 / mcap if fcf3 is not None else None
+        # FCF to the whole firm, against enterprise value (market cap + net debt)
+        if fcf3 is not None:
+            m["fcf_yield"] = fcf3 / ev if ev > 0 else (1.0 if fcf3 > 0 else None)
+        # FCF to equity: FCF minus interest paid outside OCF, debt repaid and other financing outflows
+        fcfe = [(_fcf(r) - r["fin_outflows"]) if _fcf(r) is not None and _ok(r.get("fin_outflows")) else None
+                for r in rows[-3:]]
+        fcfe3 = _mean(fcfe)
+        m["fcfe_yield"] = fcfe3 / mcap if fcfe3 is not None else None
         base = _mean(fcfs[-5:])
         nominal_growth = growth("revenue") if ctx.market == "US" else None
         if ctx.market == "BR":  # use nominal growth against a nominal discount rate

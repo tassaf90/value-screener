@@ -17,7 +17,7 @@ LABELS = {
     "net_debt_ebitda": "Net debt / EBITDA", "debt_payback_years": "Years of FCF to repay debt",
     "interest_coverage": "Interest coverage", "piotroski": "Piotroski F-score", "altman_z": "Altman Z-score",
     "share_change": "Share count change / yr", "capex_to_ocf": "Capex / operating cash flow",
-    "earnings_yield": "EBIT / EV", "fcf_yield": "FCF yield", "dcf_discount": "Discount to DCF value",
+    "earnings_yield": "EBIT / EV", "fcf_yield": "FCF / EV", "fcfe_yield": "FCFE yield", "dcf_discount": "Discount to DCF value",
     "pe_vs_history": "P/E vs own history", "pe": "P/E", "peg": "PEG", "dividend_yield": "Dividend yield",
     "drawdown_52w": "Off 52-week high",
 }

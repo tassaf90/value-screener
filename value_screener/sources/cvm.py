@@ -182,6 +182,25 @@ def _capex(sub: pd.DataFrame) -> float | None:
     return float(-vals[vals < 0].sum())
 
 
+SHAREHOLDER_PAYMENT = re.compile(r"dividend|juros sobre (?:o )?capital|jcp|recompra|tesouraria|aquisicao de acoes|reducao de capital")
+DEBT_LINE = re.compile(r"emprestimo|financiamento|debenture|divida|notas|bonds|captac")
+REPAY_WORD = re.compile(r"amortiza|pagamento|liquida|resgate|quitac")
+
+
+def _financing_outflows(sub: pd.DataFrame) -> tuple[float | None, float | None]:
+    """(debt repaid, all financing outflows except payments to shareholders) from DFC section 6.03.
+    Interest paid that a company shows here (IFRS allows it) is included; interest shown inside
+    operating cash flow is already in OCF."""
+    lines = sub[sub["CD_CONTA"].str.startswith("6.03.")]
+    if lines.empty:
+        return None, None
+    depth = lines["CD_CONTA"].str.count(r"\.")
+    lines = lines[depth == depth.min()]
+    out = lines[(lines["VALUE"] < 0) & ~lines["DESC"].str.contains(SHAREHOLDER_PAYMENT)]
+    repaid = out[out["DESC"].str.contains(DEBT_LINE) & out["DESC"].str.contains(REPAY_WORD)]
+    return float(-repaid["VALUE"].sum()), float(-out["VALUE"].sum())
+
+
 def company_year(sub: pd.DataFrame) -> dict:
     """Map one company's lines of one year into the common yearly fields."""
     by_code = sub.drop_duplicates("CD_CONTA", keep="last").set_index("CD_CONTA")["VALUE"]
@@ -198,6 +217,7 @@ def company_year(sub: pd.DataFrame) -> dict:
             row[field] = -row[field] if field == "income_tax" else abs(row[field])
 
     row["capex"] = _capex(sub)
+    row["debt_repaid"], row["fin_outflows"] = _financing_outflows(sub)
     row["depreciation"] = _sum_matching(sub, "6.01", ["deprecia", "amortiza", "exaust"])
     row["dividends_paid"] = _sum_matching(sub, "6.03", ["dividend", "juros sobre"], negative_only=True)
     return row

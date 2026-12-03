@@ -63,7 +63,8 @@ THRESHOLDS: dict[str, tuple[str, float, float]] = {
     "capex_to_ocf": ("capital", 0.80, 0.30),
     # Price and margin of safety
     "earnings_yield": ("price", 0.03, 0.10),
-    "fcf_yield": ("price", 0.02, 0.08),
+    "fcf_yield": ("price", 0.02, 0.08),        # FCF / (market cap + net debt)
+    "fcfe_yield": ("price", 0.00, 0.08),       # (FCF - financing outflows) / market cap
     "dcf_discount": ("price", 0.00, 0.40),
     "pe_vs_history": ("price", 0.20, -0.30),
     "pe": ("price", 25.0, 10.0),            # price / last year's earnings
