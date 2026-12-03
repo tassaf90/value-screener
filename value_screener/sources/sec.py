@@ -88,7 +88,8 @@ def is_financial_sic(sic: int | None) -> bool:
 
 class SecClient:
     def __init__(self, user_agent: str | None = None, cache_dir: Path | None = None):
-        ua = user_agent or config.SEC_USER_AGENT
+        # Collapse newlines and extra spaces: a secret pasted on two lines breaks the header.
+        ua = " ".join((user_agent or config.SEC_USER_AGENT).split())
         if not ua or "@" not in ua:
             raise SystemExit(
                 "Set SEC_USER_AGENT to a name and email, e.g. 'Jane Doe jane@example.com'. "

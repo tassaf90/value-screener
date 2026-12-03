@@ -182,3 +182,8 @@ def test_market_snapshot():
     closes = market.yearly_closes(hist)
     assert closes[2016] == 10.0 and closes[max(closes)] == 8.0
     assert market.yahoo_symbol("BR", "WEGE3") == "WEGE3.SA" and market.yahoo_symbol("US", "BRK.B") == "BRK-B"
+
+
+def test_sec_user_agent_is_cleaned(tmp_path):
+    client = sec.SecClient(user_agent="Jane Doe\njane@example.com \n", cache_dir=tmp_path)
+    assert client.session.headers["User-Agent"] == "Jane Doe jane@example.com"
