@@ -104,6 +104,44 @@ def improve(conn, ranking: pd.DataFrame, selic: float, ipca_last: float, opts=fr
     return out
 
 
+BASE_W = {"quality": 0.35, "price": 0.25, "safety": 0.20, "capital": 0.10, "pabrai": 0.10}
+VARIANTS = {
+    "no_drop_reward": ({**BASE_W, "pabrai": 0.0}, False),
+    "momentum_instead_of_drop": ({**BASE_W, "pabrai": 0.0, "momentum": 0.10}, False),
+    "price_heavier": ({"quality": 0.25, "price": 0.40, "safety": 0.15, "capital": 0.10, "pabrai": 0.10}, False),
+    "guardrails": (BASE_W, True),
+    "all_three": ({"quality": 0.25, "price": 0.45, "safety": 0.10, "capital": 0.10, "pabrai": 0.0, "momentum": 0.10}, True),
+}
+
+
+def reweight(conn, ranking: pd.DataFrame, weights: dict, guard: bool, mom: dict) -> pd.DataFrame:
+    """Recombine the existing section scores with new weights; momentum scores 0 at -10% and 100 at +30% over 12 months.
+    Guardrails: not eligible with net debt/EBITDA above 4 or a non-positive average ROE."""
+    state = dict(conn.execute("SELECT company_id, state_controlled FROM companies").fetchall())
+    out = ranking.copy()
+    totals, elig = [], []
+    for r in out.to_dict("records"):
+        sc = {k: r.get(f"score_{k}") for k in ("quality", "price", "safety", "capital", "pabrai")}
+        m = mom.get(r["company_id"])
+        sc["momentum"] = None if m is None else 100 * min(1, max(0, (m + 0.10) / 0.40))
+        w = {k: v for k, v in weights.items() if v > 0 and _ok(sc.get(k))}
+        t = sum(sc[k] * v for k, v in w.items()) / sum(w.values()) if w else None
+        if t is not None and state.get(r["company_id"]):
+            t = max(0.0, t - config.STATE_CONTROLLED_PENALTY)
+        totals.append(t)
+        ok = bool(r["eligible"])
+        if guard:
+            nd, roe = r.get("net_debt_ebitda"), r.get("roe_avg")
+            if (_ok(nd) and nd > 4) or (_ok(roe) and roe <= 0):
+                ok = False
+        elig.append(ok)
+    out["total"], out["eligible"] = totals, elig
+    ok = out["eligible"] & out["total"].notna()
+    out["rank"] = np.nan
+    out.loc[ok, "rank"] = out.loc[ok, "total"].rank(ascending=False, method="first")
+    return out
+
+
 def main(src_db: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     base = sqlite3_connect(src_db)
@@ -175,9 +213,9 @@ def main(src_db: str) -> None:
         conn.commit()
         ipca = db.get_macro(conn, f"ipca_{year}") or 0.04
         ranking = scoring.build_ranking(conn)
-        variants = {"baseline": ranking, "all_changes": improve(conn, ranking, SELIC_DEC[year], ipca)}
-        for o in ("flags", "roe", "drop", "dcf", "weights"):
-            variants[f"only_{o}"] = improve(conn, ranking, SELIC_DEC[year], ipca, frozenset([o]))
+        variants = {"baseline": ranking}
+        for vname, (w, guard) in VARIANTS.items():
+            variants[vname] = reweight(conn, ranking, w, guard, mom)
         conn.close()
         fund_pit = pd.read_sql("SELECT company_id, fiscal_year, net_income, ebit, revenue FROM fundamentals ORDER BY fiscal_year", sqlite3_connect(work))
         chg = {}
@@ -212,7 +250,7 @@ def main(src_db: str) -> None:
                                    for i, (t, nm, rk_, sc, c) in enumerate(zip(picks["ticker"], picks["name"], picks["rank"],
                                                                                 picks["total"], picks["company_id"]))]}
             per[f"{vname}_ranked"] = int(len(ranked))
-        per["improved_ranked"] = per["all_changes_ranked"]
+        per["improved_ranked"] = per["all_three_ranked"]
         periods.append(per)
         print(year, {k: (v["return"] if isinstance(v, dict) and "return" in v else v) for k, v in per.items()
                      if k.endswith("top10") or k == "benchmarks"}, flush=True)
