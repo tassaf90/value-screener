@@ -105,7 +105,7 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
         companies.append({
             "id": r["company_id"], "ticker": r["ticker"], "name": r["name"], "market": mk,
             "sector": sectors.get(r["company_id"]) or None, "segment": _clean(r.get("segment")),
-            "rank": _clean(r.get("rank")), "eligible": bool(r["eligible"]), "flags": r.get("flags") or "",
+            "rank": _clean(r.get("rank")), "eligible": bool(r["eligible"]), "review": bool(r.get("review")), "flags": r.get("flags") or "",
             "total": _clean(r.get("total")), "coverage": _clean(r.get("coverage")),
             "years": _clean(r.get("years")), "price": _clean(r.get("price")),
             "market_cap": _clean(r.get("market_cap")),

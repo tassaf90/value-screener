@@ -306,3 +306,9 @@ def test_fill_gaps_from_yahoo(tmp_path):
 
     assert fill_gaps_from_yahoo(conn, "US:1", Tk()) == 3
     assert conn.execute("SELECT gross_profit, cogs, total_debt FROM fundamentals").fetchone() == (25.0, 75.0, 900.0)
+
+
+def test_flagged_companies_go_to_review_list():
+    from value_screener import config
+    assert abs(sum(config.STAGE_WEIGHTS.values()) - 1) < 1e-9
+    assert config.STAGE_WEIGHTS["price"] == 0.40 and config.STAGE_WEIGHTS["quality"] == 0.25

@@ -150,16 +150,23 @@ function bindTools(render) {
   if (a) a.onchange = () => { st.all = a.checked; save(); render(true); };
 }
 
-function ranking(keepFocus) {
-  const list = filtered(true).sort((a, b) => (b.total ?? -1) - (a.total ?? -1)).slice(0, 50);
-  const body = list.map((c, i) => '<tr tabindex="0" data-id="' + esc(c.id) + '">' +
+function rankRows(list) {
+  return list.map((c, i) => '<tr tabindex="0" data-id="' + esc(c.id) + '">' +
     '<td>' + (i + 1) + '</td><td class="l"><span class="tk">' + esc(c.ticker) + '</span> <span class="hide-s" style="color:var(--q)">' + esc(c.market) + '</span><span class="nm">' + esc(c.name) + '</span>' +
     (c.flags ? '<span class="flag">' + esc(c.flags) + '</span>' : '') + '</td>' +
     '<td class="tot">' + (isNum(c.total) ? Math.round(c.total) : '') + '</td><td>' + strip(c) + '</td>' +
     '<td>' + fmt('pe', c.m.pe) + '</td><td>' + fmt('peg', c.m.peg) + '</td><td class="hide-s">' + fmt('fcf_yield', c.m.fcf_yield) + '</td><td class="hide-s">' + fmt('fcfe_yield', c.m.fcfe_yield) + '</td>' +
     '<td class="hide-s">' + fmt('roic_avg', c.m.roic_avg) + '</td><td class="hide-s">' + fmt('dcf_discount', c.m.dcf_discount) + '</td><td class="hide-s">' + fmt('drawdown_52w', c.m.drawdown_52w) + '</td></tr>').join('');
-  const html = '<div class="scroll"><table><thead><tr><th>#</th><th class="l">Company</th><th>Total</th><th>Stages</th><th>P/E</th><th>PEG</th><th class="hide-s">FCF / EV</th><th class="hide-s">FCFE yield</th><th class="hide-s">ROIC avg</th><th class="hide-s">DCF discount</th><th class="hide-s">Off high</th></tr></thead><tbody>' +
-    (body || '<tr><td colspan="11" class="l empty">No company matches these filters.</td></tr>') + '</tbody></table></div>';
+}
+const RANK_HEAD = '<thead><tr><th>#</th><th class="l">Company</th><th>Total</th><th>Stages</th><th>P/E</th><th>PEG</th><th class="hide-s">FCF / EV</th><th class="hide-s">FCFE yield</th><th class="hide-s">ROIC avg</th><th class="hide-s">DCF discount</th><th class="hide-s">Off high</th></tr></thead>';
+function ranking(keepFocus) {
+  const byTotal = (a, b) => (b.total ?? -1) - (a.total ?? -1);
+  const body = rankRows(filtered(true).sort(byTotal).slice(0, 50));
+  const rev = rankRows(filtered(false).filter(c => c.review).sort(byTotal).slice(0, 30));
+  const html = '<div class="scroll"><table>' + RANK_HEAD + '<tbody>' +
+    (body || '<tr><td colspan="11" class="l empty">No company matches these filters.</td></tr>') + '</tbody></table></div>' +
+    (rev ? '<h2 style="font-size:22px;margin-top:32px">Flagged for a data check</h2><p class="lede" style="margin-bottom:12px">Kept out of the ranking above: their scores look strong, but some values are implausible and may be data errors. Check the filings before relying on them.</p>' +
+      '<div class="scroll"><table>' + RANK_HEAD + '<tbody>' + rev + '</tbody></table></div>' : '');
   if (keepFocus && $('#res')) { $('#res').innerHTML = html; return wireRows(); }
   $('#view').innerHTML = '<p class="lede" style="margin-bottom:12px">Top 50 by weighted total. Bars: ' +
     STG.map(s => esc(D.stages[s]) + ' ' + Math.round(D.weights[s] * 100) + '%').join(', ') + '. Click a company for its scorecard.</p>' +

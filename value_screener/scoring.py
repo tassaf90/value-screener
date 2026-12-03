@@ -128,7 +128,9 @@ def build_ranking(conn) -> pd.DataFrame:
         records.append({
             "company_id": c.company_id, "market": c.market, "ticker": c.ticker, "name": c.name,
             "segment": c.listing_segment, **s, **m,
-            "price": ctx.price, "flags": ", ".join(flags), "eligible": all(f == "state-controlled" or f.startswith("check ") for f in flags),
+            "price": ctx.price, "flags": ", ".join(flags), "eligible": all(f == "state-controlled" for f in flags),
+            # Implausible values (likely data problems) are ranked in a separate list instead of the main one.
+            "review": any(f.startswith("check ") for f in flags) and all(f == "state-controlled" or f.startswith("check ") for f in flags),
         })
     df = pd.DataFrame(records)
     if df.empty:
@@ -136,4 +138,7 @@ def build_ranking(conn) -> pd.DataFrame:
     df = df.sort_values(["eligible", "total"], ascending=[False, False], na_position="last")
     df["rank"] = None
     df.loc[df["eligible"], "rank"] = range(1, int(df["eligible"].sum()) + 1)
+    rev = df["review"] & df["total"].notna()
+    df["review_rank"] = None
+    df.loc[rev, "review_rank"] = df.loc[rev, "total"].rank(ascending=False, method="first").astype(int)
     return df.reset_index(drop=True)
