@@ -60,6 +60,45 @@ def market_snapshot(history: pd.DataFrame, shares: float | None) -> dict:
     }
 
 
+YAHOO_FILL = {  # fundamentals field -> (statement, Yahoo row labels in order of preference)
+    "gross_profit": ("income_stmt", ["Gross Profit"]),
+    "cogs": ("income_stmt", ["Cost Of Revenue", "Reconciled Cost Of Revenue"]),
+    "total_debt": ("balance_sheet", ["Total Debt"]),
+}
+
+
+def fill_gaps_from_yahoo(conn, company_id: str, tk) -> int:
+    """Fill fields the SEC data lacks (some filers use custom XBRL tags) from Yahoo's annual statements."""
+    rows = conn.execute("SELECT fiscal_year, period_end, gross_profit, cogs, total_debt FROM fundamentals "
+                        "WHERE company_id = ? AND period_end IS NOT NULL", (company_id,)).fetchall()
+    gaps = [r for r in rows if None in r[2:]]
+    if not gaps:
+        return 0
+    tables = {}
+    for stmt in {v[0] for v in YAHOO_FILL.values()}:
+        try:
+            tables[stmt] = getattr(tk, stmt)
+        except Exception as exc:  # missing statements on some symbols
+            log.warning("yahoo %s %s: %s", company_id, stmt, exc)
+    filled = 0
+    for fy, period_end, *_ in gaps:
+        end = pd.Timestamp(period_end)
+        for field, (stmt, labels) in YAHOO_FILL.items():
+            t = tables.get(stmt)
+            if t is None or t.empty:
+                continue
+            cols = [c for c in t.columns if abs((pd.Timestamp(c) - end).days) <= 40]
+            label = next((l for l in labels if l in t.index), None)
+            if not cols or label is None:
+                continue
+            val = t.at[label, cols[0]]
+            if pd.notna(val):
+                cur = conn.execute(f"UPDATE fundamentals SET {field} = ? WHERE company_id = ? AND fiscal_year = ? "
+                                   f"AND {field} IS NULL", (float(val), company_id, fy))
+                filled += cur.rowcount
+    return filled
+
+
 def update_prices(conn, only_missing: bool = False, pause: float = 0.2) -> int:
     import yfinance as yf  # imported here so the rest works without it
 
@@ -80,6 +119,8 @@ def update_prices(conn, only_missing: bool = False, pause: float = 0.2) -> int:
             except Exception:  # fast_info raises on some delisted symbols
                 shares = None
             snap = market_snapshot(hist, shares)
+            if market == "US":
+                fill_gaps_from_yahoo(conn, cid, tk)
         except Exception as exc:  # network errors, delisted symbols
             log.warning("prices %s: %s", sym, exc)
             continue

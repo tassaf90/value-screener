@@ -290,3 +290,19 @@ def test_merge_qualitative(tmp_path):
     assert dashboard.merge_qualitative(data, qual) == 1
     out = json.loads(data.read_text())["companies"]
     assert [b["headline"] for b in out[0]["q"]["bad_press"]] == ["new"] and out[1]["q"] is None
+
+
+def test_fill_gaps_from_yahoo(tmp_path):
+    import pandas as pd
+    from value_screener import db
+    from value_screener.sources.market import fill_gaps_from_yahoo
+    conn = db.connect(tmp_path / "t.db")
+    conn.execute("INSERT INTO fundamentals (company_id, fiscal_year, period_end, revenue, gross_profit) "
+                 "VALUES ('US:1', 2025, '2025-12-31', 100, NULL)")
+
+    class Tk:
+        income_stmt = pd.DataFrame({pd.Timestamp("2025-12-31"): [25.0, 75.0]}, index=["Gross Profit", "Cost Of Revenue"])
+        balance_sheet = pd.DataFrame({pd.Timestamp("2025-12-31"): [900.0]}, index=["Total Debt"])
+
+    assert fill_gaps_from_yahoo(conn, "US:1", Tk()) == 3
+    assert conn.execute("SELECT gross_profit, cogs, total_debt FROM fundamentals").fetchone() == (25.0, 75.0, 900.0)
