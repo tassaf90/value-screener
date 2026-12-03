@@ -781,6 +781,228 @@
     "Stablecoins and new payment rails",
     "Slowdown in cross-border travel"
    ]
+  },
+  "BR:24694": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Grupo SBF is Brazil's largest sporting goods retailer (Centauro) and the exclusive distributor of Nike products in Brazil (Fisia), plus the NWB digital content brands.",
+   "business_model": "Sells sports apparel, footwear and equipment through about 200+ Centauro stores and online, and distributes Nike to third-party retailers and through Nike's own stores and site in Brazil.",
+   "competitors": [
+    "Netshoes (Magalu)",
+    "Decathlon",
+    "Adidas and other brands' own stores",
+    "Mercado Livre",
+    "Shein and cross-border e-commerce"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Imported Nike and other branded products priced in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2026",
+     "headline": "Shares jumped but a broker cut its price target by 57%",
+     "impact": "Target cut"
+    }
+   ],
+   "risks": [
+    "Dependence on the Nike distribution contract",
+    "Weak discretionary spending under high interest rates",
+    "Imported product costs if the real weakens",
+    "Inventory and markdown risk",
+    "Online price competition"
+   ]
+  },
+  "BR:18660": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "CPFL Energia is one of Brazil's largest electricity groups, with distribution utilities in São Paulo, Rio Grande do Sul and other states, plus generation, transmission and renewables. Controlled by China's State Grid.",
+   "business_model": "Regulated distribution concessions earn a set return on the asset base with tariffs reviewed by ANEEL; generation sells power under long-term contracts; transmission earns fixed annual revenues.",
+   "competitors": [
+    "Equatorial",
+    "Energisa",
+    "Neoenergia",
+    "Enel Brasil",
+    "Eletrobras (generation)"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2025",
+     "headline": "Shares fell on concerns over distribution concession renewals and tariff reviews",
+     "impact": "Shares fell"
+    }
+   ],
+   "risks": [
+    "Terms of distribution concession renewals",
+    "ANEEL tariff reviews and regulatory changes",
+    "Drought and hydrology affecting generation",
+    "Rising energy theft and defaults in distribution",
+    "Changes to the dividend policy set by the controlling shareholder"
+   ]
+  },
+  "BR:19615": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Grendene is one of the world's largest footwear makers, known for Melissa, Rider, Ipanema and Grendha plastic sandals and shoes, made in Brazil's northeast.",
+   "business_model": "Mass-produces injected plastic footwear at very low cost in its own factories (with tax incentives) and sells to retailers in Brazil and about 90 countries; has a large net cash position.",
+   "competitors": [
+    "Alpargatas (Havaianas)",
+    "Vulcabras",
+    "Arezzo&Co (Azzas)",
+    "Chinese footwear imports"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Exports to Latin America, the US and Europe (about 20% of revenue, USD)"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "PVC and other petrochemical raw materials priced in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2026",
+     "headline": "Shares fell more than 27% as profit dropped, raising concerns despite high dividends",
+     "impact": "-27%"
+    },
+    {
+     "date": "2025",
+     "headline": "Quarterly profit fell, pressuring the shares",
+     "impact": "Shares fell"
+    }
+   ],
+   "risks": [
+    "Falling volumes in plastic footwear and changing fashion",
+    "Loss of northeast tax incentives",
+    "Petrochemical raw material prices",
+    "Export demand and currency swings",
+    "Partnership with 3G (Grendene Global Brands) underperforming"
+   ]
+  },
+  "BR:20982": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Multiplan owns and develops high-end shopping malls in Brazil (BarraShopping, MorumbiShopping, ParkShopping and others), plus mixed-use real estate.",
+   "business_model": "Earns rent (a minimum plus a share of tenants' sales), parking and service revenue from about 20 malls, and develops residential and office towers next to them.",
+   "competitors": [
+    "Iguatemi",
+    "Allos",
+    "General Shopping",
+    "E-commerce"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2025-11",
+     "headline": "Shares fell after 3Q25 results",
+     "impact": "Drop after results"
+    },
+    {
+     "date": "2021",
+     "headline": "Shares fell more than 2% on results below expectations",
+     "impact": "-2%"
+    }
+   ],
+   "risks": [
+    "High interest rates raising cap rates and debt costs",
+    "Tenant sales slowdown and e-commerce",
+    "Vacancy and tenant defaults",
+    "Development and land bank execution",
+    "IPCA/IGP-M rent adjustment changes"
+   ]
+  },
+  "BR:25062": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Lavvi develops and builds mid-to-high-end residential buildings in São Paulo, in a joint venture with Cyrela.",
+   "business_model": "Buys land, launches and sells apartments mostly before completion, and recognizes revenue as construction progresses; buyers often pay a large share during construction.",
+   "competitors": [
+    "Cyrela",
+    "EZTec",
+    "Even",
+    "Trisul",
+    "Mitre"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2026-03",
+     "headline": "Shares fell more than 8% after 4Q25 results",
+     "impact": "-8%"
+    },
+    {
+     "date": "2026-08",
+     "headline": "Shares fell 5% after 2Q26 results",
+     "impact": "-5%"
+    }
+   ],
+   "risks": [
+    "High interest rates hurting mid- and high-income buyers",
+    "Construction cost inflation",
+    "Concentration in São Paulo",
+    "Sales speed of launches",
+    "Cancellations (distratos)"
+   ]
+  },
+  "BR:27057": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Vitru Educação is Brazil's leading distance-learning higher-education group (Uniasselvi, UniCesumar), which moved its listing from Nasdaq to B3 in 2024.",
+   "business_model": "Charges monthly tuition for distance and hybrid undergraduate and graduate courses delivered through a large network of learning hubs; high scale and margins.",
+   "competitors": [
+    "Cogna (Anhanguera)",
+    "Yduqs (Estácio)",
+    "Cruzeiro do Sul",
+    "Ser Educacional"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2025-05",
+     "headline": "New MEC rules restricting distance learning hit education stocks",
+     "impact": "Sector-wide drop"
+    }
+   ],
+   "risks": [
+    "MEC regulation of distance learning (EAD)",
+    "Price competition and student dropout",
+    "High leverage after the UniCesumar acquisition",
+    "Student default",
+    "Share issuance diluting holders"
+   ]
   }
  }
 }
