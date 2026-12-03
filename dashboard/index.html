@@ -67,6 +67,12 @@ th button[data-on]{color:var(--ink)}
 .multi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 28px;margin:26px 0}
 .mc h4{margin:0 0 2px;font-size:13px;font-weight:600}.mc p{margin:0;color:var(--q);font-size:13px}
 .mc .fig2{position:relative;height:120px}.mc svg{position:absolute;inset:0;width:100%;height:100%}
+.pxc{margin:28px 0 8px}.pxc h4{margin:0 0 2px;font-size:15px;font-weight:600}.pxc p{margin:0;color:var(--q);font-size:13px}
+.pxc .fig3{position:relative;height:240px;margin-top:8px}.pxc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.qual{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 28px;margin:18px 0 8px}
+.qual h4{margin:0 0 6px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--q)}
+.qual p,.qual li{font-size:14px;line-height:1.5;margin:0 0 6px}.qual ul{margin:0;padding-left:18px}
+.yn{display:inline-block;font-weight:600;padding:0 8px;border-radius:9px;background:var(--soft)}.yn.y{color:var(--bad)}
 svg text{font:12px Inter,sans-serif;fill:var(--q);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .ptbar{display:inline-block;width:70px;height:8px;background:var(--rule);border-radius:2px;vertical-align:middle;margin-left:8px;overflow:hidden}.ptbar i{display:block;height:100%;background:var(--acc)}
 .foot{color:var(--q);font-size:13px;border-top:1px solid var(--rule)}
@@ -225,6 +231,51 @@ function spark(el, years, vals, kind) {
   const ro = new ResizeObserver(draw); ro.observe(el);
 }
 
+function priceChart(el, px, market) {
+  const draw = () => {
+    const W = el.clientWidth, H = el.clientHeight, pad = {l: 52, r: 8, t: 10, b: 22};
+    if (!px || px.length < 2) { el.innerHTML = '<text x="4" y="' + H / 2 + '">No price history</text>'; return; }
+    const v = px.map(p => p[1]), lo = Math.min(...v), hi = Math.max(...v), n = px.length;
+    const X = i => pad.l + (W - pad.l - pad.r) * i / (n - 1), Y = y => pad.t + (H - pad.t - pad.b) * (1 - (y - lo) / ((hi - lo) || 1));
+    const f = y => y >= 1000 ? Math.round(y).toLocaleString() : y.toFixed(y < 10 ? 2 : 1);
+    let s = [lo, (lo + hi) / 2, hi].map(y => '<line x1="' + pad.l + '" x2="' + W + '" y1="' + Y(y) + '" y2="' + Y(y) + '" stroke="var(--rule)"/><text x="' + (pad.l - 6) + '" y="' + (Y(y) + 4) + '" text-anchor="end">' + f(y) + '</text>').join('');
+    px.forEach((p, i) => { if (p[0].endsWith('-01') && i > 0) s += '<text x="' + X(i) + '" y="' + (H - 4) + '" text-anchor="middle">' + p[0].slice(0, 4) + '</text>'; });
+    s += '<path d="M' + X(0) + ',' + (H - pad.b) + ' L' + px.map((p, i) => X(i) + ',' + Y(p[1])).join(' L') + ' L' + X(n - 1) + ',' + (H - pad.b) + 'Z" fill="var(--acc)" opacity=".08"/>';
+    s += '<polyline fill="none" stroke="var(--acc)" stroke-width="2" points="' + px.map((p, i) => X(i) + ',' + Y(p[1])).join(' ') + '"/>';
+    s += '<g id="pxh" style="display:none"><line y1="' + pad.t + '" y2="' + (H - pad.b) + '" stroke="var(--q)" stroke-dasharray="3 3"/><circle r="4" fill="var(--acc)"/><text text-anchor="middle"></text></g>';
+    s += '<rect x="' + pad.l + '" y="0" width="' + (W - pad.l - pad.r) + '" height="' + H + '" fill="transparent"/>';
+    el.innerHTML = s;
+    const g = el.querySelector('#pxh'), ln = g.querySelector('line'), ci = g.querySelector('circle'), tx = g.querySelector('text');
+    el.onpointermove = e => { const r = el.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - pad.l) / (W - pad.l - pad.r) * (n - 1))));
+      g.style.display = ''; ln.setAttribute('x1', X(i)); ln.setAttribute('x2', X(i)); ci.setAttribute('cx', X(i)); ci.setAttribute('cy', Y(px[i][1]));
+      tx.setAttribute('x', Math.max(pad.l + 50, Math.min(W - 50, X(i)))); tx.setAttribute('y', Math.max(14, Y(px[i][1]) - 10)); tx.textContent = px[i][0] + ' · ' + f(px[i][1]); };
+    el.onpointerleave = () => { g.style.display = 'none'; };
+  };
+  new ResizeObserver(draw).observe(el);
+}
+
+function pxBlock(c) {
+  const px = c.px || [], a = px.length ? px[0][1] : null, b = px.length ? px[px.length - 1][1] : null;
+  const ch = isNum(a) && isNum(b) && a > 0 ? (b / a - 1) : null;
+  return '<div class="pxc"><h4>Share price, last 5 years</h4><p>' + (c.market === 'BR' ? 'BRL' : 'USD') + ', monthly close, split-adjusted' +
+    (isNum(ch) ? ' · ' + (ch >= 0 ? '+' : '') + Math.round(ch * 100) + '% since ' + esc(px[0][0]) : '') + '</p><div class="fig3"><svg id="pxs" role="img" aria-label="Share price over the last five years"></svg></div></div>';
+}
+
+function qualBlock(c) {
+  const q = c.q;
+  if (!q) return '<div class="qual"><div><h4>Company overview</h4><p style="color:var(--q)">Qualitative research not available yet for this company.</p></div></div>';
+  const list = a => (a && a.length) ? '<ul>' + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p style="color:var(--q)">None found</p>';
+  const fx = (t, o) => { o = o || {}; const y = o.exposed === 'Yes';
+    return '<div><h4>' + t + '</h4><p><span class="yn' + (y ? ' y' : '') + '">' + esc(o.exposed || 'n/a') + '</span>' + (y && o.which ? ' ' + esc(o.which) : '') + '</p></div>'; };
+  const press = (q.bad_press || []).map(b => (b.date ? b.date + ': ' : '') + b.headline + (b.impact ? ' (' + b.impact + ')' : ''));
+  return '<h2 style="font-size:22px;margin-top:28px">About the company</h2><p class="lede" style="font-size:13px">For information only, not part of the score. Researched ' + esc(q.updated || '') + '.</p>' +
+    '<div class="qual"><div><h4>Company overview</h4><p>' + esc(q.overview || '') + '</p>' + (q.business_model ? '<p><b>Business model.</b> ' + esc(q.business_model) + '</p>' : '') + '</div>' +
+    '<div><h4>Main competitors</h4>' + list(q.competitors) + '</div>' +
+    fx('Revenue in foreign currency', q.fx_revenue) + fx('Costs in foreign currency', q.fx_cost) +
+    '<div><h4>Bad press, last 36 months</h4>' + list(press) + '</div>' +
+    '<div><h4>Key risks to cash flow</h4>' + list(q.risks) + '</div></div>';
+}
+
 function company(id) {
   const c = byId[id];
   if (!c) { $('#view').innerHTML = '<p class="empty">That company is not in this run.</p>'; return; }
@@ -246,8 +297,10 @@ function company(id) {
     (c.flags ? '<p class="flag" style="font-size:14px;margin:8px 0 0">' + esc(c.flags) + '</p>' : '') +
     '<div class="stages"><div class="stg"><b>Total' + (c.rank ? ' (#' + c.rank + ')' : '') + '</b><div class="bar"><i style="width:' + (c.total || 0) + '%"></i></div><b>' + (isNum(c.total) ? Math.round(c.total) : '') + '</b></div>' +
     STG.map(s => '<div class="stg"><span>' + esc(D.stages[s]) + '</span><div class="bar"><i style="width:' + (c.scores[s] || 0) + '%;opacity:.75"></i></div><span>' + (isNum(c.scores[s]) ? Math.round(c.scores[s]) : 'n/a') + '</span></div>').join('') + '</div>' +
+    pxBlock(c) + qualBlock(c) +
     '<div class="multi">' + charts.map(([t, k, kind, f], i) => '<div class="mc"><h4>' + t + '</h4><p>Latest ' + esc(f(last(h[k])) || 'n/a') + '</p><div class="fig2"><svg id="sp' + i + '" role="img" aria-label="' + t + ' by year"></svg></div></div>').join('') + '</div>' +
     '<h2 style="font-size:22px">Scorecard</h2><div class="scroll"><table><thead><tr><th class="l">Metric</th><th>Value</th><th class="hide-s">Zero → full points</th><th>Points</th></tr></thead><tbody>' + checklist + '</tbody></table></div>';
+  priceChart($('#pxs'), c.px, c.market);
   charts.forEach(([, k, kind], i) => spark($('#sp' + i), h.year, h[k] || [], kind));
   $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = 'ranking');
   window.scrollTo(0, 0);

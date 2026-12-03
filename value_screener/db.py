@@ -74,6 +74,12 @@ CREATE TABLE IF NOT EXISTS prices_yearly (
     close REAL,                -- last split-adjusted close of the calendar year
     PRIMARY KEY (company_id, year)
 );
+CREATE TABLE IF NOT EXISTS prices_monthly (
+    company_id TEXT NOT NULL,
+    month TEXT NOT NULL,       -- YYYY-MM
+    close REAL,                -- last split-adjusted close of the month
+    PRIMARY KEY (company_id, month)
+);
 CREATE TABLE IF NOT EXISTS macro (
     key TEXT PRIMARY KEY,
     value REAL,

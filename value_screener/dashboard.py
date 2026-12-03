@@ -56,11 +56,47 @@ def _history(f: pd.DataFrame) -> dict:
     }
 
 
+QUAL_PATH = Path(__file__).resolve().parent.parent / "data" / "qualitative.json"
+
+
+def load_qualitative(path: Path = QUAL_PATH) -> dict:
+    """Cached qualitative research, keyed by company_id. Bad press older than 36 months is left out."""
+    if not path.exists():
+        return {}
+    try:
+        cache = json.loads(path.read_text()).get("companies", {})
+    except ValueError:
+        return {}
+    cutoff = (pd.Timestamp.today() - pd.DateOffset(months=36)).strftime("%Y-%m")
+    for q in cache.values():
+        q["bad_press"] = [b for b in q.get("bad_press") or [] if str(b.get("date") or "9999")[:7] >= cutoff]
+    return cache
+
+
+def merge_qualitative(dashboard_json: Path, path: Path = QUAL_PATH) -> int:
+    """Put the cached research into an existing dashboard data file; returns how many companies got it."""
+    data = json.loads(dashboard_json.read_text())
+    qual = load_qualitative(path)
+    n = 0
+    for c in data["companies"]:
+        c["q"] = qual.get(c["id"])
+        n += c["q"] is not None
+    dashboard_json.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
+    return n
+
+
 def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None) -> Path:
     funds = pd.read_sql("SELECT * FROM fundamentals", conn)
     funds_by = dict(tuple(funds.groupby("company_id")))
     sectors = dict(conn.execute("SELECT company_id, COALESCE(sector, '') FROM companies").fetchall())
     mshares = dict(conn.execute("SELECT company_id, shares_outstanding FROM market").fetchall())
+    cutoff = (pd.Timestamp.today() - pd.DateOffset(months=60)).strftime("%Y-%m")
+    px: dict[str, list] = {}
+    for cid, month, close in conn.execute(
+            "SELECT company_id, month, close FROM prices_monthly WHERE month >= ? ORDER BY company_id, month", (cutoff,)):
+        if close is not None and close == close:
+            px.setdefault(cid, []).append([month, float(f"{close:.4g}")])
+    qual = load_qualitative()
     companies = []
     for r in ranking.to_dict("records"):
         mk = r["market"]
@@ -75,6 +111,8 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
             "scores": {s: _clean(r.get(f"score_{s}")) for s in scoring.STAGES},
             "m": {k: _clean(r.get(k)) for k in names},
             "pts": {k: _clean(scoring.score_metric(k, r.get(k))) for k in names},
+            "px": px.get(r["company_id"]),
+            "q": qual.get(r["company_id"]),
             "h": _history(scoring.fix_share_units(funds_by[r["company_id"]], mshares.get(r["company_id"]))
                           if mk == "BR" else funds_by[r["company_id"]]) if r["company_id"] in funds_by else None,
         })

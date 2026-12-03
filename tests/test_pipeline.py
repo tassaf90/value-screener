@@ -267,3 +267,26 @@ def test_fcfe_and_fcf_to_ev():
     # other outflows 40, net borrowing -40
     assert m["fcfe_yield"] == pytest.approx((fcf3 - 40 - 40) / 1820)
     assert metrics.fcfe_year({"ocf": 100, "capex": 10, "debt_repaid": 50, "debt_raised": 80, "fin_outflows": 55}) == 115
+
+
+def test_monthly_closes():
+    import pandas as pd
+    from value_screener.sources.market import monthly_closes
+    idx = pd.to_datetime(["2025-01-02", "2025-01-31", "2025-02-03", "2025-02-27"]).tz_localize("America/New_York")
+    hist = pd.DataFrame({"Close": [1.0, 2.0, 3.0, 4.0]}, index=idx)
+    assert monthly_closes(hist) == {"2025-01": 2.0, "2025-02": 4.0}
+
+
+def test_merge_qualitative(tmp_path):
+    import json
+    import pandas as pd
+    from value_screener import dashboard
+    recent = pd.Timestamp.today().strftime("%Y-%m")
+    qual = tmp_path / "q.json"
+    qual.write_text(json.dumps({"companies": {"US-1": {"overview": "x", "bad_press": [
+        {"date": recent, "headline": "new"}, {"date": "2019-01", "headline": "old"}]}}}))
+    data = tmp_path / "d.json"
+    data.write_text(json.dumps({"companies": [{"id": "US-1"}, {"id": "BR-2"}]}))
+    assert dashboard.merge_qualitative(data, qual) == 1
+    out = json.loads(data.read_text())["companies"]
+    assert [b["headline"] for b in out[0]["q"]["bad_press"]] == ["new"] and out[1]["q"] is None

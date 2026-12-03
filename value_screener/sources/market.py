@@ -32,6 +32,15 @@ def yearly_closes(history: pd.DataFrame) -> dict[int, float]:
     return {int(y): float(c) for y, c in closes.items()}
 
 
+def monthly_closes(history: pd.DataFrame) -> dict[str, float]:
+    hist = history.dropna(subset=["Close"])
+    if hist.empty:
+        return {}
+    idx = hist.index.tz_localize(None) if getattr(hist.index, "tz", None) is not None else hist.index
+    closes = hist["Close"].groupby(idx.strftime("%Y-%m")).last()
+    return {str(m): float(c) for m, c in closes.items()}
+
+
 def market_snapshot(history: pd.DataFrame, shares: float | None) -> dict:
     """Compute price stats from the last year of daily history (Close, Volume, Dividends)."""
     hist = history.dropna(subset=["Close"])
@@ -78,6 +87,8 @@ def update_prices(conn, only_missing: bool = False, pause: float = 0.2) -> int:
             db.upsert_market(conn, company_id=cid, as_of=date.today().isoformat(), **snap)
             conn.executemany("INSERT OR REPLACE INTO prices_yearly VALUES (?, ?, ?)",
                              [(cid, y, c) for y, c in yearly_closes(hist).items()])
+            conn.executemany("INSERT OR REPLACE INTO prices_monthly VALUES (?, ?, ?)",
+                             [(cid, m, c) for m, c in monthly_closes(hist).items()])
             done += 1
         if done % 50 == 0:
             conn.commit()

@@ -35,11 +35,17 @@ def main(argv=None) -> None:
     d.add_argument("--year", type=int, default=2025)
     d.add_argument("cd_cvm", nargs="+")
 
+    mq = sub.add_parser("merge-qual", help="add data/qualitative.json to a dashboard data file")
+    mq.add_argument("file", type=Path)
     sub.add_parser("all", help="ingest-sec, ingest-cvm, prices and rank in one go")
 
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose or args.cmd == "all" else logging.WARNING,
                         format="%(asctime)s %(levelname)s %(message)s")
+    if args.cmd == "merge-qual":
+        from . import dashboard
+        print(f"Qualitative data added for {dashboard.merge_qualitative(args.file)} companies")
+        return
     conn = db.connect(args.db)
 
     if args.cmd in ("ingest-sec", "all"):
