@@ -9,7 +9,7 @@ on:
         options: [quick, full]
         default: quick
   push:
-    branches: [run-quick]   # pushing to this branch starts a quick run
+    branches: [run-quick, run-full]   # pushing to run-quick starts a quick run, to run-full a full run
   schedule:
     - cron: "0 9 * * 1"   # full run every Monday, 09:00 UTC (06:00 Brasília); also keeps the download cache alive
 
@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 300
     env:
       SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-      MODE: ${{ inputs.mode || (github.event_name == 'push' && 'quick') || 'full' }}
+      MODE: ${{ inputs.mode || (github.event_name == 'push' && github.ref_name == 'run-quick' && 'quick') || 'full' }}
     steps:
       - uses: actions/checkout@v4
 
