@@ -58,6 +58,11 @@ jobs:
           restore-keys: sec-
       - uses: actions/cache@v4
         with:
+          path: data/prices
+          key: prices-${{ github.run_id }}
+          restore-keys: prices-
+      - uses: actions/cache@v4
+        with:
           path: data/cvm
           key: cvm-${{ github.run_id }}
           restore-keys: cvm-

@@ -312,3 +312,26 @@ def test_flagged_companies_go_to_review_list():
     from value_screener import config
     assert abs(sum(config.STAGE_WEIGHTS.values()) - 1) < 1e-9
     assert config.STAGE_WEIGHTS["price"] == 0.40 and config.STAGE_WEIGHTS["quality"] == 0.25
+
+
+def test_merge_history_appends_and_detects_splits():
+    import pandas as pd
+    from value_screener.sources.market import merge_history
+    idx = pd.to_datetime(["2026-01-02", "2026-01-05", "2026-01-06"])
+    old = pd.DataFrame({"Close": [1.0, 2.0, 3.0], "Stock Splits": [0.0, 0.0, 0.0]}, index=idx)
+    new = pd.DataFrame({"Close": [3.1, 4.0], "Stock Splits": [0.0, 0.0]}, index=pd.to_datetime(["2026-01-06", "2026-01-07"]))
+    merged, refresh = merge_history(old, new)
+    assert not refresh and list(merged["Close"]) == [1.0, 2.0, 3.1, 4.0]
+    split = pd.DataFrame({"Close": [2.0], "Stock Splits": [2.0]}, index=pd.to_datetime(["2026-01-08"]))
+    assert merge_history(old, split)[1] is True
+    assert merge_history(None, new)[0].equals(new)
+
+
+def test_split_download_shapes():
+    import pandas as pd
+    from value_screener.sources.market import _split_download
+    idx = pd.to_datetime(["2026-01-02"])
+    cols = pd.MultiIndex.from_product([["AAA", "BBB"], ["Close", "Volume"]])
+    data = pd.DataFrame([[1.0, 10, 2.0, 20]], index=idx, columns=cols)
+    out = _split_download(data, ["AAA", "BBB"])
+    assert out["BBB"]["Close"].iloc[0] == 2.0 and set(out) == {"AAA", "BBB"}
