@@ -1,0 +1,384 @@
+$AEAE: possibly delisted; no timezone found
+$ADVI: possibly delisted; no timezone found
+
+2 Failed downloads:
+['AEAE', 'ADVI']: possibly delisted; no timezone found
+prices 100/5235
+prices 200/5235
+prices 300/5235
+$APLR: possibly delisted; no timezone found
+
+1 Failed download:
+['APLR']: possibly delisted; no timezone found
+prices 400/5235
+prices 500/5235
+$BGFR: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+1 Failed download:
+['BGFR']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 600/5235
+$BILPF: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+1 Failed download:
+['BILPF']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 700/5235
+prices 800/5235
+prices 900/5235
+prices 1000/5235
+$CPLX: possibly delisted; no timezone found
+
+1 Failed download:
+['CPLX']: possibly delisted; no timezone found
+prices 1100/5235
+$CPTKW: possibly delisted; no timezone found
+
+1 Failed download:
+['CPTKW']: possibly delisted; no timezone found
+prices 1200/5235
+$CWLXF: possibly delisted; no timezone found
+
+1 Failed download:
+['CWLXF']: possibly delisted; no timezone found
+prices 1300/5235
+$DSFT: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+$DNKC: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+2 Failed downloads:
+['DSFT', 'DNKC']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 1400/5235
+prices 1500/5235
+$ELVX: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+1 Failed download:
+['ELVX']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 1600/5235
+$ESMR: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+1 Failed download:
+['ESMR']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 1700/5235
+prices 1800/5235
+$GCGJ: possibly delisted; no timezone found
+
+1 Failed download:
+['GCGJ']: possibly delisted; no timezone found
+prices 1900/5235
+prices 2000/5235
+$GPOD: possibly delisted; no timezone found
+
+1 Failed download:
+['GPOD']: possibly delisted; no timezone found
+prices 2100/5235
+$HAMVF: possibly delisted; no timezone found
+
+1 Failed download:
+['HAMVF']: possibly delisted; no timezone found
+prices 2200/5235
+prices 2300/5235
+prices 2400/5235
+prices 2500/5235
+$KNIH: possibly delisted; no timezone found
+
+1 Failed download:
+['KNIH']: possibly delisted; no timezone found
+prices 2600/5235
+$LAWIL: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+1 Failed download:
+['LAWIL']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 2700/5235
+$LLPS: possibly delisted; no timezone found
+$LGSP: possibly delisted; no timezone found
+
+2 Failed downloads:
+['LLPS', 'LGSP']: possibly delisted; no timezone found
+prices 2800/5235
+prices 2900/5235
+$MDXR: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+1 Failed download:
+['MDXR']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 3000/5235
+$MRCL: possibly delisted; no timezone found
+
+1 Failed download:
+['MRCL']: possibly delisted; no timezone found
+prices 3100/5235
+prices 3200/5235
+$NPLY: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+1 Failed download:
+['NPLY']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 3300/5235
+prices 3400/5235
+$ODRS: possibly delisted; no timezone found
+
+1 Failed download:
+['ODRS']: possibly delisted; no timezone found
+prices 3500/5235
+prices 3600/5235
+$PERFF: possibly delisted; no timezone found
+
+1 Failed download:
+['PERFF']: possibly delisted; no timezone found
+prices 3700/5235
+prices 3800/5235
+$PVIT: possibly delisted; no timezone found
+$RADC: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+2 Failed downloads:
+['PVIT']: possibly delisted; no timezone found
+['RADC']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 3900/5235
+$RMGL: possibly delisted; no timezone found
+
+1 Failed download:
+['RMGL']: possibly delisted; no timezone found
+prices 4000/5235
+prices 4100/5235
+$SCVE: possibly delisted; no timezone found
+
+1 Failed download:
+['SCVE']: possibly delisted; no timezone found
+prices 4200/5235
+$SMIO: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+$SLTC: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+2 Failed downloads:
+['SMIO', 'SLTC']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 4300/5235
+prices 4400/5235
+$SUNI: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+1 Failed download:
+['SUNI']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 4500/5235
+$TEGO: possibly delisted; no timezone found
+$THTG: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+2 Failed downloads:
+['TEGO']: possibly delisted; no timezone found
+['THTG']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 4600/5235
+$TPTI: possibly delisted; no timezone found
+
+1 Failed download:
+['TPTI']: possibly delisted; no timezone found
+prices 4700/5235
+prices 4800/5235
+prices 4900/5235
+$VNYR: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+1 Failed download:
+['VNYR']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 5000/5235
+$WDSP: possibly delisted; no timezone found
+
+1 Failed download:
+['WDSP']: possibly delisted; no timezone found
+prices 5100/5235
+$YSGL: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+
+1 Failed download:
+['YSGL']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-05)
+prices 5200/5235
+prices 5235/5235
+histories 5198
+2013 {'year': 2013, 'eligible': 604, 'with_return': 604, 'avg_eligible_stock': 0.095, 'median_eligible_stock': 0.096, 'SPY': 0.135, 'current_40_25_15_10_10_top10': 0.179, 'current_40_25_15_10_10_top20': 0.128, 'current_40_25_15_10_10_top50': 0.135, 'old_quality_first_35_25_20_10_10_top10': 0.105, 'old_quality_first_35_25_20_10_10_top20': 0.135, 'old_quality_first_35_25_20_10_10_top50': 0.153, 'no_drop_reward_top10': 0.23, 'no_drop_reward_top20': 0.187, 'no_drop_reward_top50': 0.123, 'momentum_instead_of_drop_top10': 0.073, 'momentum_instead_of_drop_top20': 0.171, 'momentum_instead_of_drop_top50': 0.134, 'quality_heavier_40q_30p_top10': 0.135, 'quality_heavier_40q_30p_top20': 0.117, 'quality_heavier_40q_30p_top50': 0.151, 'price_only_top10': 0.163, 'price_only_top20': 0.192, 'price_only_top50': 0.11, 'quality_only_top10': 0.09, 'quality_only_top20': 0.112, 'quality_only_top50': 0.165, 'safety_only_top10': 0.172, 'safety_only_top20': 0.145, 'safety_only_top50': 0.129, 'capital_only_top10': 0.246, 'capital_only_top20': 0.179, 'capital_only_top50': 0.147}
+2014 {'year': 2014, 'eligible': 1145, 'with_return': 1145, 'avg_eligible_stock': -0.052, 'median_eligible_stock': -0.055, 'SPY': 0.012, 'current_40_25_15_10_10_top10': 0.147, 'current_40_25_15_10_10_top20': 0.039, 'current_40_25_15_10_10_top50': -0.051, 'old_quality_first_35_25_20_10_10_top10': 0.225, 'old_quality_first_35_25_20_10_10_top20': 0.068, 'old_quality_first_35_25_20_10_10_top50': -0.049, 'no_drop_reward_top10': 0.208, 'no_drop_reward_top20': 0.073, 'no_drop_reward_top50': 0.03, 'momentum_instead_of_drop_top10': 0.031, 'momentum_instead_of_drop_top20': 0.141, 'momentum_instead_of_drop_top50': 0.03, 'quality_heavier_40q_30p_top10': 0.147, 'quality_heavier_40q_30p_top20': 0.027, 'quality_heavier_40q_30p_top50': -0.054, 'price_only_top10': -0.217, 'price_only_top20': -0.043, 'price_only_top50': -0.047, 'quality_only_top10': 0.067, 'quality_only_top20': 0.018, 'quality_only_top50': -0.039, 'safety_only_top10': -0.06, 'safety_only_top20': -0.049, 'safety_only_top50': -0.012, 'capital_only_top10': 0.002, 'capital_only_top20': -0.033, 'capital_only_top50': 0.002}
+2015 {'year': 2015, 'eligible': 1265, 'with_return': 1265, 'avg_eligible_stock': 0.194, 'median_eligible_stock': 0.174, 'SPY': 0.12, 'current_40_25_15_10_10_top10': 0.161, 'current_40_25_15_10_10_top20': 0.173, 'current_40_25_15_10_10_top50': 0.242, 'old_quality_first_35_25_20_10_10_top10': 0.153, 'old_quality_first_35_25_20_10_10_top20': 0.186, 'old_quality_first_35_25_20_10_10_top50': 0.208, 'no_drop_reward_top10': 0.174, 'no_drop_reward_top20': 0.231, 'no_drop_reward_top50': 0.241, 'momentum_instead_of_drop_top10': 0.128, 'momentum_instead_of_drop_top20': 0.21, 'momentum_instead_of_drop_top50': 0.23, 'quality_heavier_40q_30p_top10': 0.153, 'quality_heavier_40q_30p_top20': 0.177, 'quality_heavier_40q_30p_top50': 0.232, 'price_only_top10': 0.306, 'price_only_top20': 0.269, 'price_only_top50': 0.319, 'quality_only_top10': 0.246, 'quality_only_top20': 0.161, 'quality_only_top50': 0.147, 'safety_only_top10': 0.348, 'safety_only_top20': 0.286, 'safety_only_top50': 0.285, 'capital_only_top10': 0.256, 'capital_only_top20': 0.233, 'capital_only_top50': 0.179}
+2016 {'year': 2016, 'eligible': 1389, 'with_return': 1389, 'avg_eligible_stock': 0.197, 'median_eligible_stock': 0.159, 'SPY': 0.217, 'current_40_25_15_10_10_top10': 0.111, 'current_40_25_15_10_10_top20': 0.16, 'current_40_25_15_10_10_top50': 0.126, 'old_quality_first_35_25_20_10_10_top10': 0.111, 'old_quality_first_35_25_20_10_10_top20': 0.143, 'old_quality_first_35_25_20_10_10_top50': 0.148, 'no_drop_reward_top10': 0.118, 'no_drop_reward_top20': 0.163, 'no_drop_reward_top50': 0.158, 'momentum_instead_of_drop_top10': 0.041, 'momentum_instead_of_drop_top20': 0.162, 'momentum_instead_of_drop_top50': 0.17, 'quality_heavier_40q_30p_top10': 0.111, 'quality_heavier_40q_30p_top20': 0.139, 'quality_heavier_40q_30p_top50': 0.135, 'price_only_top10': 0.129, 'price_only_top20': 0.088, 'price_only_top50': 0.142, 'quality_only_top10': 0.29, 'quality_only_top20': 0.202, 'quality_only_top50': 0.252, 'safety_only_top10': 0.25, 'safety_only_top20': 0.232, 'safety_only_top50': 0.183, 'capital_only_top10': 0.168, 'capital_only_top20': 0.21, 'capital_only_top50': 0.226}
+2017 {'year': 2017, 'eligible': 1512, 'with_return': 1512, 'avg_eligible_stock': -0.088, 'median_eligible_stock': -0.124, 'SPY': -0.046, 'current_40_25_15_10_10_top10': -0.035, 'current_40_25_15_10_10_top20': 0.002, 'current_40_25_15_10_10_top50': -0.094, 'old_quality_first_35_25_20_10_10_top10': -0.006, 'old_quality_first_35_25_20_10_10_top20': -0.037, 'old_quality_first_35_25_20_10_10_top50': -0.051, 'no_drop_reward_top10': -0.089, 'no_drop_reward_top20': -0.074, 'no_drop_reward_top50': -0.079, 'momentum_instead_of_drop_top10': -0.155, 'momentum_instead_of_drop_top20': -0.12, 'momentum_instead_of_drop_top50': -0.098, 'quality_heavier_40q_30p_top10': -0.006, 'quality_heavier_40q_30p_top20': -0.005, 'quality_heavier_40q_30p_top50': -0.058, 'price_only_top10': 0.024, 'price_only_top20': -0.013, 'price_only_top50': -0.112, 'quality_only_top10': -0.042, 'quality_only_top20': -0.037, 'quality_only_top50': -0.036, 'safety_only_top10': -0.048, 'safety_only_top20': -0.03, 'safety_only_top50': -0.081, 'capital_only_top10': -0.059, 'capital_only_top20': -0.095, 'capital_only_top50': -0.053}
+2018 {'year': 2018, 'eligible': 1575, 'with_return': 1575, 'avg_eligible_stock': 0.251, 'median_eligible_stock': 0.223, 'SPY': 0.312, 'current_40_25_15_10_10_top10': 0.286, 'current_40_25_15_10_10_top20': 0.371, 'current_40_25_15_10_10_top50': 0.339, 'old_quality_first_35_25_20_10_10_top10': 0.287, 'old_quality_first_35_25_20_10_10_top20': 0.355, 'old_quality_first_35_25_20_10_10_top50': 0.331, 'no_drop_reward_top10': 0.2, 'no_drop_reward_top20': 0.243, 'no_drop_reward_top50': 0.289, 'momentum_instead_of_drop_top10': 0.256, 'momentum_instead_of_drop_top20': 0.171, 'momentum_instead_of_drop_top50': 0.268, 'quality_heavier_40q_30p_top10': 0.172, 'quality_heavier_40q_30p_top20': 0.299, 'quality_heavier_40q_30p_top50': 0.327, 'price_only_top10': 0.22, 'price_only_top20': 0.223, 'price_only_top50': 0.266, 'quality_only_top10': 0.268, 'quality_only_top20': 0.323, 'quality_only_top50': 0.301, 'safety_only_top10': 0.412, 'safety_only_top20': 0.363, 'safety_only_top50': 0.489, 'capital_only_top10': 0.339, 'capital_only_top20': 0.275, 'capital_only_top50': 0.22}
+2019 {'year': 2019, 'eligible': 1636, 'with_return': 1636, 'avg_eligible_stock': 0.366, 'median_eligible_stock': 0.108, 'SPY': 0.183, 'current_40_25_15_10_10_top10': 0.091, 'current_40_25_15_10_10_top20': 0.09, 'current_40_25_15_10_10_top50': 0.085, 'old_quality_first_35_25_20_10_10_top10': 0.151, 'old_quality_first_35_25_20_10_10_top20': 0.087, 'old_quality_first_35_25_20_10_10_top50': 0.08, 'no_drop_reward_top10': 0.122, 'no_drop_reward_top20': 0.035, 'no_drop_reward_top50': 0.03, 'momentum_instead_of_drop_top10': 0.239, 'momentum_instead_of_drop_top20': 0.096, 'momentum_instead_of_drop_top50': 0.023, 'quality_heavier_40q_30p_top10': 0.103, 'quality_heavier_40q_30p_top20': 0.146, 'quality_heavier_40q_30p_top50': 0.097, 'price_only_top10': -0.085, 'price_only_top20': 0.101, 'price_only_top50': 0.084, 'quality_only_top10': 0.102, 'quality_only_top20': 0.253, 'quality_only_top50': 0.285, 'safety_only_top10': -0.012, 'safety_only_top20': 0.111, 'safety_only_top50': 0.163, 'capital_only_top10': 0.189, 'capital_only_top20': 0.102, 'capital_only_top50': 0.11}
+2020 {'year': 2020, 'eligible': 1849, 'with_return': 1849, 'avg_eligible_stock': 0.248, 'median_eligible_stock': 0.152, 'SPY': 0.287, 'current_40_25_15_10_10_top10': 0.216, 'current_40_25_15_10_10_top20': 0.445, 'current_40_25_15_10_10_top50': 0.362, 'old_quality_first_35_25_20_10_10_top10': 0.195, 'old_quality_first_35_25_20_10_10_top20': 0.425, 'old_quality_first_35_25_20_10_10_top50': 0.306, 'no_drop_reward_top10': 0.369, 'no_drop_reward_top20': 0.345, 'no_drop_reward_top50': 0.354, 'momentum_instead_of_drop_top10': 0.174, 'momentum_instead_of_drop_top20': 0.284, 'momentum_instead_of_drop_top50': 0.367, 'quality_heavier_40q_30p_top10': 0.329, 'quality_heavier_40q_30p_top20': 0.404, 'quality_heavier_40q_30p_top50': 0.345, 'price_only_top10': 0.379, 'price_only_top20': 0.383, 'price_only_top50': 0.405, 'quality_only_top10': 0.363, 'quality_only_top20': 0.272, 'quality_only_top50': 0.274, 'safety_only_top10': 0.363, 'safety_only_top20': 0.073, 'safety_only_top50': 0.076, 'capital_only_top10': 0.294, 'capital_only_top20': 0.252, 'capital_only_top50': 0.319}
+2021 {'year': 2021, 'eligible': 2002, 'with_return': 2002, 'avg_eligible_stock': -0.197, 'median_eligible_stock': -0.219, 'SPY': -0.182, 'current_40_25_15_10_10_top10': 0.053, 'current_40_25_15_10_10_top20': -0.068, 'current_40_25_15_10_10_top50': -0.068, 'old_quality_first_35_25_20_10_10_top10': 0.04, 'old_quality_first_35_25_20_10_10_top20': -0.098, 'old_quality_first_35_25_20_10_10_top50': -0.111, 'no_drop_reward_top10': 0.033, 'no_drop_reward_top20': -0.04, 'no_drop_reward_top50': -0.075, 'momentum_instead_of_drop_top10': -0.13, 'momentum_instead_of_drop_top20': -0.019, 'momentum_instead_of_drop_top50': -0.073, 'quality_heavier_40q_30p_top10': -0.024, 'quality_heavier_40q_30p_top20': -0.066, 'quality_heavier_40q_30p_top50': -0.108, 'price_only_top10': 0.101, 'price_only_top20': 0.055, 'price_only_top50': 0.014, 'quality_only_top10': -0.108, 'quality_only_top20': -0.078, 'quality_only_top50': -0.157, 'safety_only_top10': -0.159, 'safety_only_top20': -0.139, 'safety_only_top50': -0.168, 'capital_only_top10': -0.041, 'capital_only_top20': -0.079, 'capital_only_top50': -0.12}
+2022 {'year': 2022, 'eligible': 1987, 'with_return': 1987, 'avg_eligible_stock': 0.149, 'median_eligible_stock': 0.083, 'SPY': 0.262, 'current_40_25_15_10_10_top10': 0.55, 'current_40_25_15_10_10_top20': 0.365, 'current_40_25_15_10_10_top50': 0.336, 'old_quality_first_35_25_20_10_10_top10': 0.51, 'old_quality_first_35_25_20_10_10_top20': 0.45, 'old_quality_first_35_25_20_10_10_top50': 0.36, 'no_drop_reward_top10': 0.369, 'no_drop_reward_top20': 0.524, 'no_drop_reward_top50': 0.312, 'momentum_instead_of_drop_top10': 0.373, 'momentum_instead_of_drop_top20': 0.431, 'momentum_instead_of_drop_top50': 0.331, 'quality_heavier_40q_30p_top10': 0.586, 'quality_heavier_40q_30p_top20': 0.436, 'quality_heavier_40q_30p_top50': 0.33, 'price_only_top10': 0.224, 'price_only_top20': 0.244, 'price_only_top50': 0.298, 'quality_only_top10': 0.362, 'quality_only_top20': 0.292, 'quality_only_top50': 0.307, 'safety_only_top10': 0.254, 'safety_only_top20': 0.204, 'safety_only_top50': 0.288, 'capital_only_top10': 0.223, 'capital_only_top20': 0.36, 'capital_only_top50': 0.307}
+2023 {'year': 2023, 'eligible': 2144, 'with_return': 2144, 'avg_eligible_stock': 0.095, 'median_eligible_stock': -0.002, 'SPY': 0.249, 'current_40_25_15_10_10_top10': -0.188, 'current_40_25_15_10_10_top20': -0.059, 'current_40_25_15_10_10_top50': -0.05, 'old_quality_first_35_25_20_10_10_top10': -0.115, 'old_quality_first_35_25_20_10_10_top20': -0.094, 'old_quality_first_35_25_20_10_10_top50': -0.031, 'no_drop_reward_top10': -0.105, 'no_drop_reward_top20': -0.057, 'no_drop_reward_top50': -0.057, 'momentum_instead_of_drop_top10': 0.015, 'momentum_instead_of_drop_top20': -0.015, 'momentum_instead_of_drop_top50': 0.024, 'quality_heavier_40q_30p_top10': -0.188, 'quality_heavier_40q_30p_top20': -0.065, 'quality_heavier_40q_30p_top50': -0.057, 'price_only_top10': -0.036, 'price_only_top20': 0.08, 'price_only_top50': -0.015, 'quality_only_top10': 0.098, 'quality_only_top20': 0.072, 'quality_only_top50': 0.128, 'safety_only_top10': 0.029, 'safety_only_top20': 0.031, 'safety_only_top50': 0.118, 'capital_only_top10': 0.019, 'capital_only_top20': 0.06, 'capital_only_top50': 0.029}
+2024 {'year': 2024, 'eligible': 2462, 'with_return': 2462, 'avg_eligible_stock': 0.155, 'median_eligible_stock': -0.015, 'SPY': 0.177, 'current_40_25_15_10_10_top10': -0.035, 'current_40_25_15_10_10_top20': -0.07, 'current_40_25_15_10_10_top50': -0.029, 'old_quality_first_35_25_20_10_10_top10': -0.014, 'old_quality_first_35_25_20_10_10_top20': -0.045, 'old_quality_first_35_25_20_10_10_top50': 0.013, 'no_drop_reward_top10': -0.005, 'no_drop_reward_top20': -0.051, 'no_drop_reward_top50': 0.001, 'momentum_instead_of_drop_top10': 0.034, 'momentum_instead_of_drop_top20': -0.021, 'momentum_instead_of_drop_top50': -0.0, 'quality_heavier_40q_30p_top10': 0.0, 'quality_heavier_40q_30p_top20': -0.019, 'quality_heavier_40q_30p_top50': 0.019, 'price_only_top10': 0.067, 'price_only_top20': 0.105, 'price_only_top50': -0.008, 'quality_only_top10': 0.113, 'quality_only_top20': 0.155, 'quality_only_top50': 0.011, 'safety_only_top10': 0.04, 'safety_only_top20': 0.016, 'safety_only_top50': 0.029, 'capital_only_top10': -0.099, 'capital_only_top20': -0.035, 'capital_only_top50': 0.001}
+2025 {'year': 2025, 'eligible': 2744, 'with_return': 2744, 'avg_eligible_stock': 0.014, 'median_eligible_stock': -0.024, 'SPY': 0.076, 'current_40_25_15_10_10_top10': 0.116, 'current_40_25_15_10_10_top20': -0.019, 'current_40_25_15_10_10_top50': 0.079, 'old_quality_first_35_25_20_10_10_top10': 0.094, 'old_quality_first_35_25_20_10_10_top20': -0.002, 'old_quality_first_35_25_20_10_10_top50': 0.112, 'no_drop_reward_top10': 0.024, 'no_drop_reward_top20': 0.083, 'no_drop_reward_top50': 0.102, 'momentum_instead_of_drop_top10': 0.048, 'momentum_instead_of_drop_top20': 0.122, 'momentum_instead_of_drop_top50': 0.204, 'quality_heavier_40q_30p_top10': 0.116, 'quality_heavier_40q_30p_top20': 0.011, 'quality_heavier_40q_30p_top50': 0.092, 'price_only_top10': -0.087, 'price_only_top20': 0.187, 'price_only_top50': 0.275, 'quality_only_top10': 0.145, 'quality_only_top20': 0.128, 'quality_only_top50': 0.122, 'safety_only_top10': 0.017, 'safety_only_top20': 0.043, 'safety_only_top50': 0.055, 'capital_only_top10': 0.01, 'capital_only_top20': 0.072, 'capital_only_top50': 0.17}
+{
+ "avg_eligible_stock": {
+  "cumulative": 2.418531076314081,
+  "cagr": 0.09974718980939112,
+  "years_beating_avg_stock": 0
+ },
+ "median_eligible_stock": {
+  "cumulative": 0.5613936106864461,
+  "cagr": 0.03506665818491861,
+  "years_beating_avg_stock": 1
+ },
+ "SPY": {
+  "cumulative": 3.877871581369212,
+  "cagr": 0.1304076801735008,
+  "years_beating_avg_stock": 11
+ },
+ "current_40_25_15_10_10_top10": {
+  "cumulative": 3.092447182754082,
+  "cagr": 0.11516034913377138,
+  "years_beating_avg_stock": 7
+ },
+ "current_40_25_15_10_10_top20": {
+  "cumulative": 2.7659489166119555,
+  "cagr": 0.10801155425827758,
+  "years_beating_avg_stock": 7
+ },
+ "current_40_25_15_10_10_top50": {
+  "cumulative": 2.3496018280965805,
+  "cagr": 0.09801580067671001,
+  "years_beating_avg_stock": 8
+ },
+ "old_quality_first_35_25_20_10_10_top10": {
+  "cumulative": 3.572324742058089,
+  "cagr": 0.12476569890997902,
+  "years_beating_avg_stock": 7
+ },
+ "old_quality_first_35_25_20_10_10_top20": {
+  "cumulative": 2.7509943897724343,
+  "cagr": 0.10767059407031776,
+  "years_beating_avg_stock": 7
+ },
+ "old_quality_first_35_25_20_10_10_top50": {
+  "cumulative": 2.574324967968307,
+  "cagr": 0.10354474036064598,
+  "years_beating_avg_stock": 9
+ },
+ "no_drop_reward_top10": {
+  "cumulative": 3.2245057467079628,
+  "cagr": 0.1179032110010314,
+  "years_beating_avg_stock": 6
+ },
+ "no_drop_reward_top20": {
+  "cumulative": 3.150879604317619,
+  "cagr": 0.11638391779968127,
+  "years_beating_avg_stock": 8
+ },
+ "no_drop_reward_top50": {
+  "cumulative": 2.4780400665923428,
+  "cagr": 0.10121624172565835,
+  "years_beating_avg_stock": 9
+ },
+ "momentum_instead_of_drop_top10": {
+  "cumulative": 1.6319857358350842,
+  "cagr": 0.0777281455056944,
+  "years_beating_avg_stock": 5
+ },
+ "momentum_instead_of_drop_top20": {
+  "cumulative": 3.1424669047884644,
+  "cagr": 0.11620873984611957,
+  "years_beating_avg_stock": 7
+ },
+ "momentum_instead_of_drop_top50": {
+  "cumulative": 3.0842216949301875,
+  "cagr": 0.11498681569898062,
+  "years_beating_avg_stock": 8
+ },
+ "quality_heavier_40q_30p_top10": {
+  "cumulative": 2.988658820684539,
+  "cagr": 0.11294673512846298,
+  "years_beating_avg_stock": 7
+ },
+ "quality_heavier_40q_30p_top20": {
+  "cumulative": 2.980637001667327,
+  "cagr": 0.1127734393986819,
+  "years_beating_avg_stock": 7
+ },
+ "quality_heavier_40q_30p_top50": {
+  "cumulative": 2.4925249351143526,
+  "cagr": 0.10157030742447115,
+  "years_beating_avg_stock": 8
+ },
+ "price_only_top10": {
+  "cumulative": 1.6802126932214332,
+  "cagr": 0.07924287815874886,
+  "years_beating_avg_stock": 6
+ },
+ "price_only_top20": {
+  "cumulative": 4.3757983547134245,
+  "cagr": 0.13893850098477767,
+  "years_beating_avg_stock": 8
+ },
+ "price_only_top50": {
+  "cumulative": 3.472217623008083,
+  "cagr": 0.12284136414807967,
+  "years_beating_avg_stock": 8
+ },
+ "quality_only_top10": {
+  "cumulative": 4.797052484336367,
+  "cagr": 0.14560424120599258,
+  "years_beating_avg_stock": 10
+ },
+ "quality_only_top20": {
+  "cumulative": 4.334425716246701,
+  "cagr": 0.13825807393181022,
+  "years_beating_avg_stock": 9
+ },
+ "quality_only_top50": {
+  "cumulative": 3.6515904336679528,
+  "cagr": 0.12626202299046274,
+  "years_beating_avg_stock": 10
+ },
+ "safety_only_top10": {
+  "cumulative": 2.8518022865634407,
+  "cagr": 0.1099451520773167,
+  "years_beating_avg_stock": 9
+ },
+ "safety_only_top20": {
+  "cumulative": 2.0760323119036777,
+  "cagr": 0.0908032836282835,
+  "years_beating_avg_stock": 9
+ },
+ "safety_only_top50": {
+  "cumulative": 2.776234703694384,
+  "cagr": 0.10824534377785322,
+  "years_beating_avg_stock": 9
+ },
+ "capital_only_top10": {
+  "cumulative": 2.866645093997145,
+  "cagr": 0.11027540525026946,
+  "years_beating_avg_stock": 8
+ },
+ "capital_only_top20": {
+  "cumulative": 2.7169636919224414,
+  "cagr": 0.1068900026351347,
+  "years_beating_avg_stock": 9
+ },
+ "capital_only_top50": {
+  "cumulative": 2.89065708966766,
+  "cagr": 0.11080720469461358,
+  "years_beating_avg_stock": 8
+ }
+}
+{
+ "momentum_12m": 0.071,
+ "roic_avg": 0.154,
+ "roic_hit_rate": 0.108,
+ "roe_avg": 0.169,
+ "gross_margin_std": -0.136,
+ "fcf_positive_rate": 0.175,
+ "fcf_conversion": 0.026,
+ "revenue_cagr": -0.005,
+ "eps_cagr": 0.013,
+ "net_debt_ebitda": 0.046,
+ "debt_payback_years": -0.038,
+ "interest_coverage": 0.13,
+ "piotroski": 0.105,
+ "altman_z": -0.052,
+ "share_change": -0.017,
+ "capex_to_ocf": -0.041,
+ "earnings_yield": 0.126,
+ "fcf_yield": 0.132,
+ "fcfe_yield": 0.119,
+ "dcf_discount": 0.008,
+ "pe_vs_history": 0.017,
+ "pe": -0.123,
+ "peg": -0.011,
+ "drawdown_52w": -0.155,
+ "score_quality": 0.162,
+ "score_price": 0.148,
+ "score_safety": 0.054,
+ "score_capital": 0.036,
+ "score_pabrai": 0.041,
+ "total": 0.143,
+ "market_cap": 0.067
+}
