@@ -33,10 +33,10 @@ DCF_TERMINAL_GROWTH = 0.025
 
 STATE_CONTROLLED_PENALTY = 10.0
 
-STAGE_WEIGHTS = {
-    "quality": 0.35,
-    "price": 0.25,
-    "safety": 0.20,
+STAGE_WEIGHTS = {  # set after the 2015-2025 rolling backtest (Brazil): cheapness predicted returns best
+    "quality": 0.25,
+    "price": 0.40,
+    "safety": 0.15,
     "capital": 0.10,
     "pabrai": 0.10,
 }

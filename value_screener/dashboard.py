@@ -45,6 +45,7 @@ def _history(f: pd.DataFrame) -> dict:
     roic = metrics.roic_series(f.reset_index(drop=True))
     fcf = (f["ocf"] - f["capex"].fillna(0)).tolist()
     gm = (f["gross_profit"] / f["revenue"]).tolist()
+    rev = f["revenue"].where(f["revenue"] > 0)
     return {
         "year": [int(y) for y in f["fiscal_year"]],
         "revenue": [_clean(v) for v in f["revenue"]],
@@ -52,7 +53,8 @@ def _history(f: pd.DataFrame) -> dict:
         "fcf": [_clean(v) for v in fcf],
         "roic": [_clean(v) for v in roic],
         "gross_margin": [_clean(v) for v in gm],
-        "shares": [_clean(v) for v in f["shares_diluted"]],
+        "ebit_margin": [_clean(v) for v in (f["ebit"] / rev)],
+        "net_margin": [_clean(v) for v in (f["net_income"] / rev)],
     }
 
 
@@ -86,6 +88,16 @@ def merge_qualitative(dashboard_json: Path, path: Path = QUAL_PATH) -> int:
     return n
 
 
+def add_market_ranks(companies: list[dict]) -> None:
+    """Rank each market on its own ("mrank"), keeping the combined order of "rank"."""
+    for mk in {c["market"] for c in companies}:
+        ranked = sorted((c for c in companies if c["market"] == mk and c.get("rank")), key=lambda c: c["rank"])
+        for i, c in enumerate(ranked, 1):
+            c["mrank"] = i
+    for c in companies:
+        c.setdefault("mrank", None)
+
+
 def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None) -> Path:
     funds = pd.read_sql("SELECT * FROM fundamentals", conn)
     funds_by = dict(tuple(funds.groupby("company_id")))
@@ -105,7 +117,7 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
         companies.append({
             "id": r["company_id"], "ticker": r["ticker"], "name": r["name"], "market": mk,
             "sector": sectors.get(r["company_id"]) or None, "segment": _clean(r.get("segment")),
-            "rank": _clean(r.get("rank")), "eligible": bool(r["eligible"]), "flags": r.get("flags") or "",
+            "rank": _clean(r.get("rank")), "eligible": bool(r["eligible"]), "review": bool(r.get("review")), "flags": r.get("flags") or "",
             "total": _clean(r.get("total")), "coverage": _clean(r.get("coverage")),
             "years": _clean(r.get("years")), "price": _clean(r.get("price")),
             "market_cap": _clean(r.get("market_cap")),
@@ -117,16 +129,19 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
             "h": _history(scoring.fix_share_units(funds_by[r["company_id"]], mshares.get(r["company_id"]))
                           if mk == "BR" else funds_by[r["company_id"]]) if r["company_id"] in funds_by else None,
         })
-    prev_top: list[str] = []
+    add_market_ranks(companies)
+    prev_top: dict[str, list[str]] = {"US": [], "BR": []}
+    prev_date = None
     if previous and previous.exists():
         try:
             old = json.loads(previous.read_text())
-            prev_top = [c["id"] for c in old["companies"] if c.get("rank") and c["rank"] <= config.TOP_N]
+            if not all("mrank" in c for c in old["companies"]):
+                add_market_ranks(old["companies"])
+            prev_top = {mk: [c["id"] for c in old["companies"] if c["market"] == mk and c.get("mrank") and c["mrank"] <= config.TOP_N]
+                        for mk in ("US", "BR")}
             prev_date = old.get("generated")
         except (ValueError, KeyError):
-            prev_top, prev_date = [], None
-    else:
-        prev_date = None
+            prev_top, prev_date = {"US": [], "BR": []}, None
     data = {
         "generated": date.today().isoformat(),
         "previous": {"generated": prev_date, "top": prev_top},

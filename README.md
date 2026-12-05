@@ -9,15 +9,16 @@ Every company gets a 0 to 100 score in five stages, then a weighted total:
 
 | Stage | Weight | What it checks |
 | --- | --- | --- |
-| Business quality | 35% | ROIC, ROE, margin stability, free cash flow, growth |
-| Price | 25% | EBIT/EV, FCF yield, discount to a conservative DCF, P/E vs history |
-| Financial safety | 20% | Net debt/EBITDA, debt payback, interest coverage, Piotroski, Altman Z |
+| Business quality | 25% | ROIC, ROE, margin stability, free cash flow, growth |
+| Price | 40% | EBIT/EV, FCF and FCFE yield, P/E, PEG, discount to a conservative DCF, P/E vs history |
+| Financial safety | 15% | Net debt/EBITDA, debt payback, interest coverage, Piotroski, Altman Z |
 | Capital allocation | 10% | Share count trend, capex intensity |
 | Pabrai | 10% | Drop from the 52-week high while quality holds |
 
 There is no market cap filter. Only a small liquidity floor removes stocks you cannot buy.
 Banks, insurers and REITs are flagged and left out of the ranking for now.
-All thresholds and weights live in `value_screener/config.py`.
+Companies with implausible values (likely data errors) are listed in a separate "Flagged for a data check" section instead of the main ranking.
+All thresholds and weights live in `value_screener/config.py`. The weights were set from a 2015-2025 rolling backtest (see the `backtest` branch).
 
 ## Setup
 
@@ -58,6 +59,9 @@ The workflow in `.github/workflows/screen.yml` runs the screen on GitHub's serve
    and the full CSV and database are under **Artifacts**.
 
 It also runs a full screen every Monday at 06:00 Brasília time, which keeps the download cache warm.
+Downloads are cached between runs: SEC company files for up to 80 days, CVM yearly files, and daily prices
+(each run fetches only the days since the last one, in batches of 100 tickers). A full run can also be started
+by pushing to the `run-full` branch; a quick run by pushing to `run-quick`.
 
 ## Layout
 

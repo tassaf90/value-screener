@@ -1,6 +1,6 @@
 {
  "note": "Qualitative research for information only, not used in scoring. Static fields refreshed yearly; bad press and risks updated weekly with news since 'updated'.",
- "last_run": "2026-12-03",
+ "last_run": "2026-12-05",
  "companies": {
   "US:796343": {
    "updated": "2026-12-03",
@@ -780,6 +780,1107 @@
     "Real-time payment systems (Pix, UPI) replacing cards",
     "Stablecoins and new payment rails",
     "Slowdown in cross-border travel"
+   ]
+  },
+  "BR:24694": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Grupo SBF is Brazil's largest sporting goods retailer (Centauro) and the exclusive distributor of Nike products in Brazil (Fisia), plus the NWB digital content brands.",
+   "business_model": "Sells sports apparel, footwear and equipment through about 200+ Centauro stores and online, and distributes Nike to third-party retailers and through Nike's own stores and site in Brazil.",
+   "competitors": [
+    "Netshoes (Magalu)",
+    "Decathlon",
+    "Adidas and other brands' own stores",
+    "Mercado Livre",
+    "Shein and cross-border e-commerce"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Imported Nike and other branded products priced in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2026",
+     "headline": "Shares jumped but a broker cut its price target by 57%",
+     "impact": "Target cut"
+    }
+   ],
+   "risks": [
+    "Dependence on the Nike distribution contract",
+    "Weak discretionary spending under high interest rates",
+    "Imported product costs if the real weakens",
+    "Inventory and markdown risk",
+    "Online price competition"
+   ]
+  },
+  "BR:18660": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "CPFL Energia is one of Brazil's largest electricity groups, with distribution utilities in São Paulo, Rio Grande do Sul and other states, plus generation, transmission and renewables. Controlled by China's State Grid.",
+   "business_model": "Regulated distribution concessions earn a set return on the asset base with tariffs reviewed by ANEEL; generation sells power under long-term contracts; transmission earns fixed annual revenues.",
+   "competitors": [
+    "Equatorial",
+    "Energisa",
+    "Neoenergia",
+    "Enel Brasil",
+    "Eletrobras (generation)"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [],
+   "risks": [
+    "Terms of distribution concession renewals",
+    "ANEEL tariff reviews and regulatory changes",
+    "Drought and hydrology affecting generation",
+    "Rising energy theft and defaults in distribution",
+    "Changes to the dividend policy set by the controlling shareholder"
+   ]
+  },
+  "BR:19615": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Grendene is one of the world's largest footwear makers, known for Melissa, Rider, Ipanema and Grendha plastic sandals and shoes, made in Brazil's northeast.",
+   "business_model": "Mass-produces injected plastic footwear at very low cost in its own factories (with tax incentives) and sells to retailers in Brazil and about 90 countries; has a large net cash position.",
+   "competitors": [
+    "Alpargatas (Havaianas)",
+    "Vulcabras",
+    "Arezzo&Co (Azzas)",
+    "Chinese footwear imports"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Exports to Latin America, the US and Europe (about 20% of revenue, USD)"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "PVC and other petrochemical raw materials priced in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2026",
+     "headline": "Shares fell more than 27% as profit dropped, raising concerns despite high dividends",
+     "impact": "-27%"
+    }
+   ],
+   "risks": [
+    "Falling volumes in plastic footwear and changing fashion",
+    "Loss of northeast tax incentives",
+    "Petrochemical raw material prices",
+    "Export demand and currency swings",
+    "Partnership with 3G (Grendene Global Brands) underperforming"
+   ]
+  },
+  "BR:20982": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Multiplan owns and develops high-end shopping malls in Brazil (BarraShopping, MorumbiShopping, ParkShopping and others), plus mixed-use real estate.",
+   "business_model": "Earns rent (a minimum plus a share of tenants' sales), parking and service revenue from about 20 malls, and develops residential and office towers next to them.",
+   "competitors": [
+    "Iguatemi",
+    "Allos",
+    "General Shopping",
+    "E-commerce"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2025-11",
+     "headline": "Shares fell after 3Q25 results",
+     "impact": "Drop after results"
+    }
+   ],
+   "risks": [
+    "High interest rates raising cap rates and debt costs",
+    "Tenant sales slowdown and e-commerce",
+    "Vacancy and tenant defaults",
+    "Development and land bank execution",
+    "IPCA/IGP-M rent adjustment changes"
+   ]
+  },
+  "BR:25062": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Lavvi develops and builds mid-to-high-end residential buildings in São Paulo, in a joint venture with Cyrela.",
+   "business_model": "Buys land, launches and sells apartments mostly before completion, and recognizes revenue as construction progresses; buyers often pay a large share during construction.",
+   "competitors": [
+    "Cyrela",
+    "EZTec",
+    "Even",
+    "Trisul",
+    "Mitre"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2026-03",
+     "headline": "Shares fell more than 8% after 4Q25 results",
+     "impact": "-8%"
+    },
+    {
+     "date": "2026-08",
+     "headline": "Shares fell 5% after 2Q26 results",
+     "impact": "-5%"
+    }
+   ],
+   "risks": [
+    "High interest rates hurting mid- and high-income buyers",
+    "Construction cost inflation",
+    "Concentration in São Paulo",
+    "Sales speed of launches",
+    "Cancellations (distratos)"
+   ]
+  },
+  "BR:27057": {
+   "updated": "2026-12-03",
+   "static_updated": "2026-12-03",
+   "overview": "Vitru Educação is Brazil's leading distance-learning higher-education group (Uniasselvi, UniCesumar), which moved its listing from Nasdaq to B3 in 2024.",
+   "business_model": "Charges monthly tuition for distance and hybrid undergraduate and graduate courses delivered through a large network of learning hubs; high scale and margins.",
+   "competitors": [
+    "Cogna (Anhanguera)",
+    "Yduqs (Estácio)",
+    "Cruzeiro do Sul",
+    "Ser Educacional"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": ""
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": ""
+   },
+   "bad_press": [
+    {
+     "date": "2025-05",
+     "headline": "New MEC rules restricting distance learning hit education stocks",
+     "impact": "Sector-wide drop"
+    }
+   ],
+   "risks": [
+    "MEC regulation of distance learning (EAD)",
+    "Price competition and student dropout",
+    "High leverage after the UniCesumar acquisition",
+    "Student default",
+    "Share issuance diluting holders"
+   ]
+  },
+  "US:1397187": {
+   "overview": "Lululemon designs and sells premium athletic and athleisure apparel, footwear and accessories through its own stores and e-commerce.",
+   "business_model": "Vertically controlled brand selling direct to consumers at full price; products made by contract manufacturers in Asia.",
+   "competitors": [
+    "Nike",
+    "Alo Yoga",
+    "Vuori",
+    "Athleta (Gap)",
+    "Adidas"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About 40% of sales outside the US: CAD, CNY, EUR, GBP, AUD"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Sourcing from Vietnam, Cambodia, Sri Lanka and others, mostly priced in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2026-04",
+     "headline": "New CEO hired from Nike amid turnaround pressure",
+     "impact": "Leadership change"
+    },
+    {
+     "date": "2026-06",
+     "headline": "Shares fell ~14% on weak North America sales and a cut outlook",
+     "impact": "-14% in a day"
+    },
+    {
+     "date": "2026-09",
+     "headline": "Shares fell ~20% to an 8-year low after another guidance cut",
+     "impact": "-20% in a day"
+    }
+   ],
+   "risks": [
+    "Slowing North America demand and rising competition from newer brands",
+    "US tariffs on Asian-made apparel raising product costs",
+    "Inventory build-up forcing markdowns",
+    "Dependence on China for growth"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1529192": {
+   "overview": "Vipshop runs a Chinese online discount retailer selling branded apparel, cosmetics and home goods through flash sales, plus Shan Shan outlet malls.",
+   "business_model": "Buys brand inventory (or sells on consignment) and resells at discounts to Chinese consumers online.",
+   "competitors": [
+    "Alibaba (Tmall, Taobao)",
+    "JD.com",
+    "PDD (Pinduoduo)",
+    "Douyin e-commerce"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Revenue is almost entirely in CNY; reported in CNY with a USD-listed ADR"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Costs are in CNY"
+   },
+   "bad_press": [],
+   "risks": [
+    "Weak Chinese consumer spending",
+    "Intense price competition from PDD and Douyin",
+    "Inventory risk on directly purchased goods",
+    "US-China delisting and regulatory risk for the ADR"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:849146": {
+   "overview": "LifeVantage sells nutrigenomic supplements (Protandim), weight-management and skincare products through independent distributors.",
+   "business_model": "Multi-level marketing: products sold through a network of independent consultants who earn commissions.",
+   "competitors": [
+    "USANA",
+    "Nu Skin",
+    "Herbalife",
+    "Nature's Sunshine"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Sales in Japan and other Asia-Pacific and European markets: JPY and others"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Local operating costs abroad; manufacturing mostly in the US"
+   },
+   "bad_press": [
+    {
+     "date": "2025-08",
+     "headline": "Shares tumbled after a Q4 revenue miss",
+     "impact": "Sharp drop after results"
+    }
+   ],
+   "risks": [
+    "Shrinking distributor base",
+    "Regulatory scrutiny of multi-level marketing",
+    "Small size and dependence on few products",
+    "Japan demand and yen weakness"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1907085": {
+   "overview": "Oddity Tech is a consumer tech company selling online beauty and wellness brands (Il Makiage, SpoiledChild) using AI-driven product matching.",
+   "business_model": "Direct-to-consumer online sales funded by heavy digital advertising, with high gross margins and repeat orders.",
+   "competitors": [
+    "L'Oréal",
+    "Estée Lauder",
+    "e.l.f. Beauty",
+    "Function of Beauty"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Mostly US sales but some international orders"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "R&D and staff in Israel: ILS costs"
+   },
+   "bad_press": [
+    {
+     "date": "2026-02",
+     "headline": "Shares fell over 50% after Q1 revenue was guided down about 30%",
+     "impact": "-50%+"
+    },
+    {
+     "date": "2026-06",
+     "headline": "Shares plunged again on customer-acquisition problems",
+     "impact": "Sharp drop"
+    }
+   ],
+   "risks": [
+    "Dependence on Meta and other digital ad channels for customer acquisition",
+    "Rising ad costs eroding margins",
+    "Execution on new brands",
+    "Geopolitical risk around Israel operations"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1345016": {
+   "overview": "Yelp runs a platform of local business reviews and sells advertising to restaurants, home services and other local businesses.",
+   "business_model": "Advertising revenue from local businesses paying per click and for subscription products.",
+   "competitors": [
+    "Google (Maps, Search)",
+    "Meta",
+    "Angi",
+    "Nextdoor",
+    "TripAdvisor"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Almost all revenue in the US"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Costs mainly in the US"
+   },
+   "bad_press": [
+    {
+     "date": "2026-02",
+     "headline": "Shares fell on tepid sales guidance",
+     "impact": "Drop after results"
+    }
+   ],
+   "risks": [
+    "Google using AI answers to keep users away from Yelp",
+    "Weak spending by small restaurants",
+    "Slowing growth in paying advertisers",
+    "Antitrust case against Google may not help"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1742692": {
+   "overview": "InMode makes radiofrequency-based aesthetic and medical devices for minimally invasive body and face treatments.",
+   "business_model": "Sells capital equipment to clinics plus recurring consumables used per treatment.",
+   "competitors": [
+    "Candela",
+    "Cutera",
+    "BTL",
+    "Solta (Bausch)",
+    "Apyx Medical"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About half of sales outside the US: EUR, other currencies"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Headquarters, R&D and production in Israel: ILS"
+   },
+   "bad_press": [],
+   "risks": [
+    "High interest rates cutting clinic spending on equipment",
+    "Competition in aesthetics devices",
+    "Geopolitical risk around Israel operations",
+    "Demand sensitive to consumer discretionary spending"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:275053": {
+   "overview": "Nature's Sunshine makes and sells herbal and nutritional supplements through independent consultants and online.",
+   "business_model": "Multi-level marketing plus growing digital and retail sales; owns manufacturing in Utah.",
+   "competitors": [
+    "Herbalife",
+    "USANA",
+    "Nu Skin",
+    "Amway"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About 70% of sales outside the US: Asia (including China, Taiwan, Japan), Europe and Latin America"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Local operating costs abroad"
+   },
+   "bad_press": [
+    {
+     "date": "2025-06",
+     "headline": "Shares fell sharply",
+     "impact": "Sharp drop"
+    },
+    {
+     "date": "2026-03",
+     "headline": "Shares slid",
+     "impact": "Drop"
+    }
+   ],
+   "risks": [
+    "Regulation of supplements and multi-level marketing",
+    "China operating and regulatory risk",
+    "Currency swings in emerging markets",
+    "Shrinking consultant base"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1625278": {
+   "overview": "NerdWallet runs a personal-finance comparison site and app for credit cards, loans, insurance and banking products.",
+   "business_model": "Earns referral fees from banks and insurers when users apply for or buy products.",
+   "competitors": [
+    "Credit Karma (Intuit)",
+    "Bankrate",
+    "LendingTree",
+    "Google"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Small UK and Canada operations: GBP, CAD"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Costs mainly in the US"
+   },
+   "bad_press": [
+    {
+     "date": "2025-04",
+     "headline": "Shares gapped down",
+     "impact": "Gap down"
+    },
+    {
+     "date": "2026-05",
+     "headline": "Shares gapped down",
+     "impact": "Gap down"
+    },
+    {
+     "date": "2026-11",
+     "headline": "Shares crashed",
+     "impact": "Sharp drop"
+    }
+   ],
+   "risks": [
+    "Google search changes and AI answers cutting traffic",
+    "Revenue tied to credit and insurance cycles",
+    "Partners cutting marketing budgets",
+    "Competition from Credit Karma"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1789832": {
+   "overview": "Hess Midstream owns oil and gas gathering, processing and export infrastructure in North Dakota's Bakken basin, serving mainly Chevron (formerly Hess).",
+   "business_model": "Fee-based contracts with minimum volume commitments, paying out most cash as dividends.",
+   "competitors": [
+    "ONEOK",
+    "Kinder Morgan",
+    "Targa Resources",
+    "Energy Transfer"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "US dollar revenue"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "US dollar costs"
+   },
+   "bad_press": [
+    {
+     "date": "2026-10",
+     "headline": "Shares fell ~15% in a day (~23% in a month) after Chevron cut its Bakken rig plan",
+     "impact": "-15% in a day"
+    }
+   ],
+   "risks": [
+    "Dependence on Chevron's Bakken drilling plans",
+    "Lower volumes once minimum volume commitments roll off",
+    "Oil price falls reducing drilling",
+    "High debt and payout leave little room"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1003935": {
+   "overview": "NICE sells customer-experience software (CXone contact-center cloud, AI analytics) and financial crime and compliance software.",
+   "business_model": "Cloud subscriptions and software licences with maintenance sold to enterprises and governments.",
+   "competitors": [
+    "Genesys",
+    "Five9",
+    "Salesforce",
+    "Microsoft",
+    "Verint"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Mostly USD, with EUR, GBP and others"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Large R&D staff in Israel and India: ILS and INR"
+   },
+   "bad_press": [
+    {
+     "date": "2025-12",
+     "headline": "Shares down ~37% over a year on AI disruption fears",
+     "impact": "-37% in a year"
+    },
+    {
+     "date": "2026-05",
+     "headline": "Shares plunged on margin pressure despite a Q1 beat",
+     "impact": "Sharp drop"
+    }
+   ],
+   "risks": [
+    "AI agents reducing the number of contact-center seats",
+    "Competition in cloud contact center",
+    "Margin pressure from AI investment",
+    "Geopolitical risk around Israel operations"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1066194": {
+   "overview": "eGain sells AI knowledge-management and customer-service software to large enterprises.",
+   "business_model": "SaaS subscriptions plus professional services.",
+   "competitors": [
+    "Salesforce",
+    "Microsoft",
+    "Zendesk",
+    "Verint",
+    "NICE"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Part of sales in the UK and Europe: GBP, EUR"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Large development team in India: INR"
+   },
+   "bad_press": [
+    {
+     "date": "2026-09",
+     "headline": "Shares fell ~22.5% as the fiscal 2027 outlook pointed to lower revenue",
+     "impact": "-22.5%"
+    }
+   ],
+   "risks": [
+    "Small company competing with large platforms",
+    "Customer concentration",
+    "Revenue decline if renewals weaken",
+    "Fast-moving AI market"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:910521": {
+   "overview": "Deckers Brands owns the HOKA running shoe and UGG footwear brands, plus smaller brands.",
+   "business_model": "Sells through wholesale partners and its own stores and websites; production outsourced mainly to Vietnam and China.",
+   "competitors": [
+    "Nike",
+    "On Holding",
+    "Adidas",
+    "Brooks (Berkshire)",
+    "Skechers"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About 35% of sales outside the US: EUR, GBP, JPY, CNY"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Contract manufacturing in Asia, largely priced in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2025-05",
+     "headline": "Shares fell ~20% after pulling full-year guidance over tariffs",
+     "impact": "-20% in a day"
+    },
+    {
+     "date": "2025-10",
+     "headline": "Shares fell on slowing Q2 growth",
+     "impact": "Drop after results"
+    },
+    {
+     "date": "2026-10",
+     "headline": "Shares fell after results",
+     "impact": "Drop after results"
+    }
+   ],
+   "risks": [
+    "US tariffs on Vietnam and China production",
+    "Slowing HOKA growth as running competition rises",
+    "UGG fashion cycle",
+    "Wholesale partner destocking"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1062579": {
+   "overview": "Amdocs provides billing, customer-management and network software and services to telecom and media operators.",
+   "business_model": "Long-term managed-services and software contracts with large carriers.",
+   "competitors": [
+    "Oracle",
+    "Ericsson",
+    "Netcracker",
+    "Salesforce",
+    "In-house IT teams"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Mostly USD, some EUR, GBP and others"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Large staff in India, Israel and Eastern Europe: INR, ILS and others; hedged"
+   },
+   "bad_press": [
+    {
+     "date": "2026-11",
+     "headline": "Shares down ~39% for the year after a T-Mobile dispute and a sharp cut to the fiscal 2027 outlook",
+     "impact": "-39% YTD"
+    }
+   ],
+   "risks": [
+    "Heavy concentration on AT&T and T-Mobile",
+    "Telecom customers cutting IT budgets",
+    "AI changing software services pricing",
+    "Contract disputes or losses"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1670592": {
+   "overview": "YETI makes premium coolers, drinkware, bags and outdoor gear.",
+   "business_model": "Sells through retailers and its own website and stores; production outsourced mainly in Asia.",
+   "competitors": [
+    "Stanley (PMI)",
+    "Hydro Flask (Helen of Troy)",
+    "RTIC",
+    "Igloo"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About 20% of sales outside the US: CAD, AUD, EUR, GBP"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Contract manufacturing in China and Southeast Asia, largely priced in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2026-02",
+     "headline": "Shares tanked after results",
+     "impact": "Sharp drop"
+    },
+    {
+     "date": "2026-08",
+     "headline": "Shares fell after results",
+     "impact": "Drop after results"
+    }
+   ],
+   "risks": [
+    "US tariffs on Chinese-made products",
+    "Brand fatigue and cheaper copycats",
+    "Discretionary spending downturn",
+    "Retail partner inventory cuts"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1013934": {
+   "overview": "Strategic Education runs Strayer University, Capella University and campuses in Australia and New Zealand, plus employer education programs.",
+   "business_model": "Tuition from mostly working-adult students, a large share funded by US federal student aid.",
+   "competitors": [
+    "Grand Canyon Education",
+    "Adtalem",
+    "University of Phoenix",
+    "Southern New Hampshire University"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Australia and New Zealand campuses: AUD, NZD"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Costs of the Australia and New Zealand campuses"
+   },
+   "bad_press": [
+    {
+     "date": "2026-05",
+     "headline": "Shares fell ~22% after an earnings miss",
+     "impact": "-22% in a day"
+    }
+   ],
+   "risks": [
+    "Changes to US federal student aid rules",
+    "Enrollment swings with the job market",
+    "Australian caps on international students",
+    "Reputation risk in for-profit education"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1671933": {
+   "overview": "The Trade Desk runs a self-service platform that ad agencies and brands use to buy digital ads across connected TV, web, audio and apps.",
+   "business_model": "Takes a fee on the ad spend that clients run through its platform.",
+   "competitors": [
+    "Google (DV360)",
+    "Amazon DSP",
+    "Meta",
+    "Microsoft"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About 13% of spend outside North America"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "International offices"
+   },
+   "bad_press": [
+    {
+     "date": "2025-02",
+     "headline": "Shares fell ~33% after first revenue miss",
+     "impact": "-33% in a day"
+    },
+    {
+     "date": "2025-08",
+     "headline": "Shares fell ~38% on slowing growth and competition fears",
+     "impact": "-38% in a day"
+    },
+    {
+     "date": "2026-02",
+     "headline": "Shares fell ~15% despite a beat",
+     "impact": "-15% in a day"
+    },
+    {
+     "date": "2026-08",
+     "headline": "Shares fell ~28% on an earnings miss and downgrades",
+     "impact": "-28% in a day"
+    }
+   ],
+   "risks": [
+    "Amazon's DSP undercutting on price",
+    "Walled gardens limiting data access",
+    "Ad spend cycles",
+    "Loss of key agency clients"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1683695": {
+   "overview": "International Money Express (Intermex) provides money transfers mainly from the US to Mexico and Guatemala.",
+   "business_model": "Fees and FX spread on remittances sent through agent stores and digital channels.",
+   "competitors": [
+    "Western Union",
+    "Remitly",
+    "Wise",
+    "MoneyGram",
+    "Viamericas"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "FX spread on USD to MXN and GTQ transfers"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Agent and payout costs in Latin America"
+   },
+   "bad_press": [],
+   "risks": [
+    "US immigration enforcement reducing senders",
+    "Remittance tax in the US",
+    "Digital competitors cutting prices",
+    "Concentration on the Mexico corridor"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:896878": {
+   "overview": "Intuit makes TurboTax, QuickBooks, Credit Karma and Mailchimp, serving consumers and small businesses.",
+   "business_model": "Subscription and per-filing software fees plus referral revenue from Credit Karma.",
+   "competitors": [
+    "H&R Block",
+    "Xero",
+    "Sage",
+    "Free IRS filing options",
+    "Microsoft"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Small share of revenue outside the US: CAD, GBP, AUD"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Staff in India, Canada and elsewhere"
+   },
+   "bad_press": [
+    {
+     "date": "2026-08",
+     "headline": "Shares plunged on cautious fiscal 2027 guidance",
+     "impact": "Sharp drop"
+    },
+    {
+     "date": "2026-11",
+     "headline": "Shares fell sharply despite an earnings beat",
+     "impact": "Sharp drop"
+    }
+   ],
+   "risks": [
+    "AI tools making tax filing and bookkeeping cheaper",
+    "Government-run free tax filing",
+    "Credit Karma exposed to credit cycles",
+    "Regulatory scrutiny of marketing"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:749251": {
+   "overview": "Gartner sells research subscriptions, conferences and consulting to IT and business leaders.",
+   "business_model": "Annual research subscriptions paid in advance, plus conference and consulting fees.",
+   "competitors": [
+    "Forrester",
+    "IDC",
+    "McKinsey",
+    "Generative AI tools"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About a third of revenue outside the US: EUR, GBP, JPY and others"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Staff around the world"
+   },
+   "bad_press": [
+    {
+     "date": "2025-08",
+     "headline": "Shares fell ~28% after cutting its outlook",
+     "impact": "-28% in a day"
+    },
+    {
+     "date": "2026-02",
+     "headline": "Shares fell ~31% on weak 2026 guidance",
+     "impact": "-31% in a day"
+    }
+   ],
+   "risks": [
+    "AI tools replacing paid research",
+    "US federal contract cuts",
+    "Slower subscription growth",
+    "Clients cutting budgets"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1365135": {
+   "overview": "Western Union provides cross-border money transfers and payments through agents and digital channels.",
+   "business_model": "Fees and FX spread on transfers.",
+   "competitors": [
+    "Remitly",
+    "Wise",
+    "MoneyGram",
+    "Intermex"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Global: EUR, MXN and many others"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Global agent network"
+   },
+   "bad_press": [
+    {
+     "date": "2026-04",
+     "headline": "Shares slid after Q1 profit fell sharply",
+     "impact": "Drop after results"
+    }
+   ],
+   "risks": [
+    "Digital competitors cutting prices",
+    "US remittance tax and immigration enforcement",
+    "Declining retail business",
+    "Acquisition integration"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1549346": {
+   "overview": "Shutterstock licenses stock images, video and music, and data for AI training.",
+   "business_model": "Subscriptions and per-item licences, plus data licensing deals.",
+   "competitors": [
+    "Getty Images",
+    "Adobe Stock",
+    "Canva",
+    "Generative AI tools"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About a third outside North America: EUR, GBP"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "International staff and contributors"
+   },
+   "bad_press": [
+    {
+     "date": "2026-07",
+     "headline": "Shares plummeted after Getty Images called off their merger",
+     "impact": "Sharp drop"
+    }
+   ],
+   "risks": [
+    "Generative AI replacing stock content",
+    "End of the Getty merger",
+    "Shrinking subscriber base",
+    "Lumpy AI data-licensing deals"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1610601": {
+   "overview": "Hello Group runs the Momo and Tantan social apps in China and is expanding apps overseas.",
+   "business_model": "Live streaming tips and paid value-added services.",
+   "competitors": [
+    "Tencent",
+    "ByteDance (Douyin)",
+    "Kuaishou",
+    "Soul"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Mostly CNY; overseas apps in other currencies"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Mainly CNY"
+   },
+   "bad_press": [],
+   "risks": [
+    "Chinese regulation of live streaming",
+    "Declining user base",
+    "US-China ADR risk",
+    "Competition from short-video apps"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1595761": {
+   "overview": "Weibo runs China's Twitter-like social media platform.",
+   "business_model": "Advertising and marketing revenue plus value-added services.",
+   "competitors": [
+    "Tencent",
+    "ByteDance (Douyin)",
+    "Kuaishou",
+    "Xiaohongshu"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Revenue in CNY"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Costs in CNY"
+   },
+   "bad_press": [
+    {
+     "date": "2026-03",
+     "headline": "Shares fell ~8% after a Q4 loss",
+     "impact": "-8% in a day"
+    },
+    {
+     "date": "2026-11",
+     "headline": "Q3 earnings missed estimates by 73% as ad revenue fell",
+     "impact": "Drop after results"
+    }
+   ],
+   "risks": [
+    "Falling advertising revenue",
+    "Losing monthly active users",
+    "Chinese content regulation",
+    "US-China ADR risk"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "US:1010086": {
+   "overview": "SIGA Technologies sells TPOXX, an antiviral for smallpox, mostly to the US government stockpile.",
+   "business_model": "Large lumpy government procurement contracts.",
+   "competitors": [
+    "Emergent BioSolutions",
+    "Chimerix (Tembexa)",
+    "Bavarian Nordic"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Some international government orders"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Mainly USD"
+   },
+   "bad_press": [
+    {
+     "date": "2024-11",
+     "headline": "Shares tumbled after TPOXX failed an mpox trial",
+     "impact": "Sharp drop"
+    }
+   ],
+   "risks": [
+    "Dependence on US government contracts",
+    "Lumpy revenue year to year",
+    "Single product",
+    "Trial failures for new uses"
+   ],
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05"
+  },
+  "BR:20516": {
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05",
+   "overview": "São Martinho is one of Brazil's largest sugar and ethanol producers, with mills in São Paulo and Goiás, also selling electricity from sugarcane bagasse and making corn ethanol.",
+   "business_model": "Grows and buys sugarcane, crushes it into sugar (mostly exported) and ethanol (sold in Brazil), and sells surplus power; switches the mix between sugar and ethanol depending on prices.",
+   "competitors": [
+    "Raízen",
+    "BP Bunge Bioenergia",
+    "Jalles Machado",
+    "Tereos",
+    "Copersucar members"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Sugar is priced in USD on world markets; exports in USD, partly hedged"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Fertilizers and some inputs priced in USD; USD-linked debt"
+   },
+   "bad_press": [
+    {
+     "date": "2025-06",
+     "headline": "Fiscal Q4 profit fell 83%; shares among the Ibovespa's biggest falls after weak results and guidance",
+     "impact": "Sharp drop"
+    },
+    {
+     "date": "2026-02",
+     "headline": "Shares fell over 9% after results in 'one of the hardest harvests in years'",
+     "impact": "-9% in a day"
+    }
+   ],
+   "risks": [
+    "Sugar and ethanol price swings",
+    "Weather (drought, frost, fires) cutting cane yields",
+    "Petrobras gasoline pricing capping ethanol prices",
+    "High interest rates on debt"
    ]
   }
  }
