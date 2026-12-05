@@ -1843,6 +1843,45 @@
    ],
    "updated": "2026-12-05",
    "static_updated": "2026-12-05"
+  },
+  "BR:20516": {
+   "updated": "2026-12-05",
+   "static_updated": "2026-12-05",
+   "overview": "São Martinho is one of Brazil's largest sugar and ethanol producers, with mills in São Paulo and Goiás, also selling electricity from sugarcane bagasse and making corn ethanol.",
+   "business_model": "Grows and buys sugarcane, crushes it into sugar (mostly exported) and ethanol (sold in Brazil), and sells surplus power; switches the mix between sugar and ethanol depending on prices.",
+   "competitors": [
+    "Raízen",
+    "BP Bunge Bioenergia",
+    "Jalles Machado",
+    "Tereos",
+    "Copersucar members"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Sugar is priced in USD on world markets; exports in USD, partly hedged"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Fertilizers and some inputs priced in USD; USD-linked debt"
+   },
+   "bad_press": [
+    {
+     "date": "2025-06",
+     "headline": "Fiscal Q4 profit fell 83%; shares among the Ibovespa's biggest falls after weak results and guidance",
+     "impact": "Sharp drop"
+    },
+    {
+     "date": "2026-02",
+     "headline": "Shares fell over 9% after results in 'one of the hardest harvests in years'",
+     "impact": "-9% in a day"
+    }
+   ],
+   "risks": [
+    "Sugar and ethanol price swings",
+    "Weather (drought, frost, fires) cutting cane yields",
+    "Petrobras gasoline pricing capping ethanol prices",
+    "High interest rates on debt"
+   ]
   }
  }
 }

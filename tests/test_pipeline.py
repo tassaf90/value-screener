@@ -234,6 +234,15 @@ def test_dashboard_export(tmp_path):
     c = data["companies"][0]
     assert c["ticker"] == "GOOD" and c["rank"] == 1 and len(c["h"]["year"]) == 10
     assert c["pts"]["roic_avg"] == 100 and "pe" in c["m"]
+    assert c["mrank"] == 1 and len(c["h"]["ebit_margin"]) == 10 and len(c["h"]["net_margin"]) == 10
+    assert "shares" not in c["h"] and data["previous"]["top"] == {"US": [], "BR": []}
+
+
+def test_market_ranks():
+    from value_screener import dashboard
+    cs = [{"market": "US", "rank": 1}, {"market": "BR", "rank": 2}, {"market": "US", "rank": 3}, {"market": "BR", "rank": None}]
+    dashboard.add_market_ranks(cs)
+    assert [c["mrank"] for c in cs] == [1, 1, 2, None]
 
 
 def test_fix_share_units():
