@@ -105,12 +105,11 @@ def improve(conn, ranking: pd.DataFrame, selic: float, ipca_last: float, opts=fr
 
 
 BASE_W = {"quality": 0.35, "price": 0.25, "safety": 0.20, "capital": 0.10, "pabrai": 0.10}
+CUR_W = dict(config.STAGE_WEIGHTS)
 VARIANTS = {
-    "no_drop_reward": ({**BASE_W, "pabrai": 0.0}, False),
-    "momentum_instead_of_drop": ({**BASE_W, "pabrai": 0.0, "momentum": 0.10}, False),
-    "price_heavier": ({"quality": 0.25, "price": 0.40, "safety": 0.15, "capital": 0.10, "pabrai": 0.10}, False),
-    "guardrails": (BASE_W, True),
-    "all_three": ({"quality": 0.25, "price": 0.45, "safety": 0.10, "capital": 0.10, "pabrai": 0.0, "momentum": 0.10}, True),
+    "current_no_drop": ({**CUR_W, "pabrai": 0.0}, False),
+    "current_momentum_instead_of_drop": ({**CUR_W, "pabrai": 0.0, "momentum": 0.10}, False),
+    "q45_p35_s10_c10_no_drop": ({"quality": 0.45, "price": 0.35, "safety": 0.10, "capital": 0.10, "pabrai": 0.0}, False),
 }
 
 
@@ -250,7 +249,6 @@ def main(src_db: str) -> None:
                                    for i, (t, nm, rk_, sc, c) in enumerate(zip(picks["ticker"], picks["name"], picks["rank"],
                                                                                 picks["total"], picks["company_id"]))]}
             per[f"{vname}_ranked"] = int(len(ranked))
-        per["improved_ranked"] = per["all_three_ranked"]
         periods.append(per)
         print(year, {k: (v["return"] if isinstance(v, dict) and "return" in v else v) for k, v in per.items()
                      if k.endswith("top10") or k == "benchmarks"}, flush=True)
