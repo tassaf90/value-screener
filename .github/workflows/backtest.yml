@@ -10,7 +10,7 @@ permissions:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,9 +23,8 @@ jobs:
           git fetch --depth 1 origin results
           mkdir -p backtest_out
           git show origin/results:data/screener.db > /tmp/screener.db
-          # Add Brazilian filings back to 2010 to the copy only, so a December 2016 screen has history.
-          python -m value_screener --db /tmp/screener.db -v ingest-cvm --first-year 2010 2>&1 | tail -20 | tee backtest_out/ingest.txt
-          python backtest/rolling.py /tmp/screener.db 2>&1 | tee backtest_out/log_rolling.txt
+          # US only: metric relevance and section weights, 2013-2025.
+          python backtest/us_factors.py /tmp/screener.db 2>&1 | tee backtest_out/log_us.txt
       - name: Publish to the backtest-results branch
         if: always()
         run: |
