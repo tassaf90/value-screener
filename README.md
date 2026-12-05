@@ -59,6 +59,9 @@ The workflow in `.github/workflows/screen.yml` runs the screen on GitHub's serve
    and the full CSV and database are under **Artifacts**.
 
 It also runs a full screen every Monday at 06:00 Brasília time, which keeps the download cache warm.
+Downloads are cached between runs: SEC company files for up to 80 days, CVM yearly files, and daily prices
+(each run fetches only the days since the last one, in batches of 100 tickers). A full run can also be started
+by pushing to the `run-full` branch; a quick run by pushing to `run-quick`.
 
 ## Layout
 
