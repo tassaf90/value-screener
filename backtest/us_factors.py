@@ -25,17 +25,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from value_screener import config, db, scoring  # noqa: E402
 from value_screener.sources.market import market_snapshot, yahoo_symbol, yearly_closes  # noqa: E402
 from rolling import _ok, last_on_or_before, reweight, sqlite3_connect  # noqa: E402
+from metric_weights import EQUAL, WEIGHTS, rescore  # noqa: E402
 
 YEARS = list(range(2013, 2026))
 OUT = Path("backtest_out/us")
 CUR = dict(config.STAGE_WEIGHTS)
 VARIANTS = {
     "current_40_25_15_10_10": (CUR, False),
-    "q45_p35_s10_c10_no_drop": ({"quality": 0.45, "price": 0.35, "safety": 0.10, "capital": 0.10, "pabrai": 0.0}, False),
-    "q50_p30_s10_c10_no_drop": ({"quality": 0.50, "price": 0.30, "safety": 0.10, "capital": 0.10, "pabrai": 0.0}, False),
-    "q40_p40_s10_c10_no_drop": ({"quality": 0.40, "price": 0.40, "safety": 0.10, "capital": 0.10, "pabrai": 0.0}, False),
-    "q45_p35_s10_c10_with_drop10": ({"quality": 0.45, "price": 0.35, "safety": 0.10, "capital": 0.10, "pabrai": 0.10}, False),
-    "q45_p35_s10_c10_momentum10": ({"quality": 0.45, "price": 0.35, "safety": 0.10, "capital": 0.10, "pabrai": 0.0, "momentum": 0.10}, False),
     "quality_only": ({"quality": 1.0}, False),
 }
 
@@ -135,6 +131,8 @@ def main(src_db: str) -> None:
         ranking = scoring.build_ranking(conn)
         ranking = ranking[ranking["market"] == "US"]
         variants = {v: reweight(conn, ranking, w, g, mom) for v, (w, g) in VARIANTS.items()}
+        variants["metric_weights"] = rescore(conn, ranking, WEIGHTS)
+        variants["drop_losers_equal"] = rescore(conn, ranking, EQUAL)
         conn.close()
         elig = ranking[ranking["eligible"]]
         cols = list(config.THRESHOLDS) + [f"score_{s}" for s in scoring.STAGES] + ["total", "market_cap"]

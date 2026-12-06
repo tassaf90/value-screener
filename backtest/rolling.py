@@ -25,6 +25,8 @@ import yfinance as yf
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from value_screener import config, db, metrics, scoring  # noqa: E402
 from value_screener.sources.market import market_snapshot, yahoo_symbol, yearly_closes  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from metric_weights import EQUAL, WEIGHTS, rescore  # noqa: E402
 
 SELIC_DEC = {2013: 0.10, 2014: 0.1175, 2015: 0.1425, 2016: 0.1375, 2017: 0.07, 2018: 0.065, 2019: 0.045,
              2020: 0.02, 2021: 0.0925, 2022: 0.1375, 2023: 0.1175, 2024: 0.1225, 2025: 0.15}
@@ -107,9 +109,6 @@ def improve(conn, ranking: pd.DataFrame, selic: float, ipca_last: float, opts=fr
 BASE_W = {"quality": 0.35, "price": 0.25, "safety": 0.20, "capital": 0.10, "pabrai": 0.10}
 CUR_W = dict(config.STAGE_WEIGHTS)
 VARIANTS = {
-    "current_no_drop": ({**CUR_W, "pabrai": 0.0}, False),
-    "current_momentum_instead_of_drop": ({**CUR_W, "pabrai": 0.0, "momentum": 0.10}, False),
-    "q45_p35_s10_c10_no_drop": ({"quality": 0.45, "price": 0.35, "safety": 0.10, "capital": 0.10, "pabrai": 0.0}, False),
 }
 
 
@@ -215,6 +214,8 @@ def main(src_db: str) -> None:
         variants = {"baseline": ranking}
         for vname, (w, guard) in VARIANTS.items():
             variants[vname] = reweight(conn, ranking, w, guard, mom)
+        variants["metric_weights"] = rescore(conn, ranking, WEIGHTS)
+        variants["drop_losers_equal"] = rescore(conn, ranking, EQUAL)
         conn.close()
         fund_pit = pd.read_sql("SELECT company_id, fiscal_year, net_income, ebit, revenue FROM fundamentals ORDER BY fiscal_year", sqlite3_connect(work))
         chg = {}
