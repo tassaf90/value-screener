@@ -1,6 +1,6 @@
 {
  "note": "Qualitative research for information only, not used in scoring. Static fields refreshed yearly; bad press and risks updated weekly with news since 'updated'.",
- "last_run": "2026-12-05",
+ "last_run": "2026-12-07",
  "companies": {
   "US:796343": {
    "updated": "2026-12-03",
@@ -1882,6 +1882,404 @@
     "Petrobras gasoline pricing capping ethanol prices",
     "High interest rates on debt"
    ]
+  },
+  "BR:23221": {
+   "overview": "Ser Educacional runs private universities and colleges in Brazil (UNINASSAU, UNINABUCO, UNG, UNAMA and others), strongest in the North and Northeast, with growing distance learning.",
+   "business_model": "Tuition from on-campus and online students, partly financed by government programs (FIES, PROUNI), plus medicine courses with high margins.",
+   "competitors": [
+    "Cogna",
+    "Yduqs",
+    "Ânima",
+    "Cruzeiro do Sul",
+    "Vitru"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Revenue in BRL"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Costs in BRL"
+   },
+   "bad_press": [
+    {
+     "date": "2025-11",
+     "headline": "Shares fell ~17% after Q3 2025 results disappointed",
+     "impact": "-17% in a day"
+    }
+   ],
+   "risks": [
+    "New Brazilian rules restricting distance learning",
+    "Student defaults and dropouts",
+    "Price competition in online courses",
+    "Debt and high interest rates"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "BR:25038": {
+   "overview": "Lojas Quero-Quero runs home-improvement and building-material stores in southern Brazil's smaller towns, plus a store credit card (Verdecard).",
+   "business_model": "Retail sales of construction materials, furniture and appliances, with financing through its own credit card.",
+   "competitors": [
+    "Leroy Merlin",
+    "Telhanorte",
+    "Magazine Luiza",
+    "Local building-material shops"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Revenue in BRL"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Some imported goods priced in USD"
+   },
+   "bad_press": [],
+   "risks": [
+    "Weak consumer spending and high interest rates",
+    "Credit card losses",
+    "Same-store sales declines",
+    "Concentration in southern Brazil"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "BR:22470": {
+   "overview": "Magazine Luiza (Magalu) is one of Brazil's largest retailers of electronics, appliances and furniture, through stores, its own e-commerce and an online marketplace.",
+   "business_model": "Retail margin on own inventory plus commissions and services from third-party marketplace sellers, consumer credit with partners and fintech services.",
+   "competitors": [
+    "Mercado Livre",
+    "Amazon",
+    "Shopee",
+    "Casas Bahia",
+    "Temu/Shein"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Revenue in BRL"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Imported electronics and components priced in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2026-05",
+     "headline": "Shares fell sharply after a Q1 2026 loss",
+     "impact": "Sharp drop"
+    }
+   ],
+   "risks": [
+    "Competition from Mercado Livre, Amazon and Asian platforms",
+    "High interest rates cutting credit sales",
+    "Thin retail margins",
+    "Tax and import rule changes"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "BR:4669": {
+   "overview": "Guararapes owns Riachuelo, a Brazilian fashion retail chain that makes much of its own clothing, plus the Midway financial arm and a shopping mall.",
+   "business_model": "Vertically integrated fashion retail (own factories), store credit cards and personal loans through Midway.",
+   "competitors": [
+    "Lojas Renner",
+    "C&A Brasil",
+    "Shein",
+    "Marisa"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Revenue in BRL"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Imported fabrics and goods priced in USD"
+   },
+   "bad_press": [],
+   "risks": [
+    "Credit losses at the financial arm",
+    "Competition from Shein and cross-border apps",
+    "Consumer spending and interest rates",
+    "Weather and fashion misses"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "BR:80217": {
+   "overview": "Inter&Co is a Brazilian digital bank offering accounts, credit, investments, insurance and a shopping super-app, also with US accounts.",
+   "business_model": "Net interest income on loans and deposits plus fees from payments, investments, insurance and marketplace.",
+   "competitors": [
+    "Nubank",
+    "Itaú",
+    "Bradesco",
+    "Banco do Brasil",
+    "PicPay",
+    "Mercado Pago"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Small US operation in USD"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "US operation costs"
+   },
+   "bad_press": [],
+   "risks": [
+    "Loan defaults",
+    "High Selic raising funding costs",
+    "Intense competition from Nubank and incumbents",
+    "Regulatory changes for banks and fintechs"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "BR:14109": {
+   "overview": "Randoncorp makes truck trailers (Randon), auto parts (Fras-le brakes, Suspensys, Master) and offers financing and tech services.",
+   "business_model": "Sells trailers and parts to vehicle makers, fleets and the aftermarket in Brazil and abroad.",
+   "competitors": [
+    "Librelato",
+    "Facchini",
+    "Wabco/ZF",
+    "Knorr-Bremse"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Exports and foreign subsidiaries (Argentina, US, Mexico, China): USD and others"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Steel and imported components linked to USD"
+   },
+   "bad_press": [],
+   "risks": [
+    "Truck and farm cycles in Brazil",
+    "High interest rates hurting truck purchases",
+    "Steel costs",
+    "Argentine and other foreign operations"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "US:12659": {
+   "overview": "H&R Block prepares tax returns in the US, Canada and Australia through offices, DIY software and online, and sells Wave small-business tools.",
+   "business_model": "Fees for assisted and DIY tax preparation, concentrated in the US tax season, plus financial products.",
+   "competitors": [
+    "Intuit (TurboTax)",
+    "Jackson Hewitt",
+    "IRS Direct File",
+    "Independent accountants"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Canada and Australia: CAD, AUD"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Canada and Australia offices"
+   },
+   "bad_press": [
+    {
+     "date": "2025-08",
+     "headline": "Shares plunged after results and outlook",
+     "impact": "Sharp drop"
+    },
+    {
+     "date": "2026-02",
+     "headline": "Shares fell ~28% over 9 days after analyst target cuts",
+     "impact": "-28% in 9 days"
+    }
+   ],
+   "risks": [
+    "AI and free government filing lowering prices",
+    "Shrinking assisted-filing market",
+    "Seasonal, single-season revenue",
+    "Heavy buybacks funded with debt"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "US:1819253": {
+   "overview": "biote trains medical practices to offer hormone optimization therapy and sells the hormone pellets and dietary supplements they use.",
+   "business_model": "Sells pellets, procedure kits and supplements to partner clinics, plus training.",
+   "competitors": [
+    "EvexiPEL",
+    "SottoPelle",
+    "Compounding pharmacies",
+    "Telehealth hormone clinics"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "US revenue"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "US costs"
+   },
+   "bad_press": [],
+   "risks": [
+    "Product recall and supply problems",
+    "Regulation of compounded hormones",
+    "Clinic churn",
+    "Founder litigation and governance"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "US:1978527": {
+   "overview": "Globavend is a Hong Kong-based e-commerce logistics company handling cross-border parcel delivery.",
+   "business_model": "Freight forwarding and last-mile logistics fees from online merchants.",
+   "competitors": [
+    "DHL eCommerce",
+    "Cainiao",
+    "SF Express",
+    "YunExpress"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "HKD, AUD and other currencies"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Freight costs in USD and HKD"
+   },
+   "bad_press": [],
+   "risks": [
+    "Tiny company with few customers",
+    "Volatile freight rates",
+    "Micro-cap listing and dilution risk"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "US:1738758": {
+   "overview": "Cheer Holding operates Chinese mobile apps and media (CHEERS video and e-commerce, CHEERS Telepathy).",
+   "business_model": "Advertising, e-commerce and content services in China.",
+   "competitors": [
+    "Douyin",
+    "Kuaishou",
+    "Bilibili"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Revenue in CNY"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Costs in CNY"
+   },
+   "bad_press": [],
+   "risks": [
+    "Chinese internet regulation",
+    "Very small scale vs. giants",
+    "Reliability of reported figures",
+    "US delisting risk"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "US:1826660": {
+   "overview": "Wetouch Technology makes touchscreens for industrial, medical and financial terminals in China.",
+   "business_model": "Sells capacitive touchscreens to equipment makers.",
+   "competitors": [
+    "TPK",
+    "Elo Touch",
+    "Chinese screen makers"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Some export sales"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Costs in CNY"
+   },
+   "bad_press": [],
+   "risks": [
+    "Customer concentration",
+    "Factory relocation and capacity",
+    "Reliability of reported figures",
+    "US delisting risk"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "BR:20370": {
+   "overview": "LPS Brasil (Lopes) is a real estate brokerage and consulting firm selling new and used homes in Brazil, plus credit brokerage (Credipronto).",
+   "business_model": "Commissions on property sales and mortgage brokerage.",
+   "competitors": [
+    "QuintoAndar",
+    "Loft",
+    "Local brokers"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Revenue in BRL"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Costs in BRL"
+   },
+   "bad_press": [],
+   "risks": [
+    "Housing cycle and interest rates",
+    "Digital competitors",
+    "Commission pressure"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "BR:25330": {
+   "overview": "Allied distributes smartphones, electronics and accessories in Brazil (Samsung, Xiaomi and others) to retailers and through its own stores and e-commerce.",
+   "business_model": "Distribution margin and retail sales of electronics.",
+   "competitors": [
+    "Ingram Micro",
+    "Magazine Luiza",
+    "Mercado Livre sellers"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Revenue in BRL"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Products priced in USD"
+   },
+   "bad_press": [],
+   "risks": [
+    "Thin margins",
+    "Dependence on a few brands",
+    "Currency moves",
+    "Consumer credit conditions"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
+  },
+  "BR:24953": {
+   "overview": "Allpark (Estapar) runs parking lots and on-street parking concessions across Brazil, with digital payment apps (Zul+).",
+   "business_model": "Parking fees, long-term leases and concessions, and digital services.",
+   "competitors": [
+    "Indigo",
+    "Multipark",
+    "Local operators"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Revenue in BRL"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Costs in BRL"
+   },
+   "bad_press": [],
+   "risks": [
+    "Lease obligations and debt",
+    "Lower car use and ride-hailing",
+    "Concession renewals",
+    "High interest rates"
+   ],
+   "updated": "2026-12-07",
+   "static_updated": "2026-12-07"
   }
  }
 }
