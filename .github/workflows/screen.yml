@@ -11,7 +11,7 @@ on:
   push:
     branches: [run-quick, run-full]   # pushing to run-quick starts a quick run, to run-full a full run
   schedule:
-    - cron: "0 9 * * 1"   # full run every Monday, 09:00 UTC (06:00 Brasília); also keeps the download cache alive
+    - cron: "23 8 * * 1"   # full run every Monday, 08:23 UTC (05:23 Brasília); off the hour, when GitHub drops fewer scheduled runs; also keeps the download cache alive
 
 permissions:
   contents: write   # to publish results to the `results` branch
