@@ -26,20 +26,12 @@ def score_company(m: dict, market: str) -> dict:
     per_stage: dict[str, list[float]] = {s: [] for s in STAGES}
     for name in applicable:
         stage = config.THRESHOLDS[name][0]
-        if stage == "pabrai":
-            continue
         s = score_metric(name, m.get(name))
         if s is not None:
             per_stage[stage].append(s)
     for stage in STAGES:
         vals = per_stage[stage]
         out[f"score_{stage}"] = sum(vals) / len(vals) if vals else None
-
-    # Pabrai only rewards a drop when the business itself still scores well.
-    dd = score_metric("drawdown_52w", m.get("drawdown_52w"))
-    if dd is not None:
-        quality = out["score_quality"] or 0.0
-        out["score_pabrai"] = dd if quality >= config.PABRAI_MIN_QUALITY else 0.0
 
     known = sum(1 for k in applicable if m.get(k) is not None)
     out["coverage"] = known / len(applicable)

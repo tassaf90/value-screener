@@ -26,7 +26,7 @@ FORMAT = {k: "pct" for k in LABELS}
 FORMAT.update({"net_debt_ebitda": "x", "interest_coverage": "x", "piotroski": "n", "altman_z": "n",
                "debt_payback_years": "yr", "pe": "n", "peg": "n"})
 STAGE_NAMES = {"quality": "Business quality", "price": "Price", "safety": "Financial safety",
-               "capital": "Capital allocation", "pabrai": "Cheap after bad news"}
+               "capital": "Capital allocation"}
 
 
 def _clean(v):

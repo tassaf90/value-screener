@@ -39,14 +39,14 @@ def write(df: pd.DataFrame, out_dir: Path, top_n: int = config.TOP_N, market: st
         top = view.head(top_n)
         lines += [
             "", f"## {names.get(mk, mk)}: top {top_n} of {len(view)}", "",
-            "| # | Ticker | Company | Total | Quality | Price | Safety | Capital | Pabrai "
+            "| # | Ticker | Company | Total | Quality | Price | Safety | Capital "
             "| ROIC avg | P/E | PEG | FCF/EV | FCFE yield | EBIT/EV | DCF discount | Off 52w high | Flags |",
-            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         ]
         for i, r in enumerate(top.itertuples(), 1):
             lines.append(
                 f"| {i} | {r.ticker} | {str(r.name)[:32]} | {_score(r.total)} | {_score(r.score_quality)} "
-                f"| {_score(r.score_price)} | {_score(r.score_safety)} | {_score(r.score_capital)} | {_score(r.score_pabrai)} "
+                f"| {_score(r.score_price)} | {_score(r.score_safety)} | {_score(r.score_capital)} "
                 f"| {_pct(r.roic_avg)} | {_num(getattr(r, 'pe', None), '{:.1f}')} | {_num(getattr(r, 'peg', None), '{:.2f}')} "
                 f"| {_pct(getattr(r, 'fcf_yield', None))} | {_pct(getattr(r, 'fcfe_yield', None))} | {_pct(getattr(r, 'earnings_yield', None))} "
                 f"| {_pct(getattr(r, 'dcf_discount', None))} | {_pct(getattr(r, 'drawdown_52w', None))} | {r.flags} |"

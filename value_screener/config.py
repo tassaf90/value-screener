@@ -33,12 +33,13 @@ DCF_TERMINAL_GROWTH = 0.025
 
 STATE_CONTROLLED_PENALTY = 10.0
 
-STAGE_WEIGHTS = {  # set after the 2015-2025 rolling backtest (Brazil): cheapness predicted returns best
-    "quality": 0.25,
-    "price": 0.40,
-    "safety": 0.15,
-    "capital": 0.10,
-    "pabrai": 0.10,
+STAGE_WEIGHTS = {  # set after the 2015-2025 rolling backtest (Brazil): cheapness predicted returns best.
+    # The Pabrai stage (reward for a drop from the 52-week high) was removed in December 2026: it predicted worse
+    # 1-, 3- and 5-year returns in both markets. Its 10% was spread pro rata over the other four stages.
+    "quality": 0.28,
+    "price": 0.44,
+    "safety": 0.17,
+    "capital": 0.11,
 }
 
 # metric name -> (stage, zero, full)
@@ -70,12 +71,14 @@ THRESHOLDS: dict[str, tuple[str, float, float]] = {
     "pe": ("price", 25.0, 10.0),            # price / last year's earnings
     "peg": ("price", 2.0, 0.8),             # P/E / EPS growth in % (real growth in Brazil)
     "dividend_yield": ("price", 0.02, 0.08),  # Brazil only
-    # Pabrai: cheap after bad news
-    "drawdown_52w": ("pabrai", 0.10, 0.40),
+    # Shown for information only (see INFO_ONLY_METRICS)
+    "drawdown_52w": ("price", 0.10, 0.40),
 }
 
 BRAZIL_ONLY_METRICS = {"dividend_yield"}
-# Shown on the company page but not scored. Altman Z: no link to next-year returns in the 2013-2025 backtests
-# (US -0.05, Brazil +0.01) and it penalises capital-heavy firms (oil, utilities) whatever their debt.
-INFO_ONLY_METRICS = {"altman_z"}
-PABRAI_MIN_QUALITY = 60.0
+# Shown on the company page but not scored. Backtests 2013-2025 (US) and 2015-2025 (Brazil), rank correlation with
+# the 1-, 3- and 5-year forward total return:
+# - altman_z: no link to returns (negative over 5 years) and it penalises capital-heavy firms whatever their debt.
+# - drawdown_52w: a bigger drop from the 52-week high came before worse returns at every horizon in both markets.
+# - revenue_cagr (10-year revenue growth) and peg: about zero at every horizon in both markets.
+INFO_ONLY_METRICS = {"altman_z", "drawdown_52w", "revenue_cagr", "peg"}
