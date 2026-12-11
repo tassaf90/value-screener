@@ -2280,6 +2280,41 @@
    ],
    "updated": "2026-12-07",
    "static_updated": "2026-12-07"
+  },
+  "US:1633917": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "PayPal runs online payment networks: PayPal checkout and wallet, Venmo, Braintree (payment processing for merchants), Xoom and PayPal credit products.",
+   "business_model": "Takes a fee on the value of payments processed (branded checkout earns the most, Braintree processing much less), plus interest and credit income.",
+   "competitors": [
+    "Apple Pay",
+    "Stripe",
+    "Adyen",
+    "Shopify Payments",
+    "Block (Cash App)",
+    "Visa/Mastercard wallets"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About 40% of revenue outside the US: EUR, GBP and others; also earns FX conversion fees"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "International operations and staff"
+   },
+   "bad_press": [
+    {
+     "date": "2026-02",
+     "headline": "Shares fell ~20% on an earnings miss and a CEO change",
+     "impact": "-20% in a day"
+    }
+   ],
+   "risks": [
+    "Loss of share in branded checkout to Apple Pay and others",
+    "Low-margin Braintree volume diluting profits",
+    "Credit losses on consumer loans",
+    "Execution under new leadership"
+   ]
   }
  }
 }
