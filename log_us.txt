@@ -1,0 +1,298 @@
+prices 100/5233
+prices 200/5233
+prices 300/5233
+$APLR: possibly delisted; no timezone found
+
+1 Failed download:
+['APLR']: possibly delisted; no timezone found
+prices 400/5233
+prices 500/5233
+$BGFR: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+1 Failed download:
+['BGFR']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 600/5233
+prices 700/5233
+prices 800/5233
+prices 900/5233
+prices 1000/5233
+$CPLX: possibly delisted; no timezone found
+
+1 Failed download:
+['CPLX']: possibly delisted; no timezone found
+prices 1100/5233
+$CPTKW: possibly delisted; no timezone found
+
+1 Failed download:
+['CPTKW']: possibly delisted; no timezone found
+prices 1200/5233
+$CWLXF: possibly delisted; no timezone found
+
+1 Failed download:
+['CWLXF']: possibly delisted; no timezone found
+prices 1300/5233
+$DNKC: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+$DSFT: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+2 Failed downloads:
+['DNKC', 'DSFT']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 1400/5233
+prices 1500/5233
+$ELVX: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+1 Failed download:
+['ELVX']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 1600/5233
+$ESMR: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+1 Failed download:
+['ESMR']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 1700/5233
+prices 1800/5233
+$GCGJ: possibly delisted; no timezone found
+
+1 Failed download:
+['GCGJ']: possibly delisted; no timezone found
+prices 1900/5233
+prices 2000/5233
+$GPOD: possibly delisted; no timezone found
+
+1 Failed download:
+['GPOD']: possibly delisted; no timezone found
+prices 2100/5233
+$HAMVF: possibly delisted; no timezone found
+
+1 Failed download:
+['HAMVF']: possibly delisted; no timezone found
+prices 2200/5233
+prices 2300/5233
+prices 2400/5233
+prices 2500/5233
+$KNIH: possibly delisted; no timezone found
+
+1 Failed download:
+['KNIH']: possibly delisted; no timezone found
+prices 2600/5233
+prices 2700/5233
+$LGSP: possibly delisted; no timezone found
+$LLPS: possibly delisted; no timezone found
+
+2 Failed downloads:
+['LGSP', 'LLPS']: possibly delisted; no timezone found
+prices 2800/5233
+prices 2900/5233
+$MDXR: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+1 Failed download:
+['MDXR']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 3000/5233
+$MRCL: possibly delisted; no timezone found
+
+1 Failed download:
+['MRCL']: possibly delisted; no timezone found
+prices 3100/5233
+prices 3200/5233
+$NPLY: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+1 Failed download:
+['NPLY']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 3300/5233
+prices 3400/5233
+$ODRS: possibly delisted; no timezone found
+
+1 Failed download:
+['ODRS']: possibly delisted; no timezone found
+prices 3500/5233
+prices 3600/5233
+$PERFF: possibly delisted; no timezone found
+
+1 Failed download:
+['PERFF']: possibly delisted; no timezone found
+prices 3700/5233
+prices 3800/5233
+$PVIT: possibly delisted; no timezone found
+$RADC: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+2 Failed downloads:
+['PVIT']: possibly delisted; no timezone found
+['RADC']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 3900/5233
+$RMGL: possibly delisted; no timezone found
+
+1 Failed download:
+['RMGL']: possibly delisted; no timezone found
+prices 4000/5233
+prices 4100/5233
+$SCVE: possibly delisted; no timezone found
+
+1 Failed download:
+['SCVE']: possibly delisted; no timezone found
+prices 4200/5233
+$SLTC: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+$SMIO: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+2 Failed downloads:
+['SLTC', 'SMIO']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 4300/5233
+prices 4400/5233
+$SUNI: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+1 Failed download:
+['SUNI']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 4500/5233
+$TEGO: possibly delisted; no timezone found
+$THTG: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+2 Failed downloads:
+['TEGO']: possibly delisted; no timezone found
+['THTG']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 4600/5233
+$TPTI: possibly delisted; no timezone found
+
+1 Failed download:
+['TPTI']: possibly delisted; no timezone found
+prices 4700/5233
+prices 4800/5233
+prices 4900/5233
+$VNYR: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+1 Failed download:
+['VNYR']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 5000/5233
+$WDSP: possibly delisted; no timezone found
+
+1 Failed download:
+['WDSP']: possibly delisted; no timezone found
+prices 5100/5233
+$YSGL: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+
+1 Failed download:
+['YSGL']: possibly delisted; no price data found  (1d 2011-06-01 -> 2026-12-11)
+prices 5200/5233
+prices 5233/5233
+histories 5200
+2013 {'year': 2013, 'eligible': 610, 'with_return': 610, 'avg_eligible_stock': 0.091, 'median_eligible_stock': 0.094, 'SPY': 0.135, 'current_40_25_15_10_10_top10': 0.248, 'current_40_25_15_10_10_top20': 0.219, 'current_40_25_15_10_10_top50': 0.116, 'quality_only_top10': 0.042, 'quality_only_top20': 0.041, 'quality_only_top50': 0.131, 'with_dividend_yield_top10': 0.162, 'with_dividend_yield_top20': 0.193, 'with_dividend_yield_top50': 0.11, 'with_shareholder_yield_top10': 0.258, 'with_shareholder_yield_top20': 0.179, 'with_shareholder_yield_top50': 0.139}
+2014 {'year': 2014, 'eligible': 1151, 'with_return': 1151, 'avg_eligible_stock': -0.052, 'median_eligible_stock': -0.055, 'SPY': 0.012, 'current_40_25_15_10_10_top10': 0.15, 'current_40_25_15_10_10_top20': 0.005, 'current_40_25_15_10_10_top50': -0.001, 'quality_only_top10': -0.145, 'quality_only_top20': -0.06, 'quality_only_top50': -0.027, 'with_dividend_yield_top10': -0.095, 'with_dividend_yield_top20': 0.052, 'with_dividend_yield_top50': -0.014, 'with_shareholder_yield_top10': -0.065, 'with_shareholder_yield_top20': 0.008, 'with_shareholder_yield_top50': 0.01}
+2015 {'year': 2015, 'eligible': 1273, 'with_return': 1273, 'avg_eligible_stock': 0.192, 'median_eligible_stock': 0.173, 'SPY': 0.12, 'current_40_25_15_10_10_top10': 0.105, 'current_40_25_15_10_10_top20': 0.193, 'current_40_25_15_10_10_top50': 0.196, 'quality_only_top10': 0.319, 'quality_only_top20': 0.212, 'quality_only_top50': 0.127, 'with_dividend_yield_top10': 0.115, 'with_dividend_yield_top20': 0.156, 'with_dividend_yield_top50': 0.205, 'with_shareholder_yield_top10': 0.106, 'with_shareholder_yield_top20': 0.187, 'with_shareholder_yield_top50': 0.218}
+2016 {'year': 2016, 'eligible': 1396, 'with_return': 1396, 'avg_eligible_stock': 0.197, 'median_eligible_stock': 0.158, 'SPY': 0.217, 'current_40_25_15_10_10_top10': 0.118, 'current_40_25_15_10_10_top20': 0.165, 'current_40_25_15_10_10_top50': 0.103, 'quality_only_top10': 0.165, 'quality_only_top20': 0.171, 'quality_only_top50': 0.234, 'with_dividend_yield_top10': 0.073, 'with_dividend_yield_top20': 0.121, 'with_dividend_yield_top50': 0.118, 'with_shareholder_yield_top10': 0.032, 'with_shareholder_yield_top20': 0.144, 'with_shareholder_yield_top50': 0.111}
+2017 {'year': 2017, 'eligible': 1522, 'with_return': 1522, 'avg_eligible_stock': -0.089, 'median_eligible_stock': -0.127, 'SPY': -0.046, 'current_40_25_15_10_10_top10': -0.103, 'current_40_25_15_10_10_top20': -0.025, 'current_40_25_15_10_10_top50': -0.069, 'quality_only_top10': -0.006, 'quality_only_top20': -0.003, 'quality_only_top50': -0.008, 'with_dividend_yield_top10': -0.014, 'with_dividend_yield_top20': -0.027, 'with_dividend_yield_top50': -0.065, 'with_shareholder_yield_top10': -0.014, 'with_shareholder_yield_top20': -0.039, 'with_shareholder_yield_top50': -0.08}
+2018 {'year': 2018, 'eligible': 1583, 'with_return': 1583, 'avg_eligible_stock': 0.253, 'median_eligible_stock': 0.222, 'SPY': 0.312, 'current_40_25_15_10_10_top10': 0.176, 'current_40_25_15_10_10_top20': 0.272, 'current_40_25_15_10_10_top50': 0.3, 'quality_only_top10': 0.112, 'quality_only_top20': 0.232, 'quality_only_top50': 0.251, 'with_dividend_yield_top10': 0.156, 'with_dividend_yield_top20': 0.291, 'with_dividend_yield_top50': 0.255, 'with_shareholder_yield_top10': 0.186, 'with_shareholder_yield_top20': 0.257, 'with_shareholder_yield_top50': 0.251}
+2019 {'year': 2019, 'eligible': 1643, 'with_return': 1643, 'avg_eligible_stock': 0.354, 'median_eligible_stock': 0.107, 'SPY': 0.183, 'current_40_25_15_10_10_top10': 0.064, 'current_40_25_15_10_10_top20': 0.102, 'current_40_25_15_10_10_top50': 0.06, 'quality_only_top10': 0.107, 'quality_only_top20': 0.146, 'quality_only_top50': 0.186, 'with_dividend_yield_top10': -0.017, 'with_dividend_yield_top20': 0.031, 'with_dividend_yield_top50': 0.041, 'with_shareholder_yield_top10': -0.017, 'with_shareholder_yield_top20': 0.054, 'with_shareholder_yield_top50': 0.059}
+2020 {'year': 2020, 'eligible': 1859, 'with_return': 1859, 'avg_eligible_stock': 0.25, 'median_eligible_stock': 0.148, 'SPY': 0.287, 'current_40_25_15_10_10_top10': 0.374, 'current_40_25_15_10_10_top20': 0.422, 'current_40_25_15_10_10_top50': 0.359, 'quality_only_top10': 0.604, 'quality_only_top20': 0.49, 'quality_only_top50': 0.358, 'with_dividend_yield_top10': 0.348, 'with_dividend_yield_top20': 0.336, 'with_dividend_yield_top50': 0.37, 'with_shareholder_yield_top10': 0.336, 'with_shareholder_yield_top20': 0.34, 'with_shareholder_yield_top50': 0.395}
+2021 {'year': 2021, 'eligible': 2008, 'with_return': 2008, 'avg_eligible_stock': -0.199, 'median_eligible_stock': -0.221, 'SPY': -0.182, 'current_40_25_15_10_10_top10': 0.024, 'current_40_25_15_10_10_top20': 0.009, 'current_40_25_15_10_10_top50': -0.069, 'quality_only_top10': 0.289, 'quality_only_top20': 0.044, 'quality_only_top50': -0.058, 'with_dividend_yield_top10': 0.18, 'with_dividend_yield_top20': 0.017, 'with_dividend_yield_top50': -0.052, 'with_shareholder_yield_top10': -0.015, 'with_shareholder_yield_top20': 0.004, 'with_shareholder_yield_top50': -0.044}
+2022 {'year': 2022, 'eligible': 1994, 'with_return': 1994, 'avg_eligible_stock': 0.15, 'median_eligible_stock': 0.085, 'SPY': 0.262, 'current_40_25_15_10_10_top10': 0.318, 'current_40_25_15_10_10_top20': 0.382, 'current_40_25_15_10_10_top50': 0.37, 'quality_only_top10': 0.289, 'quality_only_top20': 0.325, 'quality_only_top50': 0.232, 'with_dividend_yield_top10': 0.419, 'with_dividend_yield_top20': 0.36, 'with_dividend_yield_top50': 0.339, 'with_shareholder_yield_top10': 0.365, 'with_shareholder_yield_top20': 0.419, 'with_shareholder_yield_top50': 0.364}
+2023 {'year': 2023, 'eligible': 2161, 'with_return': 2161, 'avg_eligible_stock': 0.097, 'median_eligible_stock': -0.003, 'SPY': 0.249, 'current_40_25_15_10_10_top10': 0.071, 'current_40_25_15_10_10_top20': -0.021, 'current_40_25_15_10_10_top50': -0.056, 'quality_only_top10': 0.139, 'quality_only_top20': 0.12, 'quality_only_top50': 0.137, 'with_dividend_yield_top10': 0.14, 'with_dividend_yield_top20': -0.011, 'with_dividend_yield_top50': -0.037, 'with_shareholder_yield_top10': 0.114, 'with_shareholder_yield_top20': 0.028, 'with_shareholder_yield_top50': -0.03}
+2024 {'year': 2024, 'eligible': 2465, 'with_return': 2465, 'avg_eligible_stock': 0.151, 'median_eligible_stock': -0.016, 'SPY': 0.177, 'current_40_25_15_10_10_top10': 0.028, 'current_40_25_15_10_10_top20': -0.074, 'current_40_25_15_10_10_top50': 0.016, 'quality_only_top10': -0.003, 'quality_only_top20': 0.041, 'quality_only_top50': 0.05, 'with_dividend_yield_top10': -0.059, 'with_dividend_yield_top20': -0.005, 'with_dividend_yield_top50': 0.001, 'with_shareholder_yield_top10': 0.005, 'with_shareholder_yield_top20': -0.043, 'with_shareholder_yield_top50': 0.014}
+2025 {'year': 2025, 'eligible': 2746, 'with_return': 2746, 'avg_eligible_stock': -0.036, 'median_eligible_stock': -0.062, 'SPY': 0.042, 'current_40_25_15_10_10_top10': 0.056, 'current_40_25_15_10_10_top20': 0.074, 'current_40_25_15_10_10_top50': 0.061, 'quality_only_top10': 0.095, 'quality_only_top20': 0.098, 'quality_only_top50': 0.126, 'with_dividend_yield_top10': 0.09, 'with_dividend_yield_top20': 0.052, 'with_dividend_yield_top50': 0.115, 'with_shareholder_yield_top10': 0.118, 'with_shareholder_yield_top20': 0.074, 'with_shareholder_yield_top50': 0.097}
+{
+ "avg_eligible_stock": {
+  "cumulative": 2.200861542172813,
+  "cagr": 0.09403987075528653,
+  "years_beating_avg_stock": 0
+ },
+ "median_eligible_stock": {
+  "cumulative": 0.48007692724815954,
+  "cagr": 0.030753678778632443,
+  "years_beating_avg_stock": 1
+ },
+ "SPY": {
+  "cumulative": 3.725186116901779,
+  "cagr": 0.12745852103048771,
+  "years_beating_avg_stock": 11
+ },
+ "current_40_25_15_10_10_top10": {
+  "cumulative": 3.28552095045156,
+  "cagr": 0.11898401850050155,
+  "years_beating_avg_stock": 6
+ },
+ "current_40_25_15_10_10_top20": {
+  "cumulative": 3.4867781795748316,
+  "cagr": 0.1229582301705614,
+  "years_beating_avg_stock": 9
+ },
+ "current_40_25_15_10_10_top50": {
+  "cumulative": 2.3201819647647266,
+  "cagr": 0.09713754804326524,
+  "years_beating_avg_stock": 9
+ },
+ "quality_only_top10": {
+  "cumulative": 4.551066437441025,
+  "cagr": 0.14157636364246473,
+  "years_beating_avg_stock": 7
+ },
+ "quality_only_top20": {
+  "cumulative": 4.1579820627618735,
+  "cagr": 0.13511764583558983,
+  "years_beating_avg_stock": 7
+ },
+ "quality_only_top50": {
+  "cumulative": 3.775299205700441,
+  "cagr": 0.12837776273418355,
+  "years_beating_avg_stock": 9
+ },
+ "with_dividend_yield_top10": {
+  "cumulative": 2.716290502346682,
+  "cagr": 0.10673187401506157,
+  "years_beating_avg_stock": 7
+ },
+ "with_dividend_yield_top20": {
+  "cumulative": 3.0295937759178324,
+  "cagr": 0.113673713820724,
+  "years_beating_avg_stock": 8
+ },
+ "with_dividend_yield_top50": {
+  "cumulative": 2.3653405509029395,
+  "cagr": 0.0982831719334234,
+  "years_beating_avg_stock": 9
+ },
+ "with_shareholder_yield_top10": {
+  "cumulative": 2.4692573622086837,
+  "cagr": 0.10086646483185269,
+  "years_beating_avg_stock": 7
+ },
+ "with_shareholder_yield_top20": {
+  "cumulative": 3.1429557298733446,
+  "cagr": 0.1160631962011407,
+  "years_beating_avg_stock": 8
+ },
+ "with_shareholder_yield_top50": {
+  "cumulative": 2.7199153333351687,
+  "cagr": 0.10681523021706307,
+  "years_beating_avg_stock": 8
+ }
+}
+{
+ "momentum_12m": 0.073,
+ "dividend_yield_us": 0.125,
+ "avg_daily_value": 0.144,
+ "shareholder_yield": 0.023,
+ "roic_avg": 0.16,
+ "roic_hit_rate": 0.111,
+ "roe_avg": 0.174,
+ "gross_margin_std": -0.136,
+ "fcf_positive_rate": 0.18,
+ "fcf_conversion": 0.026,
+ "revenue_cagr": -0.003,
+ "eps_cagr": 0.013,
+ "net_debt_ebitda": 0.05,
+ "debt_payback_years": -0.037,
+ "interest_coverage": 0.135,
+ "piotroski": 0.109,
+ "altman_z": -0.052,
+ "share_change": -0.02,
+ "capex_to_ocf": -0.041,
+ "earnings_yield": 0.13,
+ "fcf_yield": 0.135,
+ "fcfe_yield": 0.123,
+ "dcf_discount": 0.007,
+ "pe_vs_history": 0.017,
+ "pe": -0.127,
+ "peg": -0.012,
+ "drawdown_52w": -0.161,
+ "score_quality": 0.177,
+ "score_price": 0.154,
+ "score_safety": 0.066,
+ "score_capital": 0.04,
+ "total": 0.157,
+ "market_cap": 0.068
+}
