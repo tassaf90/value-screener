@@ -180,7 +180,7 @@ def main(src_db: str) -> None:
     fx.to_csv(OUT / "us_factors.csv", index=False)
     res = {}
     for col in fx.columns:
-        if col in ("year", "ticker", "ret"):
+        if col in ("year", "ticker") or col.startswith("ret"):
             continue
         ics, spreads, by_year = [], [], {}
         for y, g in fx.groupby("year"):

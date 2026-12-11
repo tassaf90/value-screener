@@ -15,7 +15,7 @@ def forward(adj: pd.Series, start: pd.Timestamp, a0: float | None, years: int, l
     if not a0 or end > pd.Timestamp.today().normalize():
         return None
     _, a1 = last_on_or_before(adj, end)   # a stock that stopped trading keeps its last price
-    if not a1:
+    if not a1 or a1 <= 0 or a0 <= 0:   # Yahoo has a few non-positive adjusted closes
         return None
     return (a1 / a0) ** (1 / years) - 1
 
