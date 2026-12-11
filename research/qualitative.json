@@ -1,6 +1,6 @@
 {
  "note": "Qualitative research for information only, not used in scoring. Static fields refreshed yearly; bad press and risks updated weekly with news since 'updated'.",
- "last_run": "2026-12-07",
+ "last_run": "2026-12-11",
  "companies": {
   "US:796343": {
    "updated": "2026-12-03",
@@ -2314,6 +2314,388 @@
     "Low-margin Braintree volume diluting profits",
     "Credit losses on consumer loans",
     "Execution under new leadership"
+   ]
+  },
+  "US:1002590": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Star Group is a home heating oil and propane distributor in the US Northeast and Mid-Atlantic, also selling and servicing heating and air-conditioning equipment.",
+   "business_model": "Earns a margin per gallon delivered to residential and commercial customers, plus service contracts; volumes depend on winter weather.",
+   "competitors": [
+    "Local heating oil dealers",
+    "Suburban Propane",
+    "Ferrellgas",
+    "Natural gas utilities"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "US only"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Product bought in US dollars"
+   },
+   "bad_press": [],
+   "risks": [
+    "Warmer winters cut volumes",
+    "Customer losses as homes convert to natural gas and heat pumps",
+    "Heating oil price swings squeezing margins",
+    "Rising insurance and labour costs"
+   ]
+  },
+  "US:1111335": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Visteon makes cockpit electronics for cars: digital instrument clusters, infotainment and display systems, and battery management electronics.",
+   "business_model": "Designs and supplies electronics to carmakers under multi-year platform contracts; revenue follows vehicle production volumes.",
+   "competitors": [
+    "Bosch",
+    "Continental (Aumovio)",
+    "Denso",
+    "Harman (Samsung)",
+    "LG Electronics"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Most sales outside the US: Europe, China and other Asia, Mexico"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Plants and engineering in Mexico, Europe, China and India"
+   },
+   "bad_press": [
+    {
+     "date": "2026-02",
+     "headline": "Shares fell after guidance pointed to lower 2026 sales",
+     "impact": "about -6% before the open"
+    }
+   ],
+   "risks": [
+    "Weak or falling vehicle production",
+    "Pricing pressure from carmakers",
+    "Loss of share in China to local suppliers",
+    "Tariffs on parts crossing the US border"
+   ]
+  },
+  "US:56679": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Korn Ferry is an organisational consulting firm: executive search, professional recruitment, leadership development, pay and organisation advice, and digital talent tools.",
+   "business_model": "Fees for search assignments and consulting projects, plus subscription revenue from digital products; demand follows corporate hiring cycles.",
+   "competitors": [
+    "Heidrick & Struggles",
+    "Spencer Stuart",
+    "Russell Reynolds",
+    "Mercer",
+    "Aon"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About half of fee revenue outside the US: Europe and Asia"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Consultants employed locally in many countries"
+   },
+   "bad_press": [
+    {
+     "date": "2026-03",
+     "headline": "Shares fell after cautious guidance despite a solid third quarter",
+     "impact": "fell sharply on the day"
+    }
+   ],
+   "risks": [
+    "A slowdown in executive hiring",
+    "AI tools reducing demand for recruitment and assessment",
+    "Losing senior consultants to competitors"
+   ]
+  },
+  "US:772406": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Cirrus Logic designs low-power audio and mixed-signal chips (amplifiers, codecs, haptic and power-management chips), mostly for smartphones.",
+   "business_model": "Fabless chip design made by outside foundries; Apple accounts for most revenue.",
+   "competitors": [
+    "Qualcomm",
+    "Texas Instruments",
+    "Analog Devices",
+    "Apple in-house chips"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Sales billed in US dollars"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Foundry and test partners in Asia; staff in the UK"
+   },
+   "bad_press": [],
+   "risks": [
+    "Dependence on Apple (most of revenue)",
+    "Apple designing parts in-house",
+    "Lower iPhone unit volumes",
+    "Tariffs and Taiwan/China supply risk"
+   ]
+  },
+  "US:1576427": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Criteo is a Paris-based ad-tech company that runs retargeting and retail media advertising: it lets retailers sell ads on their own sites and lets brands reach shoppers across the web.",
+   "business_model": "Takes a share of advertisers' spend on the ads it places for brands and retailers.",
+   "competitors": [
+    "Google",
+    "Amazon Ads",
+    "The Trade Desk",
+    "Microsoft",
+    "Retailers' own ad platforms"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Most revenue outside the US: EUR, JPY and others"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Large staff base in France and Europe"
+   },
+   "bad_press": [
+    {
+     "date": "2026-08",
+     "headline": "Second-quarter revenue fell 11% and the 2026 outlook was cut to as much as a 12% decline",
+     "impact": "shares fell; law firms announced investor investigations"
+    }
+   ],
+   "risks": [
+    "Loss of retail media clients to in-house platforms",
+    "Loss of third-party cookies and tracking",
+    "Competition from Amazon and Google",
+    "Execution under a new CFO and management"
+   ]
+  },
+  "US:1058290": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Cognizant provides IT services: software development and maintenance, cloud and data projects, and outsourced business processes, mainly for US and European banks, insurers and healthcare companies.",
+   "business_model": "Bills clients for project work and multi-year outsourcing contracts, delivered mostly by staff in India.",
+   "competitors": [
+    "Accenture",
+    "Infosys",
+    "TCS",
+    "Wipro",
+    "HCLTech",
+    "Capgemini"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "About a quarter of revenue from Europe and elsewhere: GBP, EUR"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Most staff are in India, paid in INR"
+   },
+   "bad_press": [
+    {
+     "date": "2026-01",
+     "headline": "Shares fell steadily in 2026 on fears that AI coding tools will shrink IT services work",
+     "impact": "down about 36% in 2026 by mid-year"
+    }
+   ],
+   "risks": [
+    "AI tools reducing billable hours",
+    "Pricing pressure in contract renewals",
+    "Client concentration in financial services and healthcare",
+    "US visa and outsourcing rules"
+   ]
+  },
+  "US:1080014": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Innoviva earns royalties on GSK respiratory drugs (Trelegy, Breo, Anoro) and is building a speciality hospital drug business, plus stakes in healthcare companies.",
+   "business_model": "Royalty income from GSK funds the speciality drug business and investments.",
+   "competitors": [
+    "AstraZeneca and Boehringer respiratory drugs (against the GSK products)",
+    "Hospital antibiotic makers"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "GSK royalties come partly from sales outside the US"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Costs mostly in the US"
+   },
+   "bad_press": [],
+   "risks": [
+    "Royalties shrinking as GSK drugs lose patent protection",
+    "Speciality drug launches failing to scale",
+    "Value swings on strategic investments"
+   ]
+  },
+  "US:1794350": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Yalla Group runs voice-chat and casual games apps (Yalla, Yalla Ludo) for users in the Middle East and North Africa.",
+   "business_model": "Users buy virtual items and gifts inside the apps; most revenue comes from a small share of paying users.",
+   "competitors": [
+    "Other voice-chat apps in the region",
+    "Mobile game publishers"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Users in the Gulf and MENA"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Staff mainly in China and the UAE"
+   },
+   "bad_press": [],
+   "risks": [
+    "Dependence on app store policies",
+    "Regulation of virtual gifting in Gulf countries",
+    "Competition for paying users",
+    "China ties and holding structure"
+   ]
+  },
+  "US:355811": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Gentex makes auto-dimming mirrors and electronic vision products for cars, plus dimmable aircraft windows and fire protection products.",
+   "business_model": "Supplies mirrors and electronics to carmakers under platform contracts; dominant share in auto-dimming mirrors.",
+   "competitors": [
+    "Magna",
+    "Ficosa",
+    "Murakami",
+    "Motherson"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Sales to carmakers worldwide, some in EUR, JPY and CNY"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Production mostly in Michigan; some imported components"
+   },
+   "bad_press": [
+    {
+     "date": "2025-04",
+     "headline": "Missed first-quarter estimates and cut its 2025 outlook on tariffs; paused mirror production for China",
+     "impact": "shares fell"
+    }
+   ],
+   "risks": [
+    "Weak vehicle production",
+    "Tariffs and falling China sales",
+    "Camera-based mirrors from other suppliers"
+   ]
+  },
+  "BR:20338": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "M. Dias Branco is Brazil's largest maker of biscuits and pasta (Vitarella, Piraquê, Fortaleza, Adria), with its own wheat mills and margarine plants.",
+   "business_model": "Makes and sells packaged food to retailers and wholesalers, strongest in the Northeast; margins depend on wheat and palm oil costs.",
+   "competitors": [
+    "Nestlé",
+    "Mondelez",
+    "Bauducco",
+    "Camil",
+    "Regional brands"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Almost all sales in Brazil"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Wheat and palm oil priced in US dollars"
+   },
+   "bad_press": [
+    {
+     "date": "2025-05",
+     "headline": "Shares fell more than 12% after weak first-quarter results",
+     "impact": "more than -12%"
+    },
+    {
+     "date": "2026-03",
+     "headline": "Shares slumped after fourth-quarter 2025 results",
+     "impact": "about -12%"
+    },
+    {
+     "date": "2026-05",
+     "headline": "Shares fell more than 12% after first-quarter 2026 results",
+     "impact": "more than -12%"
+    }
+   ],
+   "risks": [
+    "Wheat price and BRL swings",
+    "Volume losses to cheaper brands",
+    "Weak consumer demand in the Northeast"
+   ]
+  },
+  "BR:9512": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Petrobras is Brazil's state-controlled oil company: offshore pre-salt production, refining, fuel sales to distributors, and gas.",
+   "business_model": "Sells crude and fuels at prices linked to international oil prices; pays out a large share of free cash flow as dividends.",
+   "competitors": [
+    "Shell",
+    "Equinor",
+    "TotalEnergies",
+    "PRIO",
+    "Fuel importers"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Oil prices are set in USD; crude exports"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Debt, equipment and platform leases partly in USD"
+   },
+   "bad_press": [
+    {
+     "date": "2024-03",
+     "headline": "Shares fell about 10% after the board withheld extraordinary dividends",
+     "impact": "about -10%"
+    },
+    {
+     "date": "2024-05",
+     "headline": "CEO Jean Paul Prates was fired",
+     "impact": "about -6%"
+    },
+    {
+     "date": "2025-08",
+     "headline": "Second-quarter dividends came in below expectations",
+     "impact": "shares fell"
+    }
+   ],
+   "risks": [
+    "Government interference in fuel prices and investment",
+    "Oil price falls",
+    "Lower dividends to fund new projects",
+    "Political risk around elections"
+   ]
+  },
+  "BR:16632": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Dexxos Participações (formerly GPC Participações) is a Rio de Janeiro holding whose main business is chemicals: methanol derivatives such as formaldehyde and resins sold to the wood panel and industrial markets.",
+   "business_model": "Makes and sells industrial chemicals under supply contracts; margins depend on methanol costs and demand from panel makers.",
+   "competitors": [
+    "Imported resins",
+    "Other Brazilian formaldehyde and resin producers"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Sales mainly in Brazil"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Methanol feedstock priced in US dollars"
+   },
+   "bad_press": [],
+   "risks": [
+    "Methanol price and BRL swings",
+    "Weak demand from wood panel and construction markets",
+    "Small company with low share liquidity"
    ]
   }
  }
