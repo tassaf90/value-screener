@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from value_screener import config, db, scoring  # noqa: E402
 from value_screener.sources.market import market_snapshot, yahoo_symbol, yearly_closes  # noqa: E402
 from rolling import _ok, last_on_or_before, reweight, sqlite3_connect  # noqa: E402
-import growth_stability  # noqa: E402
+import us_yield  # noqa: E402
 
 YEARS = list(range(2013, 2026))
 OUT = Path("backtest_out/us")
@@ -98,7 +98,7 @@ def main(src_db: str) -> None:
         pit_shares = dict(conn.execute(
             "SELECT company_id, shares_diluted FROM fundamentals f WHERE fiscal_year = "
             "(SELECT MAX(fiscal_year) FROM fundamentals g WHERE g.company_id = f.company_id AND g.shares_diluted > 0)").fetchall())
-        rets, mom = {}, {}
+        rets, mom, divy = {}, {}, {}
         for cid, tk, shares_now in comps:
             h = px.get(sym[cid])
             if h is None:
@@ -118,6 +118,7 @@ def main(src_db: str) -> None:
             if not snap:
                 continue
             db.upsert_market(conn, company_id=cid, as_of=start.date().isoformat(), **snap)
+            divy[cid] = snap.get("dividend_yield")
             conn.executemany("INSERT OR REPLACE INTO prices_yearly VALUES (?, ?, ?)",
                              [(cid, y, v) for y, v in yearly_closes(before).items()])
             _, a0 = last_on_or_before(h["Adj Close"], start)
@@ -131,14 +132,18 @@ def main(src_db: str) -> None:
         ranking = scoring.build_ranking(conn)
         ranking = ranking[ranking["market"] == "US"]
         variants = {v: reweight(conn, ranking, w, g, mom) for v, (w, g) in VARIANTS.items()}
-        variants["growth_stability"] = growth_stability.rescore(conn, ranking)
+        shy = {r["company_id"]: us_yield.shareholder_yield(divy.get(r["company_id"]), r.get("share_change"))
+               for r in ranking.to_dict("records")}
+        variants["with_dividend_yield"] = us_yield.rescore(conn, ranking, "dividend_yield_us", divy)
+        variants["with_shareholder_yield"] = us_yield.rescore(conn, ranking, "shareholder_yield", shy)
         conn.close()
         elig = ranking[ranking["eligible"]]
         cols = list(config.THRESHOLDS) + [f"score_{s}" for s in scoring.STAGES] + ["total", "market_cap"]
         for r in elig.to_dict("records"):
             if r["company_id"] in rets:
                 factors.append({"year": year, "ticker": r["ticker"], "ret": rets[r["company_id"]],
-                                "momentum_12m": mom.get(r["company_id"]), **{k: r.get(k) for k in cols}})
+                                "momentum_12m": mom.get(r["company_id"]), "dividend_yield_us": divy.get(r["company_id"]),
+                                "shareholder_yield": shy.get(r["company_id"]), **{k: r.get(k) for k in cols}})
         er = [rets[c] for c in elig["company_id"] if c in rets]
         per = {"year": year, "eligible": len(elig), "with_return": len(er),
                "avg_eligible_stock": float(np.mean(er)) if er else None,
