@@ -78,7 +78,10 @@ def test_metrics_and_scores_for_a_quality_compounder():
     assert m["drawdown_52w"] == pytest.approx(0.375)
     s = scoring.score_company(m, "US")
     assert s["score_quality"] > 70
-    assert s["score_pabrai"] > 80
+    assert "score_pabrai" not in s  # the Pabrai stage was removed
+    # info-only metrics do not move the score
+    worse = {**m, "drawdown_52w": 0.0, "revenue_cagr": -0.2, "peg": 99.0, "altman_z": 0.1}
+    assert scoring.score_company(worse, "US")["total"] == pytest.approx(s["total"])
     assert 0 <= s["total"] <= 100
     assert s["coverage"] > 0.8
     assert m["pe"] == pytest.approx(1820 / df["net_income"].iloc[-1])
@@ -320,7 +323,7 @@ def test_fill_gaps_from_yahoo(tmp_path):
 def test_flagged_companies_go_to_review_list():
     from value_screener import config
     assert abs(sum(config.STAGE_WEIGHTS.values()) - 1) < 1e-9
-    assert config.STAGE_WEIGHTS["price"] == 0.40 and config.STAGE_WEIGHTS["quality"] == 0.25
+    assert config.STAGE_WEIGHTS["price"] == 0.44 and config.STAGE_WEIGHTS["quality"] == 0.28 and "pabrai" not in config.STAGE_WEIGHTS
 
 
 def test_merge_history_appends_and_detects_splits():

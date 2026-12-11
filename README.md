@@ -5,15 +5,17 @@ Warren Buffett, Charlie Munger and Mohnish Pabrai. It uses free official data on
 SEC EDGAR for US companies, CVM open data for Brazilian companies, Yahoo Finance for
 prices and the Central Bank (BCB) for the Selic rate and IPCA.
 
-Every company gets a 0 to 100 score in five stages, then a weighted total:
+Every company gets a 0 to 100 score in four stages, then a weighted total:
 
 | Stage | Weight | What it checks |
 | --- | --- | --- |
-| Business quality | 25% | ROIC, ROE, margin stability, free cash flow, growth |
-| Price | 40% | EBIT/EV, FCF and FCFE yield, P/E, PEG, discount to a conservative DCF, P/E vs history |
-| Financial safety | 15% | Net debt/EBITDA, debt payback, interest coverage, Piotroski (Altman Z shown for information only: it did not predict returns in backtests) |
-| Capital allocation | 10% | Share count trend, capex intensity |
-| Pabrai | 10% | Drop from the 52-week high while quality holds |
+| Business quality | 28% | ROIC, ROE, margin stability, free cash flow, EPS growth |
+| Price | 44% | EBIT/EV, FCF and FCFE yield, P/E, discount to a conservative DCF, P/E vs history (and dividend yield in Brazil) |
+| Financial safety | 17% | Net debt/EBITDA, debt payback, interest coverage, Piotroski |
+| Capital allocation | 11% | Share count trend, capex intensity |
+
+Shown for information only, not scored, because they did not predict 1-, 3- or 5-year returns in the backtests:
+Altman Z, 10-year revenue growth, PEG and the drop from the 52-week high (the former Pabrai stage, removed in December 2026).
 
 There is no market cap filter. Only a small liquidity floor removes stocks you cannot buy.
 Banks, insurers and REITs are flagged and left out of the ranking for now.

@@ -102,7 +102,7 @@ svg text{font:12px Inter,sans-serif;fill:var(--q);paint-order:stroke;stroke:var(
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isNum = v => typeof v === 'number' && isFinite(v);
-const STG = ['quality','price','safety','capital','pabrai'];
+const STG = ['quality','price','safety','capital'];
 let D = null, rows = [], byId = {};
 const st = {market:'US', sector:'', min:0, q:'', sort:'total', dir:-1, all:false};
 try { Object.assign(st, JSON.parse(localStorage.getItem('vs-filters') || '{}')); } catch (e) {}
@@ -333,7 +333,7 @@ function header() {
   const ranked = all.filter(c => c.eligible), top = ranked.filter(c => c.mrank).sort((a, b) => a.mrank - b.mrank)[0];
   document.querySelectorAll('.mkt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === st.market));
   $('#title').textContent = top ? top.name + ' leads ' + ranked.length + ' ranked ' + MK() + ' companies' : 'No ' + MK() + ' company ranked in this run';
-  $('#lede').textContent = MK() + ' stocks, value screen of ' + D.generated + '. Price weighs most, then quality, safety, capital allocation and the Pabrai drop.';
+  $('#lede').textContent = MK() + ' stocks, value screen of ' + D.generated + '. Price weighs most, then quality, safety and capital allocation.';
   const fig = (b, s) => '<div class="fig"><b>' + esc(b) + '</b><span>' + esc(s) + '</span></div>';
   $('#figs').innerHTML = fig(ranked.length, 'companies ranked') + fig(all.length - ranked.length, 'left out (data or liquidity)') +
     fig(top && isNum(top.total) ? Math.round(top.total) : '–', 'top total score') +
