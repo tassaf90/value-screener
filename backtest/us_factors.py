@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from value_screener import config, db, scoring  # noqa: E402
 from value_screener.sources.market import market_snapshot, yahoo_symbol, yearly_closes  # noqa: E402
 from rolling import _ok, last_on_or_before, reweight, sqlite3_connect  # noqa: E402
-from metric_weights import EQUAL, WEIGHTS, rescore  # noqa: E402
+import growth_stability  # noqa: E402
 
 YEARS = list(range(2013, 2026))
 OUT = Path("backtest_out/us")
@@ -131,8 +131,7 @@ def main(src_db: str) -> None:
         ranking = scoring.build_ranking(conn)
         ranking = ranking[ranking["market"] == "US"]
         variants = {v: reweight(conn, ranking, w, g, mom) for v, (w, g) in VARIANTS.items()}
-        variants["metric_weights"] = rescore(conn, ranking, WEIGHTS)
-        variants["drop_losers_equal"] = rescore(conn, ranking, EQUAL)
+        variants["growth_stability"] = growth_stability.rescore(conn, ranking)
         conn.close()
         elig = ranking[ranking["eligible"]]
         cols = list(config.THRESHOLDS) + [f"score_{s}" for s in scoring.STAGES] + ["total", "market_cap"]
