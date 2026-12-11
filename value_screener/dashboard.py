@@ -123,7 +123,7 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
             "market_cap": _clean(r.get("market_cap")),
             "scores": {s: _clean(r.get(f"score_{s}")) for s in scoring.STAGES},
             "m": {k: _clean(r.get(k)) for k in names},
-            "pts": {k: _clean(scoring.score_metric(k, r.get(k))) for k in names},
+            "pts": {k: None if k in config.INFO_ONLY_METRICS else _clean(scoring.score_metric(k, r.get(k))) for k in names},
             "px": px.get(r["company_id"]),
             "q": qual.get(r["company_id"]),
             "h": _history(scoring.fix_share_units(funds_by[r["company_id"]], mshares.get(r["company_id"]))
@@ -147,7 +147,8 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
         "previous": {"generated": prev_date, "top": prev_top},
         "selic": _clean(db.get_macro(conn, "selic")),
         "weights": config.STAGE_WEIGHTS, "stages": STAGE_NAMES, "top_n": config.TOP_N,
-        "metrics": {k: {"label": LABELS[k], "stage": v[0], "zero": v[1], "full": v[2], "fmt": FORMAT[k]}
+        "metrics": {k: {"label": LABELS[k], "stage": v[0], "zero": v[1], "full": v[2], "fmt": FORMAT[k],
+                        "info": k in config.INFO_ONLY_METRICS}
                     for k, v in config.THRESHOLDS.items()},
         "companies": companies,
     }

@@ -75,4 +75,7 @@ THRESHOLDS: dict[str, tuple[str, float, float]] = {
 }
 
 BRAZIL_ONLY_METRICS = {"dividend_yield"}
+# Shown on the company page but not scored. Altman Z: no link to next-year returns in the 2013-2025 backtests
+# (US -0.05, Brazil +0.01) and it penalises capital-heavy firms (oil, utilities) whatever their debt.
+INFO_ONLY_METRICS = {"altman_z"}
 PABRAI_MIN_QUALITY = 60.0

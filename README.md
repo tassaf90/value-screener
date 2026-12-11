@@ -11,7 +11,7 @@ Every company gets a 0 to 100 score in five stages, then a weighted total:
 | --- | --- | --- |
 | Business quality | 25% | ROIC, ROE, margin stability, free cash flow, growth |
 | Price | 40% | EBIT/EV, FCF and FCFE yield, P/E, PEG, discount to a conservative DCF, P/E vs history |
-| Financial safety | 15% | Net debt/EBITDA, debt payback, interest coverage, Piotroski, Altman Z |
+| Financial safety | 15% | Net debt/EBITDA, debt payback, interest coverage, Piotroski (Altman Z shown for information only: it did not predict returns in backtests) |
 | Capital allocation | 10% | Share count trend, capex intensity |
 | Pabrai | 10% | Drop from the 52-week high while quality holds |
 

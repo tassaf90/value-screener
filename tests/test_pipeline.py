@@ -344,3 +344,12 @@ def test_split_download_shapes():
     data = pd.DataFrame([[1.0, 10, 2.0, 20]], index=idx, columns=cols)
     out = _split_download(data, ["AAA", "BBB"])
     assert out["BBB"]["Close"].iloc[0] == 2.0 and set(out) == {"AAA", "BBB"}
+
+
+def test_info_only_metric_not_scored():
+    from value_screener import config, scoring
+    base = {k: None for k in config.THRESHOLDS}
+    base.update({"roic_avg": 0.2, "net_debt_ebitda": 0.5, "pe": 8.0})
+    a = scoring.score_company({**base, "altman_z": 0.5}, "US")
+    b = scoring.score_company({**base, "altman_z": 9.0}, "US")
+    assert a["total"] == b["total"] and a["score_safety"] == b["score_safety"]
