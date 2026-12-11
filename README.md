@@ -11,7 +11,7 @@ Every company gets a 0 to 100 score in five stages, then a weighted total:
 | --- | --- | --- |
 | Business quality | 25% | ROIC, ROE, margin stability, free cash flow, growth |
 | Price | 40% | EBIT/EV, FCF and FCFE yield, P/E, PEG, discount to a conservative DCF, P/E vs history |
-| Financial safety | 15% | Net debt/EBITDA, debt payback, interest coverage, Piotroski, Altman Z |
+| Financial safety | 15% | Net debt/EBITDA, debt payback, interest coverage, Piotroski (Altman Z shown for information only: it did not predict returns in backtests) |
 | Capital allocation | 10% | Share count trend, capex intensity |
 | Pabrai | 10% | Drop from the 52-week high while quality holds |
 
@@ -58,7 +58,7 @@ The workflow in `.github/workflows/screen.yml` runs the screen on GitHub's serve
 3. When it finishes, the top 20 tables (combined, Brazil, US) are on the run's summary page,
    and the full CSV and database are under **Artifacts**.
 
-It also runs a full screen every Monday at 06:00 Brasília time, which keeps the download cache warm.
+It also runs a full screen every Monday at about 05:30 Brasília time, which keeps the download cache warm.
 Downloads are cached between runs: SEC company files for up to 80 days, CVM yearly files, and daily prices
 (each run fetches only the days since the last one, in batches of 100 tickers). A full run can also be started
 by pushing to the `run-full` branch; a quick run by pushing to `run-quick`.

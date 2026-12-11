@@ -299,7 +299,7 @@ function company(id) {
     const ks = Object.keys(c.m).filter(k => D.metrics[k].stage === s);
     return '<tr><td class="l" colspan="4" style="padding-top:18px;border-bottom:1px solid var(--ink)"><b>' + esc(D.stages[s]) + '</b> <span style="color:var(--q)">· ' + Math.round(D.weights[s] * 100) + '% weight · score ' + (isNum(c.scores[s]) ? Math.round(c.scores[s]) : 'n/a') + '</span></td></tr>' +
       ks.map(k => { const md = D.metrics[k], p = c.pts[k];
-        return '<tr><td class="l">' + esc(md.label) + '</td><td>' + (fmt(k, c.m[k]) || '<span style="color:var(--q)">no data</span>') + '</td><td class="hide-s" style="color:var(--q)">' + fmt(k, md.zero) + ' → ' + fmt(k, md.full) + '</td><td>' +
+        return '<tr><td class="l">' + esc(md.label) + '</td><td>' + (fmt(k, c.m[k]) || '<span style="color:var(--q)">no data</span>') + '</td><td class="hide-s" style="color:var(--q)">' + (md.info ? 'info only, not scored' : fmt(k, md.zero) + ' → ' + fmt(k, md.full)) + '</td><td>' +
           (isNum(p) ? Math.round(p) + '<span class="ptbar"><i style="width:' + p + '%"></i></span>' : '') + '</td></tr>'; }).join('');
   }).join('');
   $('#view').innerHTML = '<button class="back" id="back">← Back</button>' +

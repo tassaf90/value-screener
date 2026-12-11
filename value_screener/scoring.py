@@ -21,7 +21,8 @@ def score_metric(name: str, value) -> float | None:
 def score_company(m: dict, market: str) -> dict:
     """Stage scores, weighted total and coverage for one company's metrics."""
     out: dict = {}
-    applicable = [k for k in config.THRESHOLDS if market == "BR" or k not in config.BRAZIL_ONLY_METRICS]
+    applicable = [k for k in config.THRESHOLDS if (market == "BR" or k not in config.BRAZIL_ONLY_METRICS)
+                  and k not in config.INFO_ONLY_METRICS]
     per_stage: dict[str, list[float]] = {s: [] for s in STAGES}
     for name in applicable:
         stage = config.THRESHOLDS[name][0]
