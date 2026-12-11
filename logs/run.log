@@ -1,0 +1,1168 @@
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached peewee-4.5.3-py3-none-any.whl (194 kB)
+Downloading platformdirs-4.14.10-py3-none-any.whl (94 kB)
+Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached soupsieve-4.1.4-py3-none-any.whl (62 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: pytz, websockets, urllib3, tzdata, typing-extensions, soupsieve, pygments, pycparser, protobuf, pluggy, platformdirs, peewee, packaging, numpy, lxml, iniconfig, idna, charset_normalizer, certifi, requests, python-dateutil, pytest, cffi, beautifulsoup4, pandas, curl_cffi, yfinance
+
+Successfully installed beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 curl_cffi-0.17.1 idna-3.22 iniconfig-2.3.1 lxml-6.2.1 numpy-2.5.5 packaging-26.4 pandas-3.1.2 peewee-4.5.3 platformdirs-4.14.10 pluggy-1.7.0 protobuf-7.37.0 pycparser-3.12 pygments-2.21.0 pytest-9.2.0 python-dateutil-4.0.0 pytz-2026.6 requests-2.34.2 soupsieve-4.1.4 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 websockets-17.4 yfinance-1.8.0
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+..........................                                               [100%]
+26 passed in 0.95s
+2026-12-11 21:30:08,090 WARNING SEC CYATY (2070829): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002070829.json
+2026-12-11 21:30:08,562 WARNING SEC RTNTF (887028): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000887028.json
+2026-12-11 21:30:08,775 INFO SEC: 100 companies stored
+2026-12-11 21:30:09,037 WARNING SEC DTEGY (946770): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000946770.json
+2026-12-11 21:30:09,293 WARNING SEC IBN (1103838): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001103838.json
+2026-12-11 21:30:10,071 WARNING SEC SMERY (1830056): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001830056.json
+2026-12-11 21:30:10,684 WARNING SEC TKOMY (1169486): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001169486.json
+2026-12-11 21:30:11,204 WARNING SEC MGCLY (2039784): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002039784.json
+2026-12-11 21:30:11,504 WARNING SEC KXHCF (2053383): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002053383.json
+2026-12-11 21:30:12,268 WARNING SEC SNHIY (2098326): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002098326.json
+2026-12-11 21:30:12,392 INFO SEC: 200 companies stored
+2026-12-11 21:30:13,056 WARNING SEC KATJF (2109545): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002109545.json
+2026-12-11 21:30:13,257 WARNING SEC BAESY (895564): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000895564.json
+2026-12-11 21:30:14,380 WARNING SEC LSEGY (1842726): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001842726.json
+2026-12-11 21:30:14,832 WARNING SEC IFNNY (1107457): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001107457.json
+2026-12-11 21:30:15,033 WARNING SEC CSLLY (1274152): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001274152.json
+2026-12-11 21:30:15,814 WARNING SEC GWLIF (850918): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000850918.json
+2026-12-11 21:30:16,133 WARNING SEC EONGY (1136808): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001136808.json
+2026-12-11 21:30:16,404 WARNING SEC SMMNY (1738519): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001738519.json
+2026-12-11 21:30:16,407 INFO SEC: 300 companies stored
+2026-12-11 21:30:16,627 WARNING SEC GALDY (2021390): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002021390.json
+2026-12-11 21:30:17,082 WARNING SEC LXSPY (2144732): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002144732.json
+2026-12-11 21:30:17,612 WARNING SEC RBGLY (1420798): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001420798.json
+2026-12-11 21:30:18,255 WARNING SEC PSTEY (2149111): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002149111.json
+2026-12-11 21:30:18,720 WARNING SEC SCMWY (1069336): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001069336.json
+2026-12-11 21:30:18,854 WARNING SEC DLMAY (2073893): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073893.json
+2026-12-11 21:30:19,199 WARNING SEC JHPCY (2071868): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002071868.json
+2026-12-11 21:30:19,470 WARNING SEC CODGF (1012037): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001012037.json
+2026-12-11 21:30:19,760 WARNING SEC MBGAF (1067318): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001067318.json
+2026-12-11 21:30:19,883 INFO SEC: 400 companies stored
+2026-12-11 21:30:20,301 WARNING SEC TYHOY (2018139): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002018139.json
+2026-12-11 21:30:20,634 WARNING SEC KBGGY (1535759): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001535759.json
+2026-12-11 21:30:20,889 WARNING SEC UNVGY (1890126): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001890126.json
+2026-12-11 21:30:21,272 WARNING SEC FSNUY (904868): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000904868.json
+2026-12-11 21:30:21,881 WARNING SEC AELKY (2110583): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002110583.json
+2026-12-11 21:30:22,138 WARNING SEC AVVIY (1140022): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001140022.json
+2026-12-11 21:30:22,459 WARNING SEC CKHGF (1469059): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001469059.json
+2026-12-11 21:30:22,861 WARNING SEC RSHGY (1447391): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001447391.json
+2026-12-11 21:30:23,278 WARNING SEC SMTOY (95227): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000095227.json
+2026-12-11 21:30:23,493 WARNING SEC PINXF (1569964): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001569964.json
+2026-12-11 21:30:23,639 INFO SEC: 500 companies stored
+2026-12-11 21:30:24,342 WARNING SEC HKHHY (1142231): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001142231.json
+2026-12-11 21:30:24,618 WARNING SEC MTNOY (1163420): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001163420.json
+2026-12-11 21:30:25,082 WARNING SEC EDPFY (1039610): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001039610.json
+2026-12-11 21:30:25,267 WARNING SEC JXAMY (2065485): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002065485.json
+2026-12-11 21:30:25,749 WARNING SEC CHLSY (1885110): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001885110.json
+2026-12-11 21:30:25,967 WARNING SEC CNGKY (1653192): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001653192.json
+2026-12-11 21:30:26,157 WARNING SEC SOAGY (1715801): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001715801.json
+2026-12-11 21:30:26,295 WARNING SEC WTKWY (861967): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000861967.json
+2026-12-11 21:30:27,203 INFO SEC: 600 companies stored
+2026-12-11 21:30:27,439 WARNING SEC MZTFF (2163910): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002163910.json
+2026-12-11 21:30:27,585 WARNING SEC NGKSF (1442655): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001442655.json
+2026-12-11 21:30:28,123 WARNING SEC TELNY (1126113): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001126113.json
+2026-12-11 21:30:28,290 WARNING SEC OBICY (2077146): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002077146.json
+2026-12-11 21:30:28,532 WARNING SEC ARNNY (1719117): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001719117.json
+2026-12-11 21:30:28,689 WARNING SEC GRKZF (1437462): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001437462.json
+2026-12-11 21:30:29,276 WARNING SEC TRMOY (2071881): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002071881.json
+2026-12-11 21:30:29,735 WARNING SEC BKZHF (1459334): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001459334.json
+2026-12-11 21:30:30,076 WARNING SEC GELHY (1474968): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001474968.json
+2026-12-11 21:30:30,651 WARNING SEC IBIDF (1654508): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001654508.json
+2026-12-11 21:30:30,771 WARNING SEC GRBMF (1435771): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001435771.json
+2026-12-11 21:30:30,904 WARNING SEC RPGRF (1614943): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001614943.json
+2026-12-11 21:30:31,074 WARNING SEC EDRVF (1516534): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001516534.json
+2026-12-11 21:30:31,313 INFO SEC: 700 companies stored
+2026-12-11 21:30:31,491 WARNING SEC RYKKF (1592049): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001592049.json
+2026-12-11 21:30:32,400 WARNING SEC DSEEY (1481045): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001481045.json
+2026-12-11 21:30:33,476 WARNING SEC SITIF (1746031): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001746031.json
+2026-12-11 21:30:34,025 WARNING SEC NCLTY (1801729): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001801729.json
+2026-12-11 21:30:34,265 WARNING SEC AARTY (1921338): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001921338.json
+2026-12-11 21:30:34,464 WARNING SEC LFCBY (1968867): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001968867.json
+2026-12-11 21:30:34,570 INFO SEC: 800 companies stored
+2026-12-11 21:30:34,700 WARNING SEC BAWAY (1968385): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001968385.json
+2026-12-11 21:30:35,376 WARNING SEC OICGF (2109550): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002109550.json
+2026-12-11 21:30:36,007 WARNING SEC DLAKY (1049724): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001049724.json
+2026-12-11 21:30:36,698 WARNING SEC BLMOY (2109234): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002109234.json
+2026-12-11 21:30:36,996 WARNING SEC YAMHF (1447100): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001447100.json
+2026-12-11 21:30:37,292 WARNING SEC TMTNY (2072098): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002072098.json
+2026-12-11 21:30:37,739 WARNING SEC DFKUY (1762831): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001762831.json
+2026-12-11 21:30:37,787 INFO SEC: 900 companies stored
+2026-12-11 21:30:38,064 WARNING SEC PNDRY (1505880): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001505880.json
+2026-12-11 21:30:38,401 WARNING SEC YARIY (1279956): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001279956.json
+2026-12-11 21:30:38,915 WARNING SEC SCRNY (1544379): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001544379.json
+2026-12-11 21:30:39,656 WARNING SEC FRLCY (2065932): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002065932.json
+2026-12-11 21:30:39,954 WARNING SEC AZBLY (2108185): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002108185.json
+2026-12-11 21:30:40,234 WARNING SEC SOTGY (1601992): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001601992.json
+2026-12-11 21:30:40,446 WARNING SEC SHMXY (1648512): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001648512.json
+2026-12-11 21:30:40,596 WARNING SEC SPIIY (2083221): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002083221.json
+2026-12-11 21:30:41,077 WARNING SEC KERCY (2107989): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002107989.json
+2026-12-11 21:30:41,362 INFO SEC: 1000 companies stored
+2026-12-11 21:30:41,500 WARNING SEC NEXHY (1985406): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001985406.json
+2026-12-11 21:30:42,047 WARNING SEC LNTCY (2098381): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002098381.json
+2026-12-11 21:30:42,740 WARNING SEC WEGRY (1540042): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001540042.json
+2026-12-11 21:30:42,965 WARNING SEC GWKSY (2062522): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002062522.json
+2026-12-11 21:30:43,589 WARNING SEC SNROY (1584273): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001584273.json
+2026-12-11 21:30:43,861 WARNING SEC JCYCF (1289688): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001289688.json
+2026-12-11 21:30:44,290 WARNING SEC TYOYF (354516): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000354516.json
+2026-12-11 21:30:44,549 WARNING SEC MINBY (1034983): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001034983.json
+2026-12-11 21:30:44,715 WARNING SEC LOTMY (2041918): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002041918.json
+2026-12-11 21:30:44,946 WARNING SEC DCCPF (1437712): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001437712.json
+2026-12-11 21:30:45,128 INFO SEC: 1100 companies stored
+2026-12-11 21:30:45,967 WARNING SEC OTGLF (1788235): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001788235.json
+2026-12-11 21:30:46,190 WARNING SEC ISFFF (1608401): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001608401.json
+2026-12-11 21:30:46,366 WARNING SEC ESYJY (1470419): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001470419.json
+2026-12-11 21:30:46,493 WARNING SEC VBREY (1000377): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001000377.json
+2026-12-11 21:30:46,874 WARNING SEC CUUCF (1577496): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001577496.json
+2026-12-11 21:30:47,795 INFO SEC: 1200 companies stored
+2026-12-11 21:30:47,990 WARNING SEC LPGCY (2068440): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002068440.json
+2026-12-11 21:30:48,318 WARNING SEC SFGYY (2084022): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002084022.json
+2026-12-11 21:30:49,759 WARNING SEC BCHMY (1968378): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001968378.json
+2026-12-11 21:30:50,005 WARNING SEC BAFBF (1506721): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001506721.json
+2026-12-11 21:30:50,228 WARNING SEC IPGLF (1029974): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001029974.json
+2026-12-11 21:30:50,390 INFO SEC: 1300 companies stored
+2026-12-11 21:30:50,899 WARNING SEC RMVEY (1516536): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001516536.json
+2026-12-11 21:30:51,076 WARNING SEC TKMTY (2044863): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002044863.json
+2026-12-11 21:30:51,388 WARNING SEC NWSGY (1449664): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001449664.json
+2026-12-11 21:30:51,588 WARNING SEC SLFPY (1370418): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001370418.json
+2026-12-11 21:30:51,718 WARNING SEC NSANY (800937): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000800937.json
+2026-12-11 21:30:52,236 WARNING SEC STHRF (2068441): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002068441.json
+2026-12-11 21:30:52,538 WARNING SEC OZK (1569650): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001569650.json
+2026-12-11 21:30:52,874 WARNING SEC RNSHF (1584392): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001584392.json
+2026-12-11 21:30:53,546 INFO SEC: 1400 companies stored
+2026-12-11 21:30:54,003 WARNING SEC BMRRY (1671235): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001671235.json
+2026-12-11 21:30:54,667 WARNING SEC SMFSY (2048270): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002048270.json
+2026-12-11 21:30:54,986 WARNING SEC BUHPY (1547870): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001547870.json
+2026-12-11 21:30:55,165 WARNING SEC ERELY (1454144): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001454144.json
+2026-12-11 21:30:55,450 WARNING SEC XZJCF (1562805): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001562805.json
+2026-12-11 21:30:55,623 WARNING SEC SOHGF (1536787): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001536787.json
+2026-12-11 21:30:55,805 WARNING SEC ADOOY (1489079): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001489079.json
+2026-12-11 21:30:56,157 WARNING SEC IFHLY (2035057): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002035057.json
+2026-12-11 21:30:56,665 WARNING SEC MBRFY (1496919): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001496919.json
+2026-12-11 21:30:56,825 WARNING SEC OBOCY (2094691): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002094691.json
+2026-12-11 21:30:56,923 INFO SEC: 1500 companies stored
+2026-12-11 21:30:57,110 WARNING SEC SHTPY (2018852): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002018852.json
+2026-12-11 21:30:57,379 WARNING SEC SLOIF (1445214): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001445214.json
+2026-12-11 21:30:57,609 WARNING SEC AWATY (2092258): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002092258.json
+2026-12-11 21:30:57,951 WARNING SEC FLIDY (1433087): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001433087.json
+2026-12-11 21:30:58,130 WARNING SEC UBTRF (2164826): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002164826.json
+2026-12-11 21:30:59,253 WARNING SEC PIFMF (1445211): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001445211.json
+2026-12-11 21:30:59,449 WARNING SEC MBSHY (2079706): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002079706.json
+2026-12-11 21:30:59,827 WARNING SEC RKGRY (2093907): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002093907.json
+2026-12-11 21:30:59,913 INFO SEC: 1600 companies stored
+2026-12-11 21:31:00,137 WARNING SEC NHFOF (1532175): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001532175.json
+2026-12-11 21:31:00,597 WARNING SEC SMGSY (2093227): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002093227.json
+2026-12-11 21:31:00,846 WARNING SEC AYA (1826836): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001826836.json
+2026-12-11 21:31:01,427 WARNING SEC AMVOY (2085236): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002085236.json
+2026-12-11 21:31:02,449 WARNING SEC TPZEY (2073655): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073655.json
+2026-12-11 21:31:02,640 INFO SEC: 1700 companies stored
+2026-12-11 21:31:03,100 WARNING SEC HYPMY (1486749): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001486749.json
+2026-12-11 21:31:03,724 WARNING SEC HCHDF (1446962): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001446962.json
+2026-12-11 21:31:04,288 WARNING SEC AEGXF (1309167): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001309167.json
+2026-12-11 21:31:04,415 WARNING SEC HACBF (793742): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000793742.json
+2026-12-11 21:31:04,866 WARNING SEC NGXXF (2044153): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002044153.json
+2026-12-11 21:31:05,057 WARNING SEC SMSGY (1560968): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001560968.json
+2026-12-11 21:31:05,385 WARNING SEC THYCF (1446689): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001446689.json
+2026-12-11 21:31:05,415 INFO SEC: 1800 companies stored
+2026-12-11 21:31:05,879 WARNING SEC ORCRY (2142762): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002142762.json
+2026-12-11 21:31:06,533 WARNING SEC GDV (1260729): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001260729.json
+2026-12-11 21:31:06,672 WARNING SEC TSCFY (1555815): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001555815.json
+2026-12-11 21:31:07,427 WARNING SEC EBOSY (1533082): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001533082.json
+2026-12-11 21:31:07,808 WARNING SEC NAD (1083839): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001083839.json
+2026-12-11 21:31:07,920 INFO SEC: 1900 companies stored
+2026-12-11 21:31:08,207 WARNING SEC NVG (1090116): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001090116.json
+2026-12-11 21:31:08,487 WARNING SEC KOZAY (1532173): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001532173.json
+2026-12-11 21:31:08,920 WARNING SEC MTLMY (2091028): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002091028.json
+2026-12-11 21:31:09,191 WARNING SEC AVVSY (2082141): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002082141.json
+2026-12-11 21:31:09,447 WARNING SEC RVT (804116): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000804116.json
+2026-12-11 21:31:09,711 WARNING SEC EBCRY (1969796): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001969796.json
+2026-12-11 21:31:09,878 WARNING SEC CJNHF (1462885): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001462885.json
+2026-12-11 21:31:10,009 WARNING SEC PBATF (1489088): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001489088.json
+2026-12-11 21:31:10,707 WARNING SEC DTTLF (1591197): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001591197.json
+2026-12-11 21:31:10,766 INFO SEC: 2000 companies stored
+2026-12-11 21:31:11,308 WARNING SEC KOSCF (1668501): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001668501.json
+2026-12-11 21:31:11,801 WARNING SEC CHRHF (2163752): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002163752.json
+2026-12-11 21:31:12,159 WARNING SEC SFDMY (1493507): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001493507.json
+2026-12-11 21:31:12,446 WARNING SEC GAB (794685): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000794685.json
+2026-12-11 21:31:12,816 WARNING SEC MHD (1034665): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001034665.json
+2026-12-11 21:31:13,397 WARNING SEC MDCOY (2094100): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002094100.json
+2026-12-11 21:31:13,523 WARNING SEC PTXKY (1545057): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001545057.json
+2026-12-11 21:31:13,658 WARNING SEC THFRF (1562296): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001562296.json
+2026-12-11 21:31:13,766 INFO SEC: 2100 companies stored
+2026-12-11 21:31:14,176 WARNING SEC NUV (812801): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000812801.json
+2026-12-11 21:31:14,347 WARNING SEC BSTZ (1768666): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001768666.json
+2026-12-11 21:31:14,662 WARNING SEC AEBZY (1174511): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001174511.json
+2026-12-11 21:31:14,850 WARNING SEC BJGPY (2098425): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002098425.json
+2026-12-11 21:31:15,501 WARNING SEC SBCLY (2087852): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002087852.json
+2026-12-11 21:31:15,833 WARNING SEC SXGCF (1622629): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001622629.json
+2026-12-11 21:31:16,271 WARNING SEC BDJ (1332283): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001332283.json
+2026-12-11 21:31:16,440 INFO SEC: 2200 companies stored
+2026-12-11 21:31:17,279 WARNING SEC FXCNY (1164009): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001164009.json
+2026-12-11 21:31:17,522 WARNING SEC DUSCF (1674699): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001674699.json
+2026-12-11 21:31:17,919 WARNING SEC PAEXY (2073620): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073620.json
+2026-12-11 21:31:18,472 WARNING SEC QQQX (1608741): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001608741.json
+2026-12-11 21:31:18,548 WARNING SEC GAM (40417): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000040417.json
+2026-12-11 21:31:18,755 INFO SEC: 2300 companies stored
+2026-12-11 21:31:19,171 WARNING SEC MNSKY (1584297): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001584297.json
+2026-12-11 21:31:19,519 WARNING SEC ARZTF (1423210): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001423210.json
+2026-12-11 21:31:20,649 INFO SEC: 2400 companies stored
+2026-12-11 21:31:21,066 WARNING SEC LNXSY (1311307): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001311307.json
+2026-12-11 21:31:21,332 WARNING SEC PFBC (1492165): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001492165.json
+2026-12-11 21:31:21,688 WARNING SEC BVENY (2095292): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002095292.json
+2026-12-11 21:31:21,994 WARNING SEC YKCLY (2107946): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002107946.json
+2026-12-11 21:31:22,364 WARNING SEC CPPKF (1691710): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001691710.json
+2026-12-11 21:31:22,552 WARNING SEC LTGHY (1569963): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001569963.json
+2026-12-11 21:31:23,180 INFO SEC: 2500 companies stored
+2026-12-11 21:31:24,105 WARNING SEC PTA (1793882): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001793882.json
+2026-12-11 21:31:24,739 WARNING SEC SYNSY (2004340): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002004340.json
+2026-12-11 21:31:24,981 WARNING SEC RNP (1224450): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001224450.json
+2026-12-11 21:31:25,422 WARNING SEC SBR (710752): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000710752.json
+2026-12-11 21:31:25,475 INFO SEC: 2600 companies stored
+2026-12-11 21:31:25,666 WARNING SEC BTX (1836057): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001836057.json
+2026-12-11 21:31:26,257 WARNING SEC BCX (1506289): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001506289.json
+2026-12-11 21:31:26,666 WARNING SEC MYN (882150): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000882150.json
+2026-12-11 21:31:27,043 WARNING SEC AWF (906013): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000906013.json
+2026-12-11 21:31:27,186 WARNING SEC LGSXY (1447221): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001447221.json
+2026-12-11 21:31:27,672 WARNING SEC AIO (1778114): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001778114.json
+2026-12-11 21:31:27,821 WARNING SEC SCZM (1548536): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001548536.json
+2026-12-11 21:31:28,013 WARNING SEC THQ (1604522): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001604522.json
+2026-12-11 21:31:28,135 INFO SEC: 2700 companies stored
+2026-12-11 21:31:28,355 WARNING SEC PEO (216851): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000216851.json
+2026-12-11 21:31:28,675 WARNING SEC MSSHY (2087844): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002087844.json
+2026-12-11 21:31:29,391 WARNING SEC HEXEY (1577568): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001577568.json
+2026-12-11 21:31:29,642 WARNING SEC FFC (1174164): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001174164.json
+2026-12-11 21:31:30,104 WARNING SEC TALMF (2001201): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002001201.json
+2026-12-11 21:31:30,336 WARNING SEC RMT (912147): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000912147.json
+2026-12-11 21:31:30,588 WARNING SEC MAKO (1784930): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001784930.json
+2026-12-11 21:31:30,675 INFO SEC: 2800 companies stored
+2026-12-11 21:31:31,150 WARNING SEC ALPIB (872716): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000872716.json
+2026-12-11 21:31:31,632 WARNING SEC KRNGY (1494191): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001494191.json
+2026-12-11 21:31:32,030 WARNING SEC AMRQF (2076631): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002076631.json
+2026-12-11 21:31:32,242 WARNING SEC NIE (1383441): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001383441.json
+2026-12-11 21:31:32,495 WARNING SEC HAPVY (1869666): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001869666.json
+2026-12-11 21:31:32,830 INFO SEC: 2900 companies stored
+2026-12-11 21:31:33,155 WARNING SEC WDI (1819559): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001819559.json
+2026-12-11 21:31:33,647 WARNING SEC NML (1562051): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001562051.json
+2026-12-11 21:31:34,173 WARNING SEC MRRDF (1839886): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001839886.json
+2026-12-11 21:31:34,538 WARNING SEC CAZGF (2074220): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002074220.json
+2026-12-11 21:31:34,932 INFO SEC: 3000 companies stored
+2026-12-11 21:31:35,257 WARNING SEC FAX (790500): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000790500.json
+2026-12-11 21:31:35,783 WARNING SEC IGD (1285890): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001285890.json
+2026-12-11 21:31:36,117 WARNING SEC BGY (1393299): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001393299.json
+2026-12-11 21:31:36,742 WARNING SEC GSKRF (1944955): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001944955.json
+2026-12-11 21:31:36,846 INFO SEC: 3100 companies stored
+2026-12-11 21:31:37,327 WARNING SEC THSGF (1832803): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001832803.json
+2026-12-11 21:31:37,696 WARNING SEC BGR (1306550): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001306550.json
+2026-12-11 21:31:37,939 WARNING SEC GHY (1554697): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001554697.json
+2026-12-11 21:31:38,178 WARNING SEC DUNNF (1533546): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001533546.json
+2026-12-11 21:31:38,528 WARNING SEC NMAI (1861115): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001861115.json
+2026-12-11 21:31:38,891 WARNING SEC SCGX (1277575): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001277575.json
+2026-12-11 21:31:39,080 WARNING SEC JRI (1539337): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001539337.json
+2026-12-11 21:31:39,296 WARNING SEC GARLF (1725569): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001725569.json
+2026-12-11 21:31:39,386 INFO SEC: 3200 companies stored
+2026-12-11 21:31:39,942 WARNING SEC DFP (1559991): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001559991.json
+2026-12-11 21:31:40,353 WARNING SEC SDHY (1812923): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001812923.json
+2026-12-11 21:31:40,584 WARNING SEC ISD (1534880): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001534880.json
+2026-12-11 21:31:41,007 WARNING SEC BTQ (1821866): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001821866.json
+2026-12-11 21:31:41,118 INFO SEC: 3300 companies stored
+2026-12-11 21:31:41,326 WARNING SEC AUXX (1961592): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001961592.json
+2026-12-11 21:31:41,491 WARNING SEC ABXXF (1971975): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001971975.json
+2026-12-11 21:31:41,840 WARNING SEC LEO (818972): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000818972.json
+2026-12-11 21:31:42,389 WARNING SEC EAD (1210123): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001210123.json
+2026-12-11 21:31:42,646 WARNING SEC BSRT (1777917): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001777917.json
+2026-12-11 21:31:42,883 WARNING SEC SCD (1270131): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001270131.json
+2026-12-11 21:31:43,052 WARNING SEC FITY (1285828): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001285828.json
+2026-12-11 21:31:43,258 WARNING SEC WEBJF (1778788): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001778788.json
+2026-12-11 21:31:43,606 INFO SEC: 3400 companies stored
+2026-12-11 21:31:43,802 WARNING SEC FOF (1375340): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001375340.json
+2026-12-11 21:31:44,083 WARNING SEC MCI (275694): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000275694.json
+2026-12-11 21:31:44,464 WARNING SEC GONYF (2081438): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002081438.json
+2026-12-11 21:31:44,609 WARNING SEC JGH (1615905): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001615905.json
+2026-12-11 21:31:44,980 WARNING SEC AEF (846676): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000846676.json
+2026-12-11 21:31:45,316 WARNING SEC SICOF (2117702): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002117702.json
+2026-12-11 21:31:45,480 INFO SEC: 3500 companies stored
+2026-12-11 21:31:45,872 WARNING SEC FGOVF (1064052): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001064052.json
+2026-12-11 21:31:46,143 WARNING SEC EMF (809708): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000809708.json
+2026-12-11 21:31:46,314 WARNING SEC BMM (1732379): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001732379.json
+2026-12-11 21:31:46,516 WARNING SEC FUND (825202): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000825202.json
+2026-12-11 21:31:46,922 WARNING SEC RFI (891290): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000891290.json
+2026-12-11 21:31:47,420 WARNING SEC TEI (909112): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000909112.json
+2026-12-11 21:31:47,564 WARNING SEC CDPMF (2046223): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002046223.json
+2026-12-11 21:31:47,607 INFO SEC: 3600 companies stored
+2026-12-11 21:31:48,075 WARNING SEC DSM (855887): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000855887.json
+2026-12-11 21:31:48,388 WARNING SEC CFSU (1621888): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001621888.json
+2026-12-11 21:31:48,736 WARNING SEC MIN (826735): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000826735.json
+2026-12-11 21:31:49,050 WARNING SEC EOD (1386067): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001386067.json
+2026-12-11 21:31:49,336 WARNING SEC NPCT (1835068): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001835068.json
+2026-12-11 21:31:49,438 INFO SEC: 3700 companies stored
+2026-12-11 21:31:49,705 WARNING SEC NCZ (1227857): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001227857.json
+2026-12-11 21:31:49,999 WARNING SEC SVRSF (1682056): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001682056.json
+2026-12-11 21:31:50,354 WARNING SEC ERC (1227073): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001227073.json
+2026-12-11 21:31:50,567 WARNING SEC ACV (1636289): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001636289.json
+2026-12-11 21:31:50,837 WARNING SEC IIF (916618): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000916618.json
+2026-12-11 21:31:51,076 WARNING SEC KISB (803742): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000803742.json
+2026-12-11 21:31:51,211 WARNING SEC PSF (1498612): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001498612.json
+2026-12-11 21:31:51,355 WARNING SEC SMDRF (1939801): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001939801.json
+2026-12-11 21:31:51,611 WARNING SEC CAF (1368493): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001368493.json
+2026-12-11 21:31:51,770 WARNING SEC TDF (919893): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000919893.json
+2026-12-11 21:31:51,910 WARNING SEC KF (748691): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000748691.json
+2026-12-11 21:31:52,103 WARNING SEC MMT (809173): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000809173.json
+2026-12-11 21:31:52,437 WARNING SEC WHGOF (1423867): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001423867.json
+2026-12-11 21:31:52,613 WARNING SEC PFSTY (2120422): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002120422.json
+2026-12-11 21:31:52,847 WARNING SEC BORAY (2097461): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002097461.json
+2026-12-11 21:31:52,891 INFO SEC: 3800 companies stored
+2026-12-11 21:31:53,089 WARNING SEC CLCHF (2125750): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002125750.json
+2026-12-11 21:31:53,281 WARNING SEC OAKC (1588871): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001588871.json
+2026-12-11 21:31:53,439 WARNING SEC LGI (1278211): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001278211.json
+2026-12-11 21:31:54,048 WARNING SEC BXSY (1059213): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001059213.json
+2026-12-11 21:31:54,296 WARNING SEC MFM (801961): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000801961.json
+2026-12-11 21:31:54,959 WARNING SEC SUGRF (1996493): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001996493.json
+2026-12-11 21:31:55,181 WARNING SEC TAKOF (1547452): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001547452.json
+2026-12-11 21:31:55,391 WARNING SEC BMBN (804563): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000804563.json
+2026-12-11 21:31:55,399 INFO SEC: 3900 companies stored
+2026-12-11 21:31:55,623 WARNING SEC AGYXY (2147869): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002147869.json
+2026-12-11 21:31:56,058 WARNING SEC DMB (1565381): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001565381.json
+2026-12-11 21:31:56,645 WARNING SEC CPKF (847538): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000847538.json
+2026-12-11 21:31:56,881 WARNING SEC IDE (1417802): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001417802.json
+2026-12-11 21:31:57,039 WARNING SEC BRVMF (1913288): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001913288.json
+2026-12-11 21:31:57,188 WARNING SEC NXPGY (1455632): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001455632.json
+2026-12-11 21:31:57,370 WARNING SEC WIA (1254370): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001254370.json
+2026-12-11 21:31:57,566 WARNING SEC TDRRF (1921050): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001921050.json
+2026-12-11 21:31:57,796 WARNING SEC WRIV (1328409): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001328409.json
+2026-12-11 21:31:58,023 INFO SEC: 4000 companies stored
+2026-12-11 21:31:58,151 WARNING SEC RVLGF (1616885): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001616885.json
+2026-12-11 21:31:58,350 WARNING SEC GF (858706): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000858706.json
+2026-12-11 21:31:58,507 WARNING SEC HHLKF (1562823): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001562823.json
+2026-12-11 21:31:58,694 WARNING SEC PMMCF (1930459): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001930459.json
+2026-12-11 21:31:58,928 WARNING SEC MPV (831655): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000831655.json
+2026-12-11 21:31:59,092 WARNING SEC TGMPF (2025947): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002025947.json
+2026-12-11 21:31:59,535 WARNING SEC TDGGF (1972589): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001972589.json
+2026-12-11 21:31:59,976 WARNING SEC MOGMF (2011589): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002011589.json
+2026-12-11 21:32:00,302 WARNING SEC BMMX (1929908): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001929908.json
+2026-12-11 21:32:00,398 INFO SEC: 4100 companies stored
+2026-12-11 21:32:00,606 WARNING SEC NNY (818850): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000818850.json
+2026-12-11 21:32:00,755 WARNING SEC PIM (830622): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000830622.json
+2026-12-11 21:32:00,960 WARNING SEC PSRHF (1991413): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001991413.json
+2026-12-11 21:32:01,100 WARNING SEC CAMVF (1407582): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001407582.json
+2026-12-11 21:32:01,354 WARNING SEC MRUWY (2093667): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002093667.json
+2026-12-11 21:32:01,531 WARNING SEC TETOF (1783432): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001783432.json
+2026-12-11 21:32:01,722 WARNING SEC TNYZF (1836775): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001836775.json
+2026-12-11 21:32:02,004 WARNING SEC GLATF (1716410): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001716410.json
+2026-12-11 21:32:02,174 WARNING SEC MSD (904112): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000904112.json
+2026-12-11 21:32:02,318 WARNING SEC HYDTF (1958389): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001958389.json
+2026-12-11 21:32:02,467 WARNING SEC MHF (830487): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000830487.json
+2026-12-11 21:32:02,667 WARNING SEC CGNRF (1580110): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001580110.json
+2026-12-11 21:32:02,899 WARNING SEC ACMIF (2065282): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002065282.json
+2026-12-11 21:32:03,043 WARNING SEC GSVRF (865400): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000865400.json
+2026-12-11 21:32:03,192 WARNING SEC SCTSF (1790538): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001790538.json
+2026-12-11 21:32:03,514 WARNING SEC GGOXF (877019): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000877019.json
+2026-12-11 21:32:03,726 WARNING SEC STLRF (1979408): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001979408.json
+2026-12-11 21:32:03,933 WARNING SEC PTHRF (1621910): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001621910.json
+2026-12-11 21:32:04,149 WARNING SEC WRLGF (1733968): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001733968.json
+2026-12-11 21:32:04,164 INFO SEC: 4200 companies stored
+2026-12-11 21:32:04,653 WARNING SEC CHPGF (1394189): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001394189.json
+2026-12-11 21:32:05,053 WARNING SEC KGFMF (1853889): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001853889.json
+2026-12-11 21:32:05,378 WARNING SEC SSVFF (1397616): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001397616.json
+2026-12-11 21:32:05,535 WARNING SEC AURFF (1864597): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001864597.json
+2026-12-11 21:32:05,704 WARNING SEC KTGDF (1583962): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001583962.json
+2026-12-11 21:32:05,773 WARNING SEC TBXXF (1785476): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001785476.json
+2026-12-11 21:32:06,039 WARNING SEC IAF (779336): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000779336.json
+2026-12-11 21:32:06,309 WARNING SEC PNPNF (855950): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000855950.json
+2026-12-11 21:32:06,515 WARNING SEC FTZFF (1819258): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001819258.json
+2026-12-11 21:32:06,713 WARNING SEC PAI (75398): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000075398.json
+2026-12-11 21:32:06,732 INFO SEC: 4300 companies stored
+2026-12-11 21:32:06,951 WARNING SEC NIM (890119): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000890119.json
+2026-12-11 21:32:07,127 WARNING SEC HWAIF (1999124): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001999124.json
+2026-12-11 21:32:07,483 WARNING SEC GLU (1282957): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001282957.json
+2026-12-11 21:32:07,725 WARNING SEC AGMRF (2022059): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002022059.json
+2026-12-11 21:32:08,054 WARNING SEC DFSLY (2038919): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002038919.json
+2026-12-11 21:32:08,271 WARNING SEC RGT (1514490): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001514490.json
+2026-12-11 21:32:08,629 WARNING SEC NHFLF (1075822): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001075822.json
+2026-12-11 21:32:08,824 WARNING SEC GHRTF (2045434): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002045434.json
+2026-12-11 21:32:08,972 WARNING SEC SBI (882300): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000882300.json
+2026-12-11 21:32:09,263 WARNING SEC FPRGF (1555980): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001555980.json
+2026-12-11 21:32:09,433 WARNING SEC ERH (1279014): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001279014.json
+2026-12-11 21:32:09,623 INFO SEC: 4400 companies stored
+2026-12-11 21:32:09,825 WARNING SEC EDVR (1917599): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001917599.json
+2026-12-11 21:32:09,995 WARNING SEC SNNGF (1384831): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001384831.json
+2026-12-11 21:32:10,221 WARNING SEC AGXPF (1482436): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001482436.json
+2026-12-11 21:32:10,472 WARNING SEC NICM (1526475): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001526475.json
+2026-12-11 21:32:10,626 WARNING SEC TSKFF (1803800): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001803800.json
+2026-12-11 21:32:10,760 WARNING SEC MDRN (1898722): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001898722.json
+2026-12-11 21:32:10,948 WARNING SEC KSBI (912764): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000912764.json
+2026-12-11 21:32:11,123 WARNING SEC MGF (811922): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000811922.json
+2026-12-11 21:32:11,330 WARNING SEC FEOVF (936801): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000936801.json
+2026-12-11 21:32:11,588 WARNING SEC BDCTF (1576159): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001576159.json
+2026-12-11 21:32:11,854 WARNING SEC GBCMF (1454475): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001454475.json
+2026-12-11 21:32:12,235 WARNING SEC LMRXF (1001500): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001001500.json
+2026-12-11 21:32:12,461 WARNING SEC PHCAF (2145424): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002145424.json
+2026-12-11 21:32:12,664 WARNING SEC SRGXF (1644540): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001644540.json
+2026-12-11 21:32:12,830 WARNING SEC TRBG (2088375): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002088375.json
+2026-12-11 21:32:12,998 WARNING SEC SPAUF (1337090): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001337090.json
+2026-12-11 21:32:13,140 WARNING SEC CRT (881787): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000881787.json
+2026-12-11 21:32:13,147 INFO SEC: 4500 companies stored
+2026-12-11 21:32:13,399 WARNING SEC FMN (1199004): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001199004.json
+2026-12-11 21:32:13,789 WARNING SEC APGOF (1811931): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001811931.json
+2026-12-11 21:32:14,075 WARNING SEC AWLRF (1727254): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001727254.json
+2026-12-11 21:32:14,353 WARNING SEC VGI (1528811): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001528811.json
+2026-12-11 21:32:14,537 WARNING SEC OCGSF (942149): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000942149.json
+2026-12-11 21:32:14,773 WARNING SEC SWZ (813623): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000813623.json
+2026-12-11 21:32:15,120 WARNING SEC REDW (942895): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000942895.json
+2026-12-11 21:32:15,303 INFO SEC: 4600 companies stored
+2026-12-11 21:32:15,547 WARNING SEC WPGCF (1404353): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001404353.json
+2026-12-11 21:32:15,694 WARNING SEC EEA (791718): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000791718.json
+2026-12-11 21:32:16,154 WARNING SEC SIRED (1577783): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001577783.json
+2026-12-11 21:32:16,563 WARNING SEC NZAUF (1925511): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001925511.json
+2026-12-11 21:32:16,871 WARNING SEC OAKV (1865429): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001865429.json
+2026-12-11 21:32:17,045 WARNING SEC SRLZF (861972): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000861972.json
+2026-12-11 21:32:17,233 WARNING SEC PVL (1520048): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001520048.json
+2026-12-11 21:32:17,443 WARNING SEC NRRSF (1778940): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001778940.json
+2026-12-11 21:32:17,683 WARNING SEC ORRCF (1390352): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001390352.json
+2026-12-11 21:32:18,092 WARNING SEC STBI (1166362): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001166362.json
+2026-12-11 21:32:18,310 WARNING SEC PGZ (1557523): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001557523.json
+2026-12-11 21:32:18,568 WARNING SEC CGDCF (1342325): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001342325.json
+2026-12-11 21:32:18,719 WARNING SEC XTRAF (1684505): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001684505.json
+2026-12-11 21:32:18,740 INFO SEC: 4700 companies stored
+2026-12-11 21:32:19,012 WARNING SEC CUAUF (1737319): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001737319.json
+2026-12-11 21:32:19,493 WARNING SEC LGCXF (1921582): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001921582.json
+2026-12-11 21:32:19,707 WARNING SEC IMTCF (1288268): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001288268.json
+2026-12-11 21:32:19,952 WARNING SEC RLMLF (2086869): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002086869.json
+2026-12-11 21:32:20,145 WARNING SEC FGFI (1703590): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001703590.json
+2026-12-11 21:32:20,294 WARNING SEC BRKCF (1019742): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001019742.json
+2026-12-11 21:32:20,481 WARNING SEC JMM (838131): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000838131.json
+2026-12-11 21:32:20,907 WARNING SEC AOAO (2042320): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002042320.json
+2026-12-11 21:32:21,082 WARNING SEC TGRGF (2094900): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002094900.json
+2026-12-11 21:32:21,304 WARNING SEC YARRF (2099818): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002099818.json
+2026-12-11 21:32:21,458 WARNING SEC TGE (2053456): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002053456.json
+2026-12-11 21:32:21,497 INFO SEC: 4800 companies stored
+2026-12-11 21:32:21,671 WARNING SEC SYHBF (1541190): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001541190.json
+2026-12-11 21:32:21,878 WARNING SEC TLTFF (923883): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000923883.json
+2026-12-11 21:32:22,153 WARNING SEC TIGCF (1387473): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001387473.json
+2026-12-11 21:32:22,397 WARNING SEC VCUFF (1884122): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001884122.json
+2026-12-11 21:32:22,681 WARNING SEC SMOFF (1538189): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001538189.json
+2026-12-11 21:32:22,952 WARNING SEC HANNF (1123267): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001123267.json
+2026-12-11 21:32:23,195 WARNING SEC BEWFF (1113152): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001113152.json
+2026-12-11 21:32:23,373 WARNING SEC LOMLF (1509397): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001509397.json
+2026-12-11 21:32:23,568 WARNING SEC AZZTF (1706404): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001706404.json
+2026-12-11 21:32:23,737 INFO SEC: 4900 companies stored
+2026-12-11 21:32:23,906 WARNING SEC TUNGF (2049560): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002049560.json
+2026-12-11 21:32:24,079 WARNING SEC GRF (850027): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000850027.json
+2026-12-11 21:32:24,468 WARNING SEC FRFAF (1894942): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001894942.json
+2026-12-11 21:32:24,620 WARNING SEC CVVUF (1023109): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001023109.json
+2026-12-11 21:32:24,767 WARNING SEC RGCCF (1918151): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001918151.json
+2026-12-11 21:32:24,985 WARNING SEC NKGFF (1839154): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001839154.json
+2026-12-11 21:32:25,137 WARNING SEC PGZFF (1566073): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001566073.json
+2026-12-11 21:32:25,489 WARNING SEC FIGP (1846702): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001846702.json
+2026-12-11 21:32:25,786 WARNING SEC VRHI (2078149): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002078149.json
+2026-12-11 21:32:26,076 WARNING SEC EQTRF (1635729): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001635729.json
+2026-12-11 21:32:26,302 WARNING SEC NXTN (1193158): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001193158.json
+2026-12-11 21:32:26,441 WARNING SEC SPMEF (2056030): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002056030.json
+2026-12-11 21:32:26,601 WARNING SEC CPIVF (1712294): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001712294.json
+2026-12-11 21:32:26,875 WARNING SEC RDEXF (1856082): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001856082.json
+2026-12-11 21:32:27,092 WARNING SEC CREAF (888295): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000888295.json
+2026-12-11 21:32:27,127 INFO SEC: 5000 companies stored
+2026-12-11 21:32:27,320 WARNING SEC PLLMF (1570505): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001570505.json
+2026-12-11 21:32:27,446 WARNING SEC DRYGF (2006413): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002006413.json
+2026-12-11 21:32:27,580 WARNING SEC DMXCF (1839586): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001839586.json
+2026-12-11 21:32:27,828 WARNING SEC JGLDF (1686000): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001686000.json
+2026-12-11 21:32:27,986 WARNING SEC FUUFF (1703118): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001703118.json
+2026-12-11 21:32:28,202 WARNING SEC USPCY (1939479): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001939479.json
+2026-12-11 21:32:28,339 WARNING SEC GDSRF (1427901): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001427901.json
+2026-12-11 21:32:28,696 WARNING SEC PHNMF (1720553): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001720553.json
+2026-12-11 21:32:28,988 WARNING SEC AUXXF (1725603): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001725603.json
+2026-12-11 21:32:29,212 WARNING SEC NVGLF (1607807): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001607807.json
+2026-12-11 21:32:29,381 WARNING SEC KDKGF (872699): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000872699.json
+2026-12-11 21:32:29,524 WARNING SEC TTIPF (1877778): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001877778.json
+2026-12-11 21:32:29,908 WARNING SEC VMXXF (1594856): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001594856.json
+2026-12-11 21:32:30,168 WARNING SEC RKHNF (1422532): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001422532.json
+2026-12-11 21:32:30,617 WARNING SEC ECLP (1946412): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001946412.json
+2026-12-11 21:32:30,749 WARNING SEC ISTKF (1678748): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001678748.json
+2026-12-11 21:32:31,018 INFO SEC: 5100 companies stored
+2026-12-11 21:32:31,143 WARNING SEC VIRMF (2074745): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002074745.json
+2026-12-11 21:32:31,277 WARNING SEC XTPT (2069925): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002069925.json
+2026-12-11 21:32:31,550 WARNING SEC WEXPF (842622): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000842622.json
+2026-12-11 21:32:31,713 WARNING SEC VAUCF (1723047): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001723047.json
+2026-12-11 21:32:31,881 WARNING SEC RDUFF (1113260): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001113260.json
+2026-12-11 21:32:32,033 WARNING SEC TKRFF (1368845): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001368845.json
+2026-12-11 21:32:32,285 WARNING SEC HWAUF (1817161): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001817161.json
+2026-12-11 21:32:32,454 WARNING SEC ATCMF (1567663): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001567663.json
+2026-12-11 21:32:32,665 WARNING SEC GDGIF (2027037): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002027037.json
+2026-12-11 21:32:32,853 WARNING SEC BZDLF (1527038): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001527038.json
+2026-12-11 21:32:33,123 WARNING SEC LFLRF (1800890): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001800890.json
+2026-12-11 21:32:33,401 WARNING SEC DGNOF (1790693): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001790693.json
+2026-12-11 21:32:33,575 WARNING SEC STSBF (1307926): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001307926.json
+2026-12-11 21:32:33,762 WARNING SEC NPRFF (1859022): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001859022.json
+2026-12-11 21:32:33,901 WARNING SEC SAGGF (1727370): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001727370.json
+2026-12-11 21:32:34,056 WARNING SEC GRAPF (1715272): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001715272.json
+2026-12-11 21:32:34,187 WARNING SEC ESAUF (1657800): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001657800.json
+2026-12-11 21:32:34,397 WARNING SEC JAYGF (2092243): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002092243.json
+2026-12-11 21:32:34,585 INFO SEC: 5200 companies stored
+2026-12-11 21:32:34,899 WARNING SEC ARLSF (1852354): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001852354.json
+2026-12-11 21:32:35,106 WARNING SEC CCEYF (1992604): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001992604.json
+2026-12-11 21:32:35,261 WARNING SEC CYDVF (1394039): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001394039.json
+2026-12-11 21:32:35,608 WARNING SEC TELYF (2113853): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002113853.json
+2026-12-11 21:32:35,937 WARNING SEC VIPRF (1684662): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001684662.json
+2026-12-11 21:32:36,158 WARNING SEC RDGMF (1820025): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001820025.json
+2026-12-11 21:32:36,372 WARNING SEC KNGRF (1191832): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001191832.json
+2026-12-11 21:32:36,543 WARNING SEC CSRVF (1910903): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001910903.json
+2026-12-11 21:32:36,746 WARNING SEC NALG (1059689): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001059689.json
+2026-12-11 21:32:36,925 WARNING SEC PCGC (1365359): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001365359.json
+2026-12-11 21:32:37,107 WARNING SEC MHUBF (1869137): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001869137.json
+2026-12-11 21:32:37,446 WARNING SEC USGDF (1726159): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001726159.json
+2026-12-11 21:32:37,575 WARNING SEC DGCOF (1809267): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001809267.json
+2026-12-11 21:32:37,799 WARNING SEC COGDF (1557440): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001557440.json
+2026-12-11 21:32:37,812 INFO SEC: 5300 companies stored
+2026-12-11 21:32:38,174 WARNING SEC LTAFF (2115899): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002115899.json
+2026-12-11 21:32:38,325 WARNING SEC ROMJF (1742195): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001742195.json
+2026-12-11 21:32:38,602 WARNING SEC VCGMF (1650196): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001650196.json
+2026-12-11 21:32:38,924 WARNING SEC GPGCF (1813241): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001813241.json
+2026-12-11 21:32:39,127 WARNING SEC WMLLF (1077640): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001077640.json
+2026-12-11 21:32:39,333 WARNING SEC WNRS (1587603): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001587603.json
+2026-12-11 21:32:39,534 WARNING SEC CHKR (1524769): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001524769.json
+2026-12-11 21:32:39,698 WARNING SEC ALGRF (1703292): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001703292.json
+2026-12-11 21:32:39,916 WARNING SEC BONXF (1544770): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001544770.json
+2026-12-11 21:32:40,111 WARNING SEC CMGHF (1169760): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001169760.json
+2026-12-11 21:32:40,301 WARNING SEC TTMSF (2132461): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002132461.json
+2026-12-11 21:32:40,481 WARNING SEC EXHI (1949283): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001949283.json
+2026-12-11 21:32:40,819 WARNING SEC FNFI (1065823): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001065823.json
+2026-12-11 21:32:40,988 WARNING SEC BGAVF (1500620): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001500620.json
+2026-12-11 21:32:41,122 WARNING SEC BCUFF (1477201): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001477201.json
+2026-12-11 21:32:41,299 WARNING SEC EMGDF (1790607): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001790607.json
+2026-12-11 21:32:41,446 WARNING SEC APAAF (1419336): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001419336.json
+2026-12-11 21:32:41,518 INFO SEC: 5400 companies stored
+2026-12-11 21:32:41,783 WARNING SEC NZERF (1509705): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001509705.json
+2026-12-11 21:32:42,079 WARNING SEC PRNCF (2045300): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002045300.json
+2026-12-11 21:32:42,237 WARNING SEC VRRCF (1717695): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001717695.json
+2026-12-11 21:32:42,441 WARNING SEC IRVRF (1666782): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001666782.json
+2026-12-11 21:32:42,689 WARNING SEC FXBY (1068897): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001068897.json
+2026-12-11 21:32:42,843 WARNING SEC MRZLF (1301854): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001301854.json
+2026-12-11 21:32:43,277 WARNING SEC PRT (1724009): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001724009.json
+2026-12-11 21:32:43,504 WARNING SEC LRRIF (1992500): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001992500.json
+2026-12-11 21:32:43,767 WARNING SEC AUGCF (1839290): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001839290.json
+2026-12-11 21:32:43,907 WARNING SEC CCOOF (1853599): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001853599.json
+2026-12-11 21:32:44,123 WARNING SEC TRGXF (1861479): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001861479.json
+2026-12-11 21:32:44,332 WARNING SEC FRECF (1816133): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001816133.json
+2026-12-11 21:32:44,489 WARNING SEC TWOSF (877028): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000877028.json
+2026-12-11 21:32:44,792 WARNING SEC CUPPF (2021989): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002021989.json
+2026-12-11 21:32:45,004 WARNING SEC PPURF (1495651): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001495651.json
+2026-12-11 21:32:45,251 WARNING SEC CYDX (1388994): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001388994.json
+2026-12-11 21:32:45,424 WARNING SEC GMVMF (1495730): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001495730.json
+2026-12-11 21:32:45,547 INFO SEC: 5500 companies stored
+2026-12-11 21:32:45,730 WARNING SEC HLRTF (1418149): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001418149.json
+2026-12-11 21:32:45,971 WARNING SEC RSGLF (1683408): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001683408.json
+2026-12-11 21:32:46,227 WARNING SEC MAPPF (1493130): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001493130.json
+2026-12-11 21:32:46,421 WARNING SEC MIMDF (1920576): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001920576.json
+2026-12-11 21:32:46,714 WARNING SEC RYOOF (1683274): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001683274.json
+2026-12-11 21:32:46,872 WARNING SEC ELECF (1817083): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001817083.json
+2026-12-11 21:32:47,045 WARNING SEC STLNF (1729653): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001729653.json
+2026-12-11 21:32:47,203 WARNING SEC GRLMF (2055938): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002055938.json
+2026-12-11 21:32:47,489 WARNING SEC BITTF (1028357): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001028357.json
+2026-12-11 21:32:47,842 WARNING SEC ANPCF (1620678): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001620678.json
+2026-12-11 21:32:48,163 WARNING SEC CEXYF (1836503): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001836503.json
+2026-12-11 21:32:48,408 WARNING SEC GARWF (1403870): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001403870.json
+2026-12-11 21:32:48,911 WARNING SEC BAKR (1904616): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001904616.json
+2026-12-11 21:32:49,140 WARNING SEC TBLLF (1854257): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001854257.json
+2026-12-11 21:32:49,288 WARNING SEC MAUUF (1905688): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001905688.json
+2026-12-11 21:32:49,487 WARNING SEC COPAF (1420049): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001420049.json
+2026-12-11 21:32:49,704 WARNING SEC GULTU (1565146): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001565146.json
+2026-12-11 21:32:49,883 WARNING SEC IDXMF (2067171): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002067171.json
+2026-12-11 21:32:50,077 WARNING SEC BHSIF (1432588): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001432588.json
+2026-12-11 21:32:50,252 WARNING SEC CGDXF (1479480): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001479480.json
+2026-12-11 21:32:50,394 WARNING SEC NEXCF (1737270): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001737270.json
+2026-12-11 21:32:50,411 INFO SEC: 5600 companies stored
+2026-12-11 21:32:50,557 WARNING SEC XCRT (1138586): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001138586.json
+2026-12-11 21:32:50,718 WARNING SEC IAALF (1450894): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001450894.json
+2026-12-11 21:32:51,028 WARNING SEC APMCF (1628935): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001628935.json
+2026-12-11 21:32:51,244 WARNING SEC MARPS (62362): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000062362.json
+2026-12-11 21:32:51,373 WARNING SEC ECTM (1487798): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001487798.json
+2026-12-11 21:32:51,556 WARNING SEC LPSIF (1472466): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001472466.json
+2026-12-11 21:32:51,754 WARNING SEC NSURF (2002326): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002002326.json
+2026-12-11 21:32:51,980 WARNING SEC GFTFF (2103596): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002103596.json
+2026-12-11 21:32:52,154 WARNING SEC ICGSF (2123553): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002123553.json
+2026-12-11 21:32:52,375 WARNING SEC KLGDF (1901931): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001901931.json
+2026-12-11 21:32:52,607 WARNING SEC RSMXF (1858994): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001858994.json
+2026-12-11 21:32:52,852 WARNING SEC TRUFF (1836747): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001836747.json
+2026-12-11 21:32:53,029 WARNING SEC EWGFF (1518561): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001518561.json
+2026-12-11 21:32:53,200 WARNING SEC TRBMF (1406944): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001406944.json
+2026-12-11 21:32:53,425 WARNING SEC VTNMF (1981775): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001981775.json
+2026-12-11 21:32:53,609 WARNING SEC BBBMF (1829809): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001829809.json
+2026-12-11 21:32:53,921 WARNING SEC MILIF (1866460): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001866460.json
+2026-12-11 21:32:54,124 WARNING SEC BKUCF (1463978): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001463978.json
+2026-12-11 21:32:54,263 WARNING SEC CMHSF (1889352): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001889352.json
+2026-12-11 21:32:54,499 WARNING SEC TSLVF (1852753): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001852753.json
+2026-12-11 21:32:54,593 INFO SEC: 5700 companies stored
+2026-12-11 21:32:54,724 WARNING SEC ENDMF (1524326): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001524326.json
+2026-12-11 21:32:54,911 WARNING SEC AITTF (1520556): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001520556.json
+2026-12-11 21:32:55,120 WARNING SEC XAKJ (1128252): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001128252.json
+2026-12-11 21:32:55,294 WARNING SEC PEXZF (1254435): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001254435.json
+2026-12-11 21:32:55,588 WARNING SEC UUUFF (2056751): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002056751.json
+2026-12-11 21:32:56,017 WARNING SEC SWISF (1771755): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001771755.json
+2026-12-11 21:32:56,262 WARNING SEC HAMRF (1868866): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001868866.json
+2026-12-11 21:32:56,664 WARNING SEC OBULF (1927026): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001927026.json
+2026-12-11 21:32:56,838 WARNING SEC MTTAF (1999111): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001999111.json
+2026-12-11 21:32:57,100 WARNING SEC AWLIF (1866034): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001866034.json
+2026-12-11 21:32:57,118 INFO SEC: 5800 companies stored
+2026-12-11 21:32:57,309 WARNING SEC ALTUF (1977971): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001977971.json
+2026-12-11 21:32:57,504 WARNING SEC BIOT (2072188): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002072188.json
+2026-12-11 21:32:57,648 WARNING SEC MTR (313364): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000313364.json
+2026-12-11 21:32:57,797 WARNING SEC NTRX (1363598): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001363598.json
+2026-12-11 21:32:58,042 WARNING SEC ZPHYF (1613979): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001613979.json
+2026-12-11 21:32:58,302 WARNING SEC ROIUF (1736289): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001736289.json
+2026-12-11 21:32:58,529 WARNING SEC ORESF (1481857): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001481857.json
+2026-12-11 21:32:58,689 WARNING SEC KLYG (1372114): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001372114.json
+2026-12-11 21:32:58,886 WARNING SEC INNPF (1889791): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001889791.json
+2026-12-11 21:32:59,041 WARNING SEC HVGDF (921968): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000921968.json
+2026-12-11 21:32:59,255 WARNING SEC TRGEF (1989815): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001989815.json
+2026-12-11 21:32:59,509 WARNING SEC PUROF (1609436): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001609436.json
+2026-12-11 21:32:59,745 WARNING SEC INEOF (2099727): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002099727.json
+2026-12-11 21:33:00,025 WARNING SEC ZCRMF (1425061): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001425061.json
+2026-12-11 21:33:00,285 WARNING SEC YNVYF (1427728): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001427728.json
+2026-12-11 21:33:00,609 WARNING SEC URZEF (1398713): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001398713.json
+2026-12-11 21:33:00,782 WARNING SEC FCHDF (2048847): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002048847.json
+2026-12-11 21:33:00,940 WARNING SEC EXCBF (2088688): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002088688.json
+2026-12-11 21:33:01,105 WARNING SEC ALMP (1956237): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001956237.json
+2026-12-11 21:33:01,146 INFO SEC: 5900 companies stored
+2026-12-11 21:33:01,379 WARNING SEC KOGDF (2008257): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002008257.json
+2026-12-11 21:33:01,624 WARNING SEC VNTXF (1754180): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001754180.json
+2026-12-11 21:33:01,786 WARNING SEC NRGFF (2102593): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002102593.json
+2026-12-11 21:33:02,002 WARNING SEC OHCFF (1735514): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001735514.json
+2026-12-11 21:33:02,184 WARNING SEC NBLXF (1813419): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001813419.json
+2026-12-11 21:33:02,343 WARNING SEC TRRFF (1713979): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001713979.json
+2026-12-11 21:33:02,582 WARNING SEC GFASY (1389207): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001389207.json
+2026-12-11 21:33:02,743 WARNING SEC WLFFF (1544883): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001544883.json
+2026-12-11 21:33:02,962 WARNING SEC SETO (794998): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000794998.json
+2026-12-11 21:33:03,256 WARNING SEC CRUCF (1734427): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001734427.json
+2026-12-11 21:33:03,395 WARNING SEC THURF (1536811): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001536811.json
+2026-12-11 21:33:03,656 WARNING SEC AGNPF (1642178): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001642178.json
+2026-12-11 21:33:03,887 WARNING SEC IMIMF (1866146): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001866146.json
+2026-12-11 21:33:04,086 WARNING SEC LTHIF (1364252): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001364252.json
+2026-12-11 21:33:04,348 WARNING SEC JPOTF (1061612): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001061612.json
+2026-12-11 21:33:04,603 WARNING SEC TUTH (1178660): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001178660.json
+2026-12-11 21:33:04,760 WARNING SEC RECX (2126221): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002126221.json
+2026-12-11 21:33:05,012 WARNING SEC GRXXF (1823126): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001823126.json
+2026-12-11 21:33:05,029 INFO SEC: 6000 companies stored
+2026-12-11 21:33:05,562 WARNING SEC ZHDM (1950209): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001950209.json
+2026-12-11 21:33:05,722 WARNING SEC BMXI (1122993): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001122993.json
+2026-12-11 21:33:05,896 WARNING SEC VERTF (1178526): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001178526.json
+2026-12-11 21:33:06,285 WARNING SEC FASLF (1731854): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001731854.json
+2026-12-11 21:33:06,481 WARNING SEC NVSGF (1415758): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001415758.json
+2026-12-11 21:33:06,614 INFO SEC: 6100 companies stored
+2026-12-11 21:33:06,836 WARNING SEC DEFG (1874907): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001874907.json
+2026-12-11 21:33:07,332 WARNING SEC GOGR (1378866): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001378866.json
+2026-12-11 21:33:07,538 WARNING SEC IPTNF (1680513): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001680513.json
+2026-12-11 21:33:07,805 WARNING SEC SYGCF (1917817): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001917817.json
+2026-12-11 21:33:08,029 WARNING SEC SABOF (1896752): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001896752.json
+2026-12-11 21:33:08,523 WARNING SEC WCUFF (1902276): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001902276.json
+2026-12-11 21:33:08,854 WARNING SEC SRMX (841533): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000841533.json
+2026-12-11 21:33:09,000 WARNING SEC PSYCF (1847706): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001847706.json
+2026-12-11 21:33:09,125 WARNING SEC ABCFF (1284237): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001284237.json
+2026-12-11 21:33:09,371 WARNING SEC SUNXF (2048958): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002048958.json
+2026-12-11 21:33:09,461 INFO SEC: 6200 companies stored
+2026-12-11 21:33:09,734 WARNING SEC KNOS (1108248): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001108248.json
+2026-12-11 21:33:09,861 WARNING SEC CLDVF (1971260): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001971260.json
+2026-12-11 21:33:10,054 WARNING SEC NIOMF (1937453): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001937453.json
+2026-12-11 21:33:10,301 WARNING SEC SRKZF (1723455): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001723455.json
+2026-12-11 21:33:10,503 WARNING SEC CYCL (2077135): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002077135.json
+2026-12-11 21:33:10,712 WARNING SEC SSEBF (1771039): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001771039.json
+2026-12-11 21:33:10,848 WARNING SEC EARI (1083468): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001083468.json
+2026-12-11 21:33:11,040 WARNING SEC FDXTF (1970125): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001970125.json
+2026-12-11 21:33:11,244 WARNING SEC NGCG (1061040): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001061040.json
+2026-12-11 21:33:11,452 WARNING SEC XSUN (1119949): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001119949.json
+2026-12-11 21:33:11,598 WARNING SEC CNRCF (1996586): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001996586.json
+2026-12-11 21:33:11,797 WARNING SEC NATNF (2096533): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002096533.json
+2026-12-11 21:33:12,056 WARNING SEC CDSG (946112): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000946112.json
+2026-12-11 21:33:12,232 WARNING SEC BKTH (1144392): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001144392.json
+2026-12-11 21:33:12,581 WARNING SEC EMBYF (1487615): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001487615.json
+2026-12-11 21:33:12,857 WARNING SEC SFWJ (1919847): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001919847.json
+2026-12-11 21:33:12,865 INFO SEC: 6300 companies stored
+2026-12-11 21:33:13,083 WARNING SEC CBDL (1776073): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001776073.json
+2026-12-11 21:33:13,317 WARNING SEC EMRH (1300306): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001300306.json
+2026-12-11 21:33:13,722 WARNING SEC MECPF (1945166): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001945166.json
+2026-12-11 21:33:13,943 WARNING SEC GGLXF (800523): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000800523.json
+2026-12-11 21:33:14,139 WARNING SEC BFCH (1395005): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001395005.json
+2026-12-11 21:33:14,369 WARNING SEC LITSF (1978165): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001978165.json
+2026-12-11 21:33:14,649 WARNING SEC TNDEF (2075349): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002075349.json
+2026-12-11 21:33:14,856 WARNING SEC CWPE (1741220): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001741220.json
+2026-12-11 21:33:15,009 WARNING SEC DGTEF (1978151): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001978151.json
+2026-12-11 21:33:15,192 WARNING SEC INKW (1585380): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001585380.json
+2026-12-11 21:33:15,356 WARNING SEC ECPL (1356914): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001356914.json
+2026-12-11 21:33:15,609 WARNING SEC GREH (1084937): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001084937.json
+2026-12-11 21:33:15,738 WARNING SEC BNIGF (1851651): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001851651.json
+2026-12-11 21:33:15,912 WARNING SEC SEPSF (1969766): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001969766.json
+2026-12-11 21:33:16,023 INFO SEC: 6400 companies stored
+2026-12-11 21:33:16,217 WARNING SEC SYIN (1292490): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001292490.json
+2026-12-11 21:33:16,501 WARNING SEC EGTYF (1629632): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001629632.json
+2026-12-11 21:33:16,802 WARNING SEC DPUI (1791929): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001791929.json
+2026-12-11 21:33:17,075 WARNING SEC BABYF (1807936): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001807936.json
+2026-12-11 21:33:17,271 WARNING SEC BISA (918545): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000918545.json
+2026-12-11 21:33:17,628 WARNING SEC CET (18748): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000018748.json
+2026-12-11 21:33:17,873 WARNING SEC SJT (319655): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000319655.json
+2026-12-11 21:33:18,111 WARNING SEC HQH (805267): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000805267.json
+2026-12-11 21:33:18,278 WARNING SEC PPT (827773): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000827773.json
+2026-12-11 21:33:18,457 WARNING SEC FT (833040): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000833040.json
+2026-12-11 21:33:18,468 INFO SEC: 6500 companies stored
+2026-12-11 21:33:18,622 WARNING SEC PFO (882071): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000882071.json
+2026-12-11 21:33:18,749 WARNING SEC HQL (884121): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000884121.json
+2026-12-11 21:33:18,882 WARNING SEC SPY (884394): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000884394.json
+2026-12-11 21:33:19,024 WARNING SEC GSAC (890725): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000890725.json
+2026-12-11 21:33:19,184 WARNING SEC HNAMY (918658): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000918658.json
+2026-12-11 21:33:19,400 WARNING SEC MDY (936958): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000936958.json
+2026-12-11 21:33:19,712 WARNING SEC DIA (1041130): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001041130.json
+2026-12-11 21:33:19,975 WARNING SEC JRS (1158289): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001158289.json
+2026-12-11 21:33:20,120 WARNING SEC BHK (1160864): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001160864.json
+2026-12-11 21:33:20,246 WARNING SEC AFB (1162027): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001162027.json
+2026-12-11 21:33:20,402 WARNING SEC WEA (1163792): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001163792.json
+2026-12-11 21:33:20,611 WARNING SEC NCV (1214935): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001214935.json
+2026-12-11 21:33:20,792 WARNING SEC IPB (1267332): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001267332.json
+2026-12-11 21:33:20,935 WARNING SEC WIW (1267902): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001267902.json
+2026-12-11 21:33:21,120 WARNING SEC KTN (1283337): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001283337.json
+2026-12-11 21:33:21,287 WARNING SEC KTH (1283464): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001283464.json
+2026-12-11 21:33:21,437 WARNING SEC JBK (1284143): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001284143.json
+2026-12-11 21:33:21,807 WARNING SEC GJH (1286405): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001286405.json
+2026-12-11 21:33:21,951 WARNING SEC PYT (1294808): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001294808.json
+2026-12-11 21:33:22,095 WARNING SEC GLQ (1316463): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001316463.json
+2026-12-11 21:33:22,231 WARNING SEC BOE (1320375): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001320375.json
+2026-12-11 21:33:22,505 WARNING SEC IGA (1332943): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001332943.json
+2026-12-11 21:33:22,714 WARNING SEC GJO (1340909): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001340909.json
+2026-12-11 21:33:22,929 WARNING SEC GJP (1343491): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001343491.json
+2026-12-11 21:33:23,135 WARNING SEC GJR (1353226): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001353226.json
+2026-12-11 21:33:23,320 WARNING SEC GJS (1356284): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001356284.json
+2026-12-11 21:33:23,470 WARNING SEC GJT (1357660): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001357660.json
+2026-12-11 21:33:23,717 WARNING SEC BTZ (1379384): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001379384.json
+2026-12-11 21:33:23,943 WARNING SEC EDD (1388141): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001388141.json
+2026-12-11 21:33:24,154 WARNING SEC NIFCF (1446589): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001446589.json
+2026-12-11 21:33:24,336 WARNING SEC BRVUY (1452492): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001452492.json
+2026-12-11 21:33:24,670 WARNING SEC JTGEY (1472033): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001472033.json
+2026-12-11 21:33:24,886 WARNING SEC NHS (1487610): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001487610.json
+2026-12-11 21:33:25,043 WARNING SEC PRBRY (1503812): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001503812.json
+2026-12-11 21:33:25,317 WARNING SEC BWG (1504545): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001504545.json
+2026-12-11 21:33:25,518 WARNING SEC VOC (1505413): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001505413.json
+2026-12-11 21:33:25,710 WARNING SEC MROSY (1516535): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001516535.json
+2026-12-11 21:33:25,841 WARNING SEC EMO (1517518): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001517518.json
+2026-12-11 21:33:26,037 WARNING SEC MMD (1518557): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001518557.json
+2026-12-11 21:33:26,230 WARNING SEC DSRNY (1544088): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001544088.json
+2026-12-11 21:33:26,463 WARNING SEC LDP (1548717): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001548717.json
+2026-12-11 21:33:26,697 WARNING SEC CPPBY (1551468): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001551468.json
+2026-12-11 21:33:26,853 WARNING SEC EYUBY (1562294): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001562294.json
+2026-12-11 21:33:27,023 WARNING SEC PTMSY (1575356): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001575356.json
+2026-12-11 21:33:27,067 INFO SEC: 6600 companies stored
+2026-12-11 21:33:27,234 WARNING SEC DCFBS (1630745): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001630745.json
+2026-12-11 21:33:27,515 WARNING SEC HHGSY (1700662): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001700662.json
+2026-12-11 21:33:27,727 WARNING SEC RIOYY (1743235): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001743235.json
+2026-12-11 21:33:27,853 WARNING SEC NEPRY (1747570): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001747570.json
+2026-12-11 21:33:28,055 WARNING SEC PVOZ (1824204): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001824204.json
+2026-12-11 21:33:28,241 WARNING SEC NRDMF (1850269): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001850269.json
+2026-12-11 21:33:28,363 WARNING SEC MANA (1852023): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001852023.json
+2026-12-11 21:33:28,503 WARNING SEC GLIV (1852024): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001852024.json
+2026-12-11 21:33:28,635 WARNING SEC FILG (1852039): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001852039.json
+2026-12-11 21:33:28,765 WARNING SEC GBAT (1852040): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001852040.json
+2026-12-11 21:33:28,929 WARNING SEC CBPHF (1856491): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001856491.json
+2026-12-11 21:33:29,073 WARNING SEC ITRE (1861448): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001861448.json
+2026-12-11 21:33:29,253 WARNING SEC AZTGY (1921332): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001921332.json
+2026-12-11 21:33:29,424 WARNING SEC AKPPS (1923734): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001923734.json
+2026-12-11 21:33:29,603 WARNING SEC MGMYY (1965615): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001965615.json
+2026-12-11 21:33:29,803 WARNING SEC RCWBY (1969729): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001969729.json
+2026-12-11 21:33:29,950 WARNING SEC TPROF (1971172): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001971172.json
+2026-12-11 21:33:30,130 WARNING SEC NPWCS (1992001): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001992001.json
+2026-12-11 21:33:30,351 WARNING SEC STCK (2024996): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002024996.json
+2026-12-11 21:33:30,516 WARNING SEC GSNR (2025000): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002025000.json
+2026-12-11 21:33:30,654 WARNING SEC SGIHY (2027330): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002027330.json
+2026-12-11 21:33:30,667 INFO SEC: 6700 companies stored
+2026-12-11 21:33:30,806 WARNING SEC AEHGS (2032732): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002032732.json
+2026-12-11 21:33:30,948 WARNING SEC PBRRY (2034467): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002034467.json
+2026-12-11 21:33:31,116 WARNING SEC NKTP (2038166): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002038166.json
+2026-12-11 21:33:31,251 WARNING SEC KYTFY (2042187): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002042187.json
+2026-12-11 21:33:31,367 WARNING SEC PCPGY (2053411): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002053411.json
+2026-12-11 21:33:31,523 WARNING SEC YGSHY (2053843): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002053843.json
+2026-12-11 21:33:31,725 WARNING SEC BXRLY (2056450): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002056450.json
+2026-12-11 21:33:31,896 WARNING SEC GGTKY (2059690): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002059690.json
+2026-12-11 21:33:32,019 WARNING SEC ONWRY (2059986): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002059986.json
+2026-12-11 21:33:32,158 WARNING SEC HZRBY (2060217): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002060217.json
+2026-12-11 21:33:32,301 WARNING SEC NHLTY (2060863): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002060863.json
+2026-12-11 21:33:32,440 WARNING SEC MXUGF (2061911): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002061911.json
+2026-12-11 21:33:32,583 WARNING SEC IDPEY (2062803): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002062803.json
+2026-12-11 21:33:32,714 WARNING SEC MNZLY (2062807): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002062807.json
+2026-12-11 21:33:32,848 WARNING SEC CLRLY (2063231): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002063231.json
+2026-12-11 21:33:32,986 WARNING SEC SMPHY (2063413): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002063413.json
+2026-12-11 21:33:33,125 WARNING SEC MREGY (2063417): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002063417.json
+2026-12-11 21:33:33,245 WARNING SEC GRCPY (2063671): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002063671.json
+2026-12-11 21:33:33,464 WARNING SEC LSHGY (2063675): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002063675.json
+2026-12-11 21:33:33,590 WARNING SEC PSBTY (2063685): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002063685.json
+2026-12-11 21:33:33,743 WARNING SEC THCLY (2064381): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002064381.json
+2026-12-11 21:33:33,907 WARNING SEC DNCLY (2065660): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002065660.json
+2026-12-11 21:33:34,056 WARNING SEC SCBXY (2066600): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002066600.json
+2026-12-11 21:33:34,220 WARNING SEC TKCYY (2066601): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002066601.json
+2026-12-11 21:33:34,347 WARNING SEC RECCY (2070570): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002070570.json
+2026-12-11 21:33:34,507 WARNING SEC CPXXY (2071911): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002071911.json
+2026-12-11 21:33:34,665 WARNING SEC PRSKY (2071912): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002071912.json
+2026-12-11 21:33:34,790 WARNING SEC GBNXY (2071913): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002071913.json
+2026-12-11 21:33:34,927 WARNING SEC NPIXY (2072389): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002072389.json
+2026-12-11 21:33:35,102 WARNING SEC SAPUY (2072563): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002072563.json
+2026-12-11 21:33:35,248 WARNING SEC BIREY (2073268): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073268.json
+2026-12-11 21:33:35,420 WARNING SEC ELFTY (2073615): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073615.json
+2026-12-11 21:33:35,606 WARNING SEC INJC (2073616): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073616.json
+2026-12-11 21:33:35,753 WARNING SEC FNIGY (2073638): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073638.json
+2026-12-11 21:33:35,899 WARNING SEC METRY (2073643): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073643.json
+2026-12-11 21:33:36,027 WARNING SEC HNPHY (2073669): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073669.json
+2026-12-11 21:33:36,183 WARNING SEC TCLXY (2073804): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073804.json
+2026-12-11 21:33:36,331 WARNING SEC TMKVY (2073901): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073901.json
+2026-12-11 21:33:36,462 WARNING SEC NWCYY (2073913): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073913.json
+2026-12-11 21:33:36,599 WARNING SEC SSRLY (2073972): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002073972.json
+2026-12-11 21:33:36,733 WARNING SEC SVICY (2074157): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002074157.json
+2026-12-11 21:33:36,869 WARNING SEC VSGRY (2075141): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002075141.json
+2026-12-11 21:33:37,011 WARNING SEC GGRPY (2075474): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002075474.json
+2026-12-11 21:33:37,183 WARNING SEC BKPOY (2075877): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002075877.json
+2026-12-11 21:33:37,319 WARNING SEC CTVHY (2075908): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002075908.json
+2026-12-11 21:33:37,448 WARNING SEC CSCCY (2075918): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002075918.json
+2026-12-11 21:33:37,591 WARNING SEC ZSICY (2076398): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002076398.json
+2026-12-11 21:33:37,752 WARNING SEC STJNY (2077242): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002077242.json
+2026-12-11 21:33:37,903 WARNING SEC ASKRY (2078895): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002078895.json
+2026-12-11 21:33:38,093 WARNING SEC MLIZY (2080003): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002080003.json
+2026-12-11 21:33:38,239 WARNING SEC FHFFY (2082876): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002082876.json
+2026-12-11 21:33:38,387 WARNING SEC UATCY (2084585): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002084585.json
+2026-12-11 21:33:38,539 WARNING SEC DYBTY (2085208): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002085208.json
+2026-12-11 21:33:38,693 WARNING SEC NHKSY (2087500): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002087500.json
+2026-12-11 21:33:38,833 WARNING SEC ZGJLY (2087840): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002087840.json
+2026-12-11 21:33:38,963 WARNING SEC GTLRY (2087843): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002087843.json
+2026-12-11 21:33:39,107 WARNING SEC AKCLY (2087856): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002087856.json
+2026-12-11 21:33:39,236 WARNING SEC OBBCY (2088339): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002088339.json
+2026-12-11 21:33:39,383 WARNING SEC ZSHLY (2088776): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002088776.json
+2026-12-11 21:33:39,457 WARNING SEC HRBAY (2088827): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002088827.json
+2026-12-11 21:33:39,657 WARNING SEC SNEVY (2089488): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002089488.json
+2026-12-11 21:33:39,781 WARNING SEC GLVPY (2089499): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002089499.json
+2026-12-11 21:33:39,902 WARNING SEC TEICY (2089506): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002089506.json
+2026-12-11 21:33:40,035 WARNING SEC MTMTY (2090231): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002090231.json
+2026-12-11 21:33:40,216 WARNING SEC CNYGF (2090651): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002090651.json
+2026-12-11 21:33:40,341 WARNING SEC LKYLY (2091585): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002091585.json
+2026-12-11 21:33:40,467 WARNING SEC CDTHY (2091663): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002091663.json
+2026-12-11 21:33:40,618 WARNING SEC NGCOY (2092248): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002092248.json
+2026-12-11 21:33:40,743 WARNING SEC RENGY (2092252): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002092252.json
+2026-12-11 21:33:40,884 WARNING SEC ORNJY (2093314): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002093314.json
+2026-12-11 21:33:41,029 WARNING SEC NBKBY (2093618): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002093618.json
+2026-12-11 21:33:41,241 WARNING SEC ZJGIY (2093654): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002093654.json
+2026-12-11 21:33:41,371 WARNING SEC DPDSY (2094201): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002094201.json
+2026-12-11 21:33:41,640 WARNING SEC CRAUY (2094687): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002094687.json
+2026-12-11 21:33:41,814 WARNING SEC SWBKY (2098324): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002098324.json
+2026-12-11 21:33:41,960 WARNING SEC PRNSY (2098329): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002098329.json
+2026-12-11 21:33:42,089 WARNING SEC MDKGY (2098332): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002098332.json
+2026-12-11 21:33:42,292 WARNING SEC ANJFY (2098397): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002098397.json
+2026-12-11 21:33:42,446 WARNING SEC FRTRY (2098710): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002098710.json
+2026-12-11 21:33:42,609 WARNING SEC SICCY (2098860): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002098860.json
+2026-12-11 21:33:42,761 WARNING SEC SGPIY (2099326): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002099326.json
+2026-12-11 21:33:42,919 WARNING SEC MPJPY (2100603): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002100603.json
+2026-12-11 21:33:43,098 WARNING SEC AFNDY (2101973): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002101973.json
+2026-12-11 21:33:43,263 WARNING SEC SSHBY (2107375): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002107375.json
+2026-12-11 21:33:43,423 WARNING SEC ODKUY (2108124): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002108124.json
+2026-12-11 21:33:43,602 WARNING SEC GIGDY (2109547): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002109547.json
+2026-12-11 21:33:43,757 WARNING SEC MMXGY (2109556): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002109556.json
+2026-12-11 21:33:43,891 WARNING SEC JNGDY (2109559): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002109559.json
+2026-12-11 21:33:44,015 WARNING SEC SHILY (2111790): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002111790.json
+2026-12-11 21:33:44,237 WARNING SEC BEJRY (2116276): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002116276.json
+2026-12-11 21:33:44,430 WARNING SEC CMPLY (2117197): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002117197.json
+2026-12-11 21:33:44,526 WARNING SEC CVCPY (2120046): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002120046.json
+2026-12-11 21:33:44,731 WARNING SEC MNTGY (2123346): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002123346.json
+2026-12-11 21:33:44,925 WARNING SEC WXILY (2123372): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002123372.json
+2026-12-11 21:33:45,049 WARNING SEC MUYNY (2123524): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002123524.json
+2026-12-11 21:33:45,187 WARNING SEC EBGCY (2123531): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002123531.json
+2026-12-11 21:33:45,331 WARNING SEC SKBBY (2125904): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002125904.json
+2026-12-11 21:33:45,509 WARNING SEC BHTGY (2125951): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002125951.json
+2026-12-11 21:33:45,717 WARNING SEC NTCMY (2126620): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002126620.json
+2026-12-11 21:33:45,871 WARNING SEC ATAYY (2127653): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002127653.json
+2026-12-11 21:33:45,996 WARNING SEC BVGLY (2127839): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002127839.json
+2026-12-11 21:33:46,150 WARNING SEC CSGNF (2127852): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002127852.json
+2026-12-11 21:33:46,274 WARNING SEC EULLY (2127859): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002127859.json
+2026-12-11 21:33:46,401 WARNING SEC DTRSY (2127860): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002127860.json
+2026-12-11 21:33:46,536 WARNING SEC BCLGY (2127862): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002127862.json
+2026-12-11 21:33:46,668 WARNING SEC MTGLY (2128448): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002128448.json
+2026-12-11 21:33:46,802 WARNING SEC JXIRY (2128458): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002128458.json
+2026-12-11 21:33:46,983 WARNING SEC SXTEY (2128597): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002128597.json
+2026-12-11 21:33:47,116 WARNING SEC TYOEY (2128619): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002128619.json
+2026-12-11 21:33:47,313 WARNING SEC HGZDY (2128813): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002128813.json
+2026-12-11 21:33:47,437 WARNING SEC GDHRY (2129466): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002129466.json
+2026-12-11 21:33:47,566 WARNING SEC OMGCY (2130027): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002130027.json
+2026-12-11 21:33:47,700 WARNING SEC VGTHY (2131322): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002131322.json
+2026-12-11 21:33:47,912 WARNING SEC OPNHY (2131812): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002131812.json
+2026-12-11 21:33:48,045 WARNING SEC MNYCY (2131961): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002131961.json
+2026-12-11 21:33:48,202 WARNING SEC SIGEY (2132082): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002132082.json
+2026-12-11 21:33:48,352 WARNING SEC RHDTY (2133020): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002133020.json
+2026-12-11 21:33:48,530 WARNING SEC THARY (2133810): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002133810.json
+2026-12-11 21:33:48,681 WARNING SEC KGBMY (2133892): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002133892.json
+2026-12-11 21:33:48,818 WARNING SEC ITHEY (2134539): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002134539.json
+2026-12-11 21:33:48,981 WARNING SEC SRALY (2134599): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002134599.json
+2026-12-11 21:33:49,110 WARNING SEC SXZTY (2135894): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002135894.json
+2026-12-11 21:33:49,252 WARNING SEC HUAQY (2136116): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002136116.json
+2026-12-11 21:33:49,387 WARNING SEC NMRRY (2136706): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002136706.json
+2026-12-11 21:33:49,549 WARNING SEC BEMPY (2137137): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002137137.json
+2026-12-11 21:33:49,679 WARNING SEC KRITF (2137291): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002137291.json
+2026-12-11 21:33:49,860 WARNING SEC SIAMY (2138369): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002138369.json
+2026-12-11 21:33:50,012 WARNING SEC CBAGY (2138373): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002138373.json
+2026-12-11 21:33:50,251 WARNING SEC SBRTY (2138453): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002138453.json
+2026-12-11 21:33:50,378 WARNING SEC ZABKY (2138474): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002138474.json
+2026-12-11 21:33:50,506 WARNING SEC SHNTY (2138554): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002138554.json
+2026-12-11 21:33:50,629 WARNING SEC FUTAY (2138686): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002138686.json
+2026-12-11 21:33:50,792 WARNING SEC GGDFF (2139482): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002139482.json
+2026-12-11 21:33:50,922 WARNING SEC ATZIY (2139627): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002139627.json
+2026-12-11 21:33:51,068 WARNING SEC LNFGY (2140948): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002140948.json
+2026-12-11 21:33:51,212 WARNING SEC DLTYY (2140977): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002140977.json
+2026-12-11 21:33:51,354 WARNING SEC RGKUY (2141099): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002141099.json
+2026-12-11 21:33:51,499 WARNING SEC MGMVF (2141493): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002141493.json
+2026-12-11 21:33:51,662 WARNING SEC ALXMF (2144401): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002144401.json
+2026-12-11 21:33:51,881 WARNING SEC BSUDY (2144745): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002144745.json
+2026-12-11 21:33:52,009 WARNING SEC CTNKY (2144751): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002144751.json
+2026-12-11 21:33:52,161 WARNING SEC MTBOY (2144761): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002144761.json
+2026-12-11 21:33:52,317 WARNING SEC CTCGY (2145367): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002145367.json
+2026-12-11 21:33:52,466 WARNING SEC GDTTY (2145378): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002145378.json
+2026-12-11 21:33:52,592 WARNING SEC SMDS (2145470): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002145470.json
+2026-12-11 21:33:52,728 WARNING SEC MGLBY (2148075): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002148075.json
+2026-12-11 21:33:52,860 WARNING SEC ZHJIY (2150915): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002150915.json
+2026-12-11 21:33:52,989 WARNING SEC SHGHY (2152230): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002152230.json
+2026-12-11 21:33:53,126 WARNING SEC CHXIY (2152784): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002152784.json
+2026-12-11 21:33:53,275 WARNING SEC UNCJY (2153327): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002153327.json
+2026-12-11 21:33:53,398 WARNING SEC NTVRY (2153349): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002153349.json
+2026-12-11 21:33:53,526 WARNING SEC PGBCY (2154113): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002154113.json
+2026-12-11 21:33:53,651 WARNING SEC SZWOY (2154117): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002154117.json
+2026-12-11 21:33:53,779 WARNING SEC GMNHY (2154118): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002154118.json
+2026-12-11 21:33:53,925 WARNING SEC CNGMY (2154119): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002154119.json
+2026-12-11 21:33:54,051 WARNING SEC VNTEY (2155175): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002155175.json
+2026-12-11 21:33:54,185 WARNING SEC JSTYY (2155258): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002155258.json
+2026-12-11 21:33:54,340 WARNING SEC DJINY (2155706): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002155706.json
+2026-12-11 21:33:54,467 WARNING SEC SGMIY (2155709): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002155709.json
+2026-12-11 21:33:54,643 WARNING SEC CFMEY (2155992): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002155992.json
+2026-12-11 21:33:54,773 WARNING SEC SLXMY (2156636): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002156636.json
+2026-12-11 21:33:54,961 WARNING SEC ADESY (2156728): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002156728.json
+2026-12-11 21:33:55,146 WARNING SEC SSMIY (2157475): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002157475.json
+2026-12-11 21:33:55,302 WARNING SEC NDPRY (2158201): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002158201.json
+2026-12-11 21:33:55,478 WARNING SEC MTVIY (2160519): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002160519.json
+2026-12-11 21:33:55,605 WARNING SEC ATLMY (2161731): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002161731.json
+2026-12-11 21:33:55,749 WARNING SEC SHGSY (2163720): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002163720.json
+2026-12-11 21:33:55,893 WARNING SEC HESAF (1436949): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001436949.json
+2026-12-11 21:33:56,053 WARNING SEC IDEXF (1438656): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001438656.json
+2026-12-11 21:33:56,190 WARNING SEC BYDDF (1445162): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001445162.json
+2026-12-11 21:33:56,341 WARNING SEC GLCNF (1524684): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001524684.json
+2026-12-11 21:33:56,513 WARNING SEC KDDIF (1106215): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001106215.json
+2026-12-11 21:33:56,644 WARNING SEC VCISF (1065198): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001065198.json
+2026-12-11 21:33:56,834 WARNING SEC SFTBF (1065521): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001065521.json
+2026-12-11 21:33:57,016 WARNING SEC HKXCF (1445476): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001445476.json
+2026-12-11 21:33:57,181 WARNING SEC DKILF (1446519): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001446519.json
+2026-12-11 21:33:57,395 WARNING SEC ITOCF (355363): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000355363.json
+2026-12-11 21:33:57,608 WARNING SEC BMDPF (1002788): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001002788.json
+2026-12-11 21:33:57,748 WARNING SEC SVNDF (1359519): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001359519.json
+2026-12-11 21:33:57,873 WARNING SEC MRAAF (1450468): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001450468.json
+2026-12-11 21:33:58,035 WARNING SEC CRARF (1279967): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001279967.json
+2026-12-11 21:33:58,177 WARNING SEC CIXPF (1535628): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001535628.json
+2026-12-11 21:33:58,312 WARNING SEC VWSYF (1330306): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001330306.json
+2026-12-11 21:33:58,438 WARNING SEC ANNSF (1700171): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001700171.json
+2026-12-11 21:33:58,635 WARNING SEC SAXPF (1436778): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001436778.json
+2026-12-11 21:33:58,781 WARNING SEC MARUF (801645): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000801645.json
+2026-12-11 21:33:58,960 WARNING SEC HMRZF (1396282): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001396282.json
+2026-12-11 21:33:59,112 WARNING SEC SPXSF (1518542): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001518542.json
+2026-12-11 21:33:59,257 WARNING SEC SURDF (1450159): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001450159.json
+2026-12-11 21:33:59,383 WARNING SEC VARRY (1919275): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001919275.json
+2026-12-11 21:33:59,514 WARNING SEC SVYSF (930826): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000930826.json
+2026-12-11 21:33:59,641 WARNING SEC SHECF (1442651): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001442651.json
+2026-12-11 21:33:59,808 WARNING SEC PIRBF (1437441): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001437441.json
+2026-12-11 21:33:59,952 WARNING SEC DQJCF (1446597): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001446597.json
+2026-12-11 21:34:00,115 WARNING SEC PBNNF (1504122): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001504122.json
+2026-12-11 21:34:00,325 WARNING SEC PRYMF (1437672): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001437672.json
+2026-12-11 21:34:00,621 WARNING SEC AOMFF (1062066): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001062066.json
+2026-12-11 21:34:00,844 WARNING SEC SBMFF (1604982): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001604982.json
+2026-12-11 21:34:00,982 WARNING SEC UNBLF (1453932): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001453932.json
+2026-12-11 21:34:01,108 WARNING SEC MSUXF (1710864): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001710864.json
+2026-12-11 21:34:01,247 WARNING SEC ATDRF (1647435): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001647435.json
+2026-12-11 21:34:01,406 WARNING SEC FANUF (1446596): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001446596.json
+2026-12-11 21:34:01,536 WARNING SEC BCUCF (1581285): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001581285.json
+2026-12-11 21:34:01,762 WARNING SEC MITUF (1446420): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001446420.json
+2026-12-11 21:34:01,896 WARNING SEC ZLDPF (2068427): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002068427.json
+2026-12-11 21:34:02,041 WARNING SEC DISPF (1671750): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001671750.json
+2026-12-11 21:34:02,183 WARNING SEC TYTMF (1447101): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001447101.json
+2026-12-11 21:34:02,379 WARNING SEC CDGLF (1448611): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001448611.json
+2026-12-11 21:34:02,569 WARNING SEC SBOEF (1578955): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001578955.json
+2026-12-11 21:34:02,762 WARNING SEC CMGMF (1503154): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001503154.json
+2026-12-11 21:34:02,891 WARNING SEC MTGRF (1537543): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001537543.json
+2026-12-11 21:34:03,062 WARNING SEC ENO (71508): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000071508.json
+2026-12-11 21:34:03,247 WARNING SEC BTA (1343793): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001343793.json
+2026-12-11 21:34:03,431 WARNING SEC XONI (2040753): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002040753.json
+2026-12-11 21:34:03,588 WARNING SEC GMZP (1973160): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001973160.json
+2026-12-11 21:34:03,757 WARNING SEC ABVEF (1979484): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001979484.json
+2026-12-11 21:34:04,000 WARNING SEC SRGBF (95666): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000095666.json
+2026-12-11 21:34:04,072 INFO SEC: 6800 companies stored
+2026-12-11 21:34:04,309 WARNING SEC TGOPF (1078716): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001078716.json
+2026-12-11 21:34:04,524 WARNING SEC CITAF (1317295): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001317295.json
+2026-12-11 21:34:04,739 WARNING SEC CYJBF (1436741): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001436741.json
+2026-12-11 21:34:04,959 WARNING SEC SKPJF (1447108): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001447108.json
+2026-12-11 21:34:05,106 WARNING SEC BYDIF (1447956): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001447956.json
+2026-12-11 21:34:05,234 WARNING SEC CMCLF (1447960): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001447960.json
+2026-12-11 21:34:05,377 WARNING SEC SBBTF (1451561): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001451561.json
+2026-12-11 21:34:05,585 WARNING SEC LOIMF (1454147): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001454147.json
+2026-12-11 21:34:05,718 WARNING SEC MIMTF (1460447): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001460447.json
+2026-12-11 21:34:05,851 WARNING SEC WCPRF (1472879): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001472879.json
+2026-12-11 21:34:06,078 WARNING SEC SKLTF (1487139): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001487139.json
+2026-12-11 21:34:06,221 WARNING SEC BCKIF (1516323): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001516323.json
+2026-12-11 21:34:06,393 WARNING SEC DPLMF (1529906): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001529906.json
+2026-12-11 21:34:06,526 WARNING SEC MBUMF (1534281): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001534281.json
+2026-12-11 21:34:06,689 WARNING SEC KLRGF (1548901): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001548901.json
+2026-12-11 21:34:06,834 WARNING SEC IQEPF (1550405): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001550405.json
+2026-12-11 21:34:06,968 WARNING SEC IHICF (1567526): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001567526.json
+2026-12-11 21:34:07,149 WARNING SEC NCHEF (1570299): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001570299.json
+2026-12-11 21:34:07,288 WARNING SEC HCTPF (1580226): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001580226.json
+2026-12-11 21:34:07,407 WARNING SEC MONRF (1605755): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001605755.json
+2026-12-11 21:34:07,559 WARNING SEC EVKIF (1634157): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001634157.json
+2026-12-11 21:34:07,683 WARNING SEC JBHIF (1643198): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001643198.json
+2026-12-11 21:34:07,841 WARNING SEC SHLAF (1655190): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001655190.json
+2026-12-11 21:34:07,987 WARNING SEC JPSTF (1659576): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001659576.json
+2026-12-11 21:34:08,119 WARNING SEC JPHLF (1665275): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001665275.json
+2026-12-11 21:34:08,259 WARNING SEC CEHCF (1668393): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001668393.json
+2026-12-11 21:34:08,489 WARNING SEC SATLF (1679920): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001679920.json
+2026-12-11 21:34:08,626 WARNING SEC CAHPF (1686009): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001686009.json
+2026-12-11 21:34:08,810 WARNING SEC MEIUF (1699967): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001699967.json
+2026-12-11 21:34:08,969 WARNING SEC FIGIF (1700173): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001700173.json
+2026-12-11 21:34:09,105 WARNING SEC ZNKUF (1705455): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001705455.json
+2026-12-11 21:34:09,238 WARNING SEC DRRKF (1705969): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001705969.json
+2026-12-11 21:34:09,379 WARNING SEC SCAFF (1713675): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001713675.json
+2026-12-11 21:34:09,604 WARNING SEC AIBRF (1728918): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001728918.json
+2026-12-11 21:34:09,685 WARNING SEC VTTGF (1729514): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001729514.json
+2026-12-11 21:34:09,858 WARNING SEC XIACF (1748830): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001748830.json
+2026-12-11 21:34:10,023 WARNING SEC CHWRF (1751162): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001751162.json
+2026-12-11 21:34:10,169 WARNING SEC MRCIF (1752564): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001752564.json
+2026-12-11 21:34:10,310 WARNING SEC MPNGF (1754088): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001754088.json
+2026-12-11 21:34:10,444 WARNING SEC ADDTF (1766868): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001766868.json
+2026-12-11 21:34:10,607 WARNING SEC IVBXF (1774163): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001774163.json
+2026-12-11 21:34:10,761 WARNING SEC ADYYF (1788707): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001788707.json
+2026-12-11 21:34:10,903 WARNING SEC PSKRF (1789444): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001789444.json
+2026-12-11 21:34:11,056 WARNING SEC SDMHF (1794363): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001794363.json
+2026-12-11 21:34:11,196 WARNING SEC DNOPF (1796026): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001796026.json
+2026-12-11 21:34:11,331 WARNING SEC LSRCF (1822989): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001822989.json
+2026-12-11 21:34:11,471 WARNING SEC TOMYF (1826779): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001826779.json
+2026-12-11 21:34:11,610 WARNING SEC NNFSF (1834267): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001834267.json
+2026-12-11 21:34:11,754 WARNING SEC HNSDF (1856488): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001856488.json
+2026-12-11 21:34:11,846 WARNING SEC CPCPD (1868050): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001868050.json
+2026-12-11 21:34:12,025 WARNING SEC HEMNF (1915760): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001915760.json
+2026-12-11 21:34:12,147 WARNING SEC FKURF (2043424): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002043424.json
+2026-12-11 21:34:12,313 WARNING SEC WIPKF (2074059): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002074059.json
+2026-12-11 21:34:12,447 WARNING SEC JELLF (2089509): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002089509.json
+2026-12-11 21:34:12,604 WARNING SEC VSRPF (2094692): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002094692.json
+2026-12-11 21:34:12,746 WARNING SEC EURBF (2106126): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002106126.json
+2026-12-11 21:34:12,921 WARNING SEC SWCPF (2107960): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002107960.json
+2026-12-11 21:34:13,087 WARNING SEC NOFCF (2108180): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002108180.json
+2026-12-11 21:34:13,288 WARNING SEC EXOSF (2109666): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002109666.json
+2026-12-11 21:34:13,514 WARNING SEC TKMSF (2124215): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002124215.json
+2026-12-11 21:34:13,674 WARNING SEC ELSSF (2127861): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002127861.json
+2026-12-11 21:34:13,887 WARNING SEC OSOPF (2137358): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002137358.json
+2026-12-11 21:34:14,026 WARNING SEC FNLPF (2150886): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002150886.json
+2026-12-11 21:34:14,171 WARNING SEC AREHY (2167500): 404 Client Error: Not Found for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0002167500.json
+SEC: stored 6823 companies
+2026-12-11 21:34:14,486 INFO CVM: parsing DFP 2010
+2026-12-11 21:34:18,583 INFO CVM: parsing DFP 2011
+2026-12-11 21:34:22,800 INFO CVM: parsing DFP 2012
+2026-12-11 21:34:26,891 INFO CVM: parsing DFP 2013
+2026-12-11 21:34:30,988 INFO CVM: parsing DFP 2014
+2026-12-11 21:34:35,116 INFO CVM: parsing DFP 2015
+2026-12-11 21:34:39,150 INFO CVM: parsing DFP 2016
+2026-12-11 21:34:43,142 INFO CVM: parsing DFP 2017
+2026-12-11 21:34:47,143 INFO CVM: parsing DFP 2018
+2026-12-11 21:34:51,137 INFO CVM: parsing DFP 2019
+2026-12-11 21:34:55,477 INFO CVM: parsing DFP 2020
+2026-12-11 21:35:00,290 INFO CVM: parsing DFP 2021
+2026-12-11 21:35:05,417 INFO CVM: parsing DFP 2022
+2026-12-11 21:35:10,474 INFO CVM: parsing DFP 2023
+2026-12-11 21:35:15,565 INFO CVM: parsing DFP 2024
+2026-12-11 21:35:20,607 INFO CVM: parsing DFP 2025
+2026-12-11 21:35:25,365 INFO CVM: parsing DFP 2026
+CVM: stored 322 companies
+2026-12-11 21:38:06,101 INFO prices: full 10-year history for 70 symbols
+2026-12-11 21:38:06,225 ERROR $RADC: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:06,231 ERROR $SLTC: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:06,333 ERROR HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-11 21:38:06,339 ERROR HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-12-11 21:38:06,423 ERROR HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-12-11 21:38:06,424 ERROR $PVIT: No data found, symbol may be delisted
+2026-12-11 21:38:06,426 ERROR HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-12-11 21:38:06,427 ERROR $BBML3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:06,599 ERROR $MRCL: No data found, symbol may be delisted
+2026-12-11 21:38:06,601 ERROR $BAUH3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:06,666 ERROR $CPTKW: No data found, symbol may be delisted
+2026-12-11 21:38:06,706 ERROR $RSUL3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:06,718 ERROR $MDXR: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:06,788 ERROR $RIOS3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:06,882 ERROR $TEGO: No data found, symbol may be delisted
+2026-12-11 21:38:06,887 ERROR $INNC3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:06,939 ERROR $TPTI: No data found, symbol may be delisted
+2026-12-11 21:38:06,962 ERROR $THTG: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:06,994 ERROR $OPSE3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:07,037 ERROR $SUNI: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:07,153 ERROR $YBRA3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:07,155 ERROR $OPGM3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:07,156 ERROR $IVPR3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:07,158 ERROR $SMIO: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:07,256 ERROR $BGFR: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:07,345 ERROR $CATA3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:07,346 ERROR $AEAE: No data found, symbol may be delisted
+2026-12-11 21:38:07,348 ERROR $CRDE3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:07,438 ERROR $CPLX: No data found, symbol may be delisted
+2026-12-11 21:38:07,442 ERROR $DNKC: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:07,446 ERROR $VNYR: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:07,531 ERROR $WDSP: No data found, symbol may be delisted
+2026-12-11 21:38:07,624 ERROR $ODRS: No data found, symbol may be delisted
+2026-12-11 21:38:07,630 ERROR $NEOE3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:07,662 ERROR $KLAS3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:07,780 ERROR $RMGL: No data found, symbol may be delisted
+2026-12-11 21:38:07,799 ERROR $YSGL: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:07,838 ERROR $ESMR: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:07,896 ERROR $CRTE3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:07,915 ERROR $ELVX: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:07,989 ERROR $IGTA3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:07,990 ERROR $APLR: No data found, symbol may be delisted
+2026-12-11 21:38:08,087 ERROR $LGSP: No data found, symbol may be delisted
+2026-12-11 21:38:08,088 ERROR $QUSW3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,174 ERROR $NEMO3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,180 ERROR $CELP3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,265 ERROR $HAMVF: No data found, symbol may be delisted
+2026-12-11 21:38:08,269 ERROR $SALT3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,309 ERROR $DSFT: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:08,363 ERROR $BOBR3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,430 ERROR $MRSA3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,473 ERROR $CTCA3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,510 ERROR $CWLXF: No data found, symbol may be delisted
+2026-12-11 21:38:08,600 ERROR $KNIH: No data found, symbol may be delisted
+2026-12-11 21:38:08,639 ERROR $MGEL3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,649 ERROR $SCVE: No data found, symbol may be delisted
+2026-12-11 21:38:08,711 ERROR $OPTS3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,779 ERROR $BRML3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,839 ERROR $TRXR3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,891 ERROR $MEND3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:08,895 ERROR $NPLY: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:08,953 ERROR $HMOB3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:09,062 ERROR $PTCA3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:09,074 ERROR $PERFF: No data found, symbol may be delisted
+2026-12-11 21:38:09,081 ERROR $GCGJ: No data found, symbol may be delisted
+2026-12-11 21:38:09,260 ERROR $VSPT3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:09,261 ERROR $LLPS: No data found, symbol may be delisted
+2026-12-11 21:38:09,262 ERROR $QVQP3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:09,268 ERROR $PRPT3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:09,436 ERROR $GPOD: No data found, symbol may be delisted
+2026-12-11 21:38:09,437 ERROR $APTI3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:09,440 ERROR $BETP3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:09,456 ERROR $ODER3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:09,621 ERROR $AESO3.SA: No data found, symbol may be delisted
+2026-12-11 21:38:09,622 ERROR 
+70 Failed downloads:
+2026-12-11 21:38:09,622 ERROR ['RADC', 'SLTC', 'MDXR', 'THTG', 'SUNI', 'SMIO', 'BGFR', 'DNKC', 'VNYR', 'YSGL', 'ESMR', 'ELVX', 'DSFT', 'NPLY']: possibly delisted; no price data found  (period=10y)
+2026-12-11 21:38:09,622 ERROR ['PVIT', 'BBML3.SA', 'MRCL', 'BAUH3.SA', 'CPTKW', 'RSUL3.SA', 'RIOS3.SA', 'TEGO', 'INNC3.SA', 'TPTI', 'OPSE3.SA', 'YBRA3.SA', 'OPGM3.SA', 'IVPR3.SA', 'CATA3.SA', 'AEAE', 'CRDE3.SA', 'CPLX', 'WDSP', 'ODRS', 'NEOE3.SA', 'KLAS3.SA', 'RMGL', 'CRTE3.SA', 'IGTA3.SA', 'APLR', 'LGSP', 'QUSW3.SA', 'NEMO3.SA', 'CELP3.SA', 'HAMVF', 'SALT3.SA', 'BOBR3.SA', 'MRSA3.SA', 'CTCA3.SA', 'CWLXF', 'KNIH', 'MGEL3.SA', 'SCVE', 'OPTS3.SA', 'BRML3.SA', 'TRXR3.SA', 'MEND3.SA', 'HMOB3.SA', 'PTCA3.SA', 'PERFF', 'GCGJ', 'VSPT3.SA', 'LLPS', 'QVQP3.SA', 'PRPT3.SA', 'GPOD', 'APTI3.SA', 'BETP3.SA', 'ODER3.SA', 'AESO3.SA']: No data found, symbol may be delisted
+2026-12-11 21:38:09,627 INFO prices: 5457 symbols cached, 70 downloaded in full
+Selic 13.75%
+Prices: updated 5457 companies
+Ranked 2942 companies. Wrote output/ranking_2026-12-11.csv and output/top_2026-12-11.md
+Dashboard data: output/dashboard.json
+Ranked 2942 companies. Wrote output/brazil/ranking_2026-12-11.csv and output/brazil/top_2026-12-11.md
+Ranked 2942 companies. Wrote output/us/ranking_2026-12-11.csv and output/us/top_2026-12-11.md
