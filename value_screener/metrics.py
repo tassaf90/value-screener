@@ -274,8 +274,7 @@ def compute(df: pd.DataFrame, ctx: Context) -> dict:
                     past.append(mcap * c / close_now / r["net_income"])
             if len(past) >= 3:
                 m["pe_vs_history"] = pe_now / float(np.median(past)) - 1
-    if ctx.market == "BR":
-        m["dividend_yield"] = ctx.dividend_yield
+    m["dividend_yield"] = ctx.dividend_yield  # scored in Brazil only, shown for information in the US
 
     # ---- Pabrai
     if _ok(ctx.price) and _ok(ctx.high_52w) and ctx.high_52w > 0:
