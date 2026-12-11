@@ -26,6 +26,7 @@ from value_screener import config, db, scoring  # noqa: E402
 from value_screener.sources.market import market_snapshot, yahoo_symbol, yearly_closes  # noqa: E402
 from rolling import _ok, last_on_or_before, reweight, sqlite3_connect  # noqa: E402
 import us_yield  # noqa: E402
+import horizons  # noqa: E402
 
 YEARS = list(range(2013, 2026))
 OUT = Path("backtest_out/us")
@@ -98,7 +99,7 @@ def main(src_db: str) -> None:
         pit_shares = dict(conn.execute(
             "SELECT company_id, shares_diluted FROM fundamentals f WHERE fiscal_year = "
             "(SELECT MAX(fiscal_year) FROM fundamentals g WHERE g.company_id = f.company_id AND g.shares_diluted > 0)").fetchall())
-        rets, mom, divy = {}, {}, {}
+        rets, mom, divy, fwd = {}, {}, {}, {}
         for cid, tk, shares_now in comps:
             h = px.get(sym[cid])
             if h is None:
@@ -128,6 +129,7 @@ def main(src_db: str) -> None:
             _, a1 = last_on_or_before(h["Adj Close"], end)
             if a0 and a1:
                 rets[cid] = a1 / a0 - 1
+            fwd[cid] = {f"ret{n}y": horizons.forward(h["Adj Close"], start, a0, n, last_on_or_before) for n in horizons.HORIZONS}
         conn.commit()
         ranking = scoring.build_ranking(conn)
         ranking = ranking[ranking["market"] == "US"]
@@ -141,7 +143,7 @@ def main(src_db: str) -> None:
         cols = list(config.THRESHOLDS) + [f"score_{s}" for s in scoring.STAGES] + ["total", "market_cap"]
         for r in elig.to_dict("records"):
             if r["company_id"] in rets:
-                factors.append({"year": year, "ticker": r["ticker"], "ret": rets[r["company_id"]],
+                factors.append({"year": year, "ticker": r["ticker"], "ret": rets[r["company_id"]], **fwd.get(r["company_id"], {}),
                                 "momentum_12m": mom.get(r["company_id"]), "dividend_yield_us": divy.get(r["company_id"]),
                                 "shareholder_yield": shy.get(r["company_id"]), **{k: r.get(k) for k in cols}})
         er = [rets[c] for c in elig["company_id"] if c in rets]
@@ -195,6 +197,9 @@ def main(src_db: str) -> None:
                         "top_minus_bottom_quintile": float(np.mean(spreads)), "ic_by_year": by_year}
     (OUT / "us_factor_ic.json").write_text(json.dumps(dict(sorted(res.items(), key=lambda kv: -kv[1]["ic_mean"])), indent=1))
     print(json.dumps({k: round(v["ic_mean"], 3) for k, v in res.items()}, indent=1))
+    (OUT / "us_horizon_ic.json").write_text(json.dumps(
+        horizons.ic_table(fx, {"year", "ticker"}, 50), indent=1))
+    (OUT / "us_horizon_top.json").write_text(json.dumps(horizons.top_portfolios(fx), indent=1))
     for p in (us_db, OUT / "pit.db"):
         p.unlink(missing_ok=True)
 

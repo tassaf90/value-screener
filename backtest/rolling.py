@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from value_screener import config, db, metrics, scoring  # noqa: E402
 from value_screener.sources.market import market_snapshot, yahoo_symbol, yearly_closes  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import horizons  # noqa: E402
 import growth_stability  # noqa: E402
 
 SELIC_DEC = {2013: 0.10, 2014: 0.1175, 2015: 0.1425, 2016: 0.1375, 2017: 0.07, 2018: 0.065, 2019: 0.045,
@@ -183,7 +184,7 @@ def main(src_db: str) -> None:
         pit_shares = dict(conn.execute(
             "SELECT company_id, shares_diluted FROM fundamentals f WHERE fiscal_year = "
             "(SELECT MAX(fiscal_year) FROM fundamentals g WHERE g.company_id = f.company_id AND g.shares_diluted > 0)").fetchall())
-        rets, mom = {}, {}
+        rets, mom, fwd = {}, {}, {}
         for cid, (mk, ticker, shares_now, h) in hists.items():
             before = h[h.index <= start]
             if before.empty or (start - before.index[-1]).days > 10:
@@ -208,6 +209,7 @@ def main(src_db: str) -> None:
             d1, a1 = last_on_or_before(h["Adj Close"], end)
             if a0 and a1:
                 rets[cid] = a1 / a0 - 1   # a stock that stopped trading keeps its last price
+            fwd[cid] = {f"ret{n}y": horizons.forward(h["Adj Close"], start, a0, n, last_on_or_before) for n in horizons.HORIZONS}
         conn.commit()
         ipca = db.get_macro(conn, f"ipca_{year}") or 0.04
         ranking = scoring.build_ranking(conn)
@@ -225,7 +227,7 @@ def main(src_db: str) -> None:
         cols = list(config.THRESHOLDS) + [f"score_{st}" for st in scoring.STAGES] + ["total", "market_cap"]
         for r in ranking[ranking["eligible"] & (ranking["market"] == "BR")].to_dict("records"):
             if r["company_id"] in rets:
-                FACTORS.append({"year": year, "ticker": r["ticker"], "ret": rets[r["company_id"]],
+                FACTORS.append({"year": year, "ticker": r["ticker"], "ret": rets[r["company_id"]], **fwd.get(r["company_id"], {}),
                                 "momentum_12m": mom.get(r["company_id"]), "ebit_change_1y": chg.get(r["company_id"]),
                                 **{k: r.get(k) for k in cols}})
         per = {"year": year, "start": str(start.date()), "end": str(end.date()), "benchmarks": {}}
@@ -281,6 +283,9 @@ def main(src_db: str) -> None:
         if ics:
             res[col] = {"ic_mean": float(np.mean(ics)), "ic_positive_years": int(sum(i > 0 for i in ics)), "years": len(ics),
                         "top_minus_bottom_quintile": float(np.mean(spreads))}
+    fxh = fx[fx["year"] >= 2015]
+    (OUT / "horizon_ic.json").write_text(json.dumps(horizons.ic_table(fxh, {"year", "ticker"}, 20), indent=1))
+    (OUT / "horizon_top.json").write_text(json.dumps(horizons.top_portfolios(fxh), indent=1))
     (OUT / "factor_ic.json").write_text(json.dumps(dict(sorted(res.items(), key=lambda kv: -kv[1]["ic_mean"])), indent=1))
     print(json.dumps(res, indent=1))
 
