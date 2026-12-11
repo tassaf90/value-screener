@@ -99,7 +99,7 @@ def main(src_db: str) -> None:
         pit_shares = dict(conn.execute(
             "SELECT company_id, shares_diluted FROM fundamentals f WHERE fiscal_year = "
             "(SELECT MAX(fiscal_year) FROM fundamentals g WHERE g.company_id = f.company_id AND g.shares_diluted > 0)").fetchall())
-        rets, mom, divy, fwd = {}, {}, {}, {}
+        rets, mom, divy, fwd, liq = {}, {}, {}, {}, {}
         for cid, tk, shares_now in comps:
             h = px.get(sym[cid])
             if h is None:
@@ -120,6 +120,7 @@ def main(src_db: str) -> None:
                 continue
             db.upsert_market(conn, company_id=cid, as_of=start.date().isoformat(), **snap)
             divy[cid] = snap.get("dividend_yield")
+            liq[cid] = snap.get("avg_daily_value")
             conn.executemany("INSERT OR REPLACE INTO prices_yearly VALUES (?, ?, ?)",
                              [(cid, y, v) for y, v in yearly_closes(before).items()])
             _, a0 = last_on_or_before(h["Adj Close"], start)
@@ -144,7 +145,7 @@ def main(src_db: str) -> None:
         for r in elig.to_dict("records"):
             if r["company_id"] in rets:
                 factors.append({"year": year, "ticker": r["ticker"], "ret": rets[r["company_id"]], **fwd.get(r["company_id"], {}),
-                                "momentum_12m": mom.get(r["company_id"]), "dividend_yield_us": divy.get(r["company_id"]),
+                                "momentum_12m": mom.get(r["company_id"]), "dividend_yield_us": divy.get(r["company_id"]), "avg_daily_value": liq.get(r["company_id"]),
                                 "shareholder_yield": shy.get(r["company_id"]), **{k: r.get(k) for k in cols}})
         er = [rets[c] for c in elig["company_id"] if c in rets]
         per = {"year": year, "eligible": len(elig), "with_return": len(er),

@@ -184,7 +184,7 @@ def main(src_db: str) -> None:
         pit_shares = dict(conn.execute(
             "SELECT company_id, shares_diluted FROM fundamentals f WHERE fiscal_year = "
             "(SELECT MAX(fiscal_year) FROM fundamentals g WHERE g.company_id = f.company_id AND g.shares_diluted > 0)").fetchall())
-        rets, mom, fwd = {}, {}, {}
+        rets, mom, fwd, liq = {}, {}, {}, {}
         for cid, (mk, ticker, shares_now, h) in hists.items():
             before = h[h.index <= start]
             if before.empty or (start - before.index[-1]).days > 10:
@@ -200,6 +200,7 @@ def main(src_db: str) -> None:
             if not snap:
                 continue
             db.upsert_market(conn, company_id=cid, as_of=start.date().isoformat(), **snap)
+            liq[cid] = snap.get("avg_daily_value")
             conn.executemany("INSERT OR REPLACE INTO prices_yearly VALUES (?, ?, ?)",
                              [(cid, y, c) for y, c in yearly_closes(before).items()])
             _, a0 = last_on_or_before(h["Adj Close"], start)
@@ -228,7 +229,7 @@ def main(src_db: str) -> None:
         for r in ranking[ranking["eligible"] & (ranking["market"] == "BR")].to_dict("records"):
             if r["company_id"] in rets:
                 FACTORS.append({"year": year, "ticker": r["ticker"], "ret": rets[r["company_id"]], **fwd.get(r["company_id"], {}),
-                                "momentum_12m": mom.get(r["company_id"]), "ebit_change_1y": chg.get(r["company_id"]),
+                                "momentum_12m": mom.get(r["company_id"]), "ebit_change_1y": chg.get(r["company_id"]), "avg_daily_value": liq.get(r["company_id"]),
                                 **{k: r.get(k) for k in cols}})
         per = {"year": year, "start": str(start.date()), "end": str(end.date()), "benchmarks": {}}
         for name, s in bench.items():
