@@ -356,3 +356,11 @@ def test_info_only_metric_not_scored():
     a = scoring.score_company({**base, "altman_z": 0.5}, "US")
     b = scoring.score_company({**base, "altman_z": 9.0}, "US")
     assert a["total"] == b["total"] and a["score_safety"] == b["score_safety"]
+
+
+def test_dividend_yield_scored_in_brazil_only():
+    from value_screener import scoring
+    m = {"earnings_yield": 0.08, "fcf_yield": 0.05}
+    us = scoring.score_company({**m, "dividend_yield": 0.10}, "US")["score_price"]
+    assert us == scoring.score_company(m, "US")["score_price"]
+    assert scoring.score_company({**m, "dividend_yield": 0.10}, "BR")["score_price"] > us

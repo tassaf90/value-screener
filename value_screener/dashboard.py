@@ -113,7 +113,8 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
     companies = []
     for r in ranking.to_dict("records"):
         mk = r["market"]
-        names = [k for k in config.THRESHOLDS if mk == "BR" or k not in config.BRAZIL_ONLY_METRICS]
+        names = list(config.THRESHOLDS)
+        unscored = config.INFO_ONLY_METRICS | (set() if mk == "BR" else config.BRAZIL_ONLY_METRICS)
         companies.append({
             "id": r["company_id"], "ticker": r["ticker"], "name": r["name"], "market": mk,
             "sector": sectors.get(r["company_id"]) or None, "segment": _clean(r.get("segment")),
@@ -123,7 +124,7 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
             "market_cap": _clean(r.get("market_cap")),
             "scores": {s: _clean(r.get(f"score_{s}")) for s in scoring.STAGES},
             "m": {k: _clean(r.get(k)) for k in names},
-            "pts": {k: None if k in config.INFO_ONLY_METRICS else _clean(scoring.score_metric(k, r.get(k))) for k in names},
+            "pts": {k: None if k in unscored else _clean(scoring.score_metric(k, r.get(k))) for k in names},
             "px": px.get(r["company_id"]),
             "q": qual.get(r["company_id"]),
             "h": _history(scoring.fix_share_units(funds_by[r["company_id"]], mshares.get(r["company_id"]))
@@ -148,7 +149,7 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
         "selic": _clean(db.get_macro(conn, "selic")),
         "weights": config.STAGE_WEIGHTS, "stages": STAGE_NAMES, "top_n": config.TOP_N,
         "metrics": {k: {"label": LABELS[k], "stage": v[0], "zero": v[1], "full": v[2], "fmt": FORMAT[k],
-                        "info": k in config.INFO_ONLY_METRICS}
+                        "info": k in config.INFO_ONLY_METRICS, "br_only": k in config.BRAZIL_ONLY_METRICS}
                     for k, v in config.THRESHOLDS.items()},
         "companies": companies,
     }

@@ -2697,6 +2697,40 @@
     "Weak demand from wood panel and construction markets",
     "Small company with low share liquidity"
    ]
+  },
+  "US:1817358": {
+   "updated": "2026-12-11",
+   "static_updated": "2026-12-11",
+   "overview": "Academy Sports + Outdoors is a sporting goods retailer with about 300 stores, mainly in Texas and the US South and Southeast, selling sports equipment, outdoor and hunting gear, apparel and footwear.",
+   "business_model": "Value-priced big-box retail plus e-commerce; earns a retail margin, with private labels lifting margins.",
+   "competitors": [
+    "Dick's Sporting Goods",
+    "Walmart",
+    "Target",
+    "Amazon",
+    "Bass Pro Shops"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "US only"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Much merchandise sourced from Asia, priced in USD but exposed to tariffs"
+   },
+   "bad_press": [
+    {
+     "date": "2026-04",
+     "headline": "Shares slid as full-year guidance was cautious despite a strong first-quarter outlook",
+     "impact": "shares fell on the day"
+    }
+   ],
+   "risks": [
+    "Weak discretionary spending by lower-income customers",
+    "Tariffs on imported goods",
+    "Competition from Dick's and mass merchants",
+    "New-store openings underperforming"
+   ]
   }
  }
 }
