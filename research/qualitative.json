@@ -1,6 +1,6 @@
 {
  "note": "Qualitative research for information only, not used in scoring. Static fields refreshed yearly; bad press and risks updated weekly with news since 'updated'.",
- "last_run": "2026-12-11",
+ "last_run": "2026-12-14",
  "companies": {
   "US:796343": {
    "updated": "2026-12-03",
@@ -2730,6 +2730,34 @@
     "Tariffs on imported goods",
     "Competition from Dick's and mass merchants",
     "New-store openings underperforming"
+   ]
+  },
+  "BR:24848": {
+   "updated": "2026-12-14",
+   "static_updated": "2026-12-14",
+   "overview": "C&A Modas is a Brazilian fashion retailer with about 330 stores across Brazil, selling women's, men's and children's clothing, plus beauty and electronics, and its own credit card.",
+   "business_model": "Sells mainly own-label clothing through stores and online; also earns from financial services (card and credit partnership with Bradescard).",
+   "competitors": [
+    "Lojas Renner",
+    "Riachuelo (Guararapes)",
+    "Shein",
+    "Marisa",
+    "Pernambucanas"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Sales in Brazil"
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Part of the merchandise and fabrics imported from Asia in USD"
+   },
+   "bad_press": [],
+   "risks": [
+    "Competition from Shein and cross-border e-commerce",
+    "Weak consumer credit and high interest rates",
+    "Inventory build-ups hurting cash generation",
+    "Weather affecting seasonal collections"
    ]
   }
  }
