@@ -82,3 +82,11 @@ BRAZIL_ONLY_METRICS = {"dividend_yield"}
 # - drawdown_52w: a bigger drop from the 52-week high came before worse returns at every horizon in both markets.
 # - revenue_cagr (10-year revenue growth) and peg: about zero at every horizon in both markets.
 INFO_ONLY_METRICS = {"altman_z", "drawdown_52w", "revenue_cagr", "peg"}
+
+# B3 tickers for companies whose CVM filing (FCA) gives no usable trading code (they file their CVM code or zeros).
+# Keyed by CVM code.
+BR_TICKER_OVERRIDES = {
+    "4030": "CSNA3",    # Cia Siderurgica Nacional
+    "25585": "CMIN3",   # CSN Mineracao
+    "22616": "BPAC11",  # Banco BTG Pactual (units)
+}
