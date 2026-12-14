@@ -1,0 +1,124 @@
+register columns: ['CNPJ_CIA', 'DENOM_SOCIAL', 'DENOM_COMERC', 'DT_REG', 'DT_CONST', 'DT_CANCEL', 'MOTIVO_CANCEL', 'SIT', 'DT_INI_SIT', 'CD_CVM', 'SETOR_ATIV', 'TP_MERC', 'CATEG_REG', 'DT_INI_CATEG', 'SIT_EMISSOR', 'DT_INI_SIT_EMISSOR', 'CONTROLE_ACIONARIO', 'TP_ENDER', 'LOGRADOURO', 'COMPL', 'BAIRRO', 'MUN', 'UF', 'PAIS', 'CEP', 'DDD_TEL', 'TEL', 'DDD_FAX', 'FAX', 'EMAIL', 'TP_RESP', 'RESP', 'DT_INI_RESP', 'LOGRADOURO_RESP', 'COMPL_RESP', 'BAIRRO_RESP', 'MUN_RESP', 'UF_RESP', 'PAIS_RESP', 'CEP_RESP', 'DDD_TEL_RESP', 'TEL_RESP', 'DDD_FAX_RESP', 'FAX_RESP', 'EMAIL_RESP', 'CNPJ_AUDITOR', 'AUDITOR']
+
+== CSN 33042730000104: 2 register rows
+                 DENOM_SOCIAL      DT_REG DT_CANCEL    SIT CD_CVM               SETOR_ATIV    CATEG_REG CONTROLE_ACIONARIO
+719  CIA SIDERURGICA NACIONAL  1943-02-26       NaN  ATIVO   4030  Metalurgia e Siderurgia  Categoria A            PRIVADO
+720  CIA SIDERURGICA NACIONAL  1943-02-26       NaN  ATIVO   4030  Metalurgia e Siderurgia  Categoria A            PRIVADO
+
+== CSN Mineracao 08902291000115: 1 register rows
+           DENOM_SOCIAL      DT_REG DT_CANCEL    SIT CD_CVM        SETOR_ATIV    CATEG_REG CONTROLE_ACIONARIO
+982  CSN MINERAÇÃO S.A.  2021-02-12       NaN  ATIVO  25585  Extração Mineral  Categoria A            PRIVADO
+
+== B3 09346601000125: 2 register rows
+                        DENOM_SOCIAL      DT_REG DT_CANCEL    SIT CD_CVM                               SETOR_ATIV    CATEG_REG CONTROLE_ACIONARIO
+214  B3 S.A. - BRASIL, BOLSA, BALCÃO  2008-08-11       NaN  ATIVO  21610  Bolsas de Valores/Mercadorias e Futuros  Categoria A            PRIVADO
+215  B3 S.A. - BRASIL, BOLSA, BALCÃO  2008-08-11       NaN  ATIVO  21610  Bolsas de Valores/Mercadorias e Futuros  Categoria A            PRIVADO
+
+== BTG 30306294000145: 1 register rows
+              DENOM_SOCIAL      DT_REG DT_CANCEL    SIT CD_CVM SETOR_ATIV    CATEG_REG CONTROLE_ACIONARIO
+248  BANCO BTG PACTUAL S/A  2011-11-10       NaN  ATIVO  22616     Bancos  Categoria A            PRIVADO
+
+== Odontoprev 58119199000151: 1 register rows
+       DENOM_SOCIAL      DT_REG DT_CANCEL    SIT CD_CVM        SETOR_ATIV    CATEG_REG CONTROLE_ACIONARIO
+424  BRADSAÚDE S.A.  2006-06-13       NaN  ATIVO  20125  Serviços Médicos  Categoria A            PRIVADO
+
+== C&A 45242914000105: 1 register rows
+       DENOM_SOCIAL      DT_REG DT_CANCEL    SIT CD_CVM          SETOR_ATIV    CATEG_REG CONTROLE_ACIONARIO
+507  C&A MODAS S.A.  2019-10-24       NaN  ATIVO  24848  Têxtil e Vestuário  Categoria A            PRIVADO
+
+== Carrefour 75315333000109: 2 register rows
+      DENOM_SOCIAL      DT_REG   DT_CANCEL        SIT CD_CVM                                     SETOR_ATIV    CATEG_REG CONTROLE_ACIONARIO
+169  ATACADÃO S.A.  2017-07-18  2025-12-22  CANCELADA  24171  Emp. Adm. Part. - Comércio (Atacado e Varejo)  Categoria B        ESTRANGEIRO
+170  ATACADÃO S.A.  2017-07-18  2025-12-22  CANCELADA  24171  Emp. Adm. Part. - Comércio (Atacado e Varejo)  Categoria B        ESTRANGEIRO
+
+== Raizen 33453598000123: 1 register rows
+     DENOM_SOCIAL      DT_REG DT_CANCEL    SIT CD_CVM                   SETOR_ATIV    CATEG_REG CONTROLE_ACIONARIO
+2088  RAÍZEN S.A.  2021-05-28       NaN  ATIVO  25917  Comércio (Atacado e Varejo)  Categoria A            PRIVADO
+
+== Vale (control) 33592510000154: 2 register rows
+     DENOM_SOCIAL      DT_REG DT_CANCEL    SIT CD_CVM        SETOR_ATIV    CATEG_REG CONTROLE_ACIONARIO
+2583    VALE S.A.  1970-01-02       NaN  ATIVO   4170  Extração Mineral  Categoria A            PRIVADO
+2584    VALE S.A.  1970-01-02       NaN  ATIVO   4170  Extração Mineral  Categoria A            PRIVADO
+
+FCA 2026 data/cvm/fca_cia_aberta_2026.zip
+FCA rows 972 companies 634 columns ['CNPJ_Companhia', 'Data_Referencia', 'Versao', 'ID_Documento', 'Nome_Empresarial', 'Valor_Mobiliario', 'Sigla_Classe_Acao_Preferencial', 'Classe_Acao_Preferencial', 'Codigo_Negociacao', 'Composicao_BDR_Unit', 'Mercado', 'Sigla_Entidade_Administradora', 'Entidade_Administradora', 'Data_Inicio_Negociacao', 'Data_Fim_Negociacao', 'Segmento', 'Data_Inicio_Listagem', 'Data_Fim_Listagem']
+  CSN: 2 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao Segmento
+590      2026-01-01  Ações Ordinárias              4030                 NaN   Básico
+591      2026-01-01        Debêntures               NaN                 NaN   Básico
+  CSN Mineracao: 1 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao                           Segmento
+301      2026-01-01  Ações Ordinárias             25585                 NaN  Nível 2 de Governança Corporativa
+  B3: 2 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao      Segmento
+319      2026-01-01  Ações Ordinárias             B3SA3                 NaN  Novo Mercado
+320      2026-01-01        Debêntures               NaN                 NaN        Básico
+  BTG: 1 rows
+    Data_Referencia Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao                           Segmento
+570      2026-01-01            Units            000000                 NaN  Nível 2 de Governança Corporativa
+  Odontoprev: 1 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao      Segmento
+745      2026-01-01  Ações Ordinárias             SAUD3                 NaN  Novo Mercado
+  C&A: 1 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao      Segmento
+687      2026-01-01  Ações Ordinárias             CEAB3          2019-10-28  Novo Mercado
+  Carrefour: 0 rows
+  Raizen: 2 rows
+    Data_Referencia     Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao                           Segmento
+606      2026-01-01           Debêntures               NaN                 NaN                             Básico
+607      2026-01-01  Ações Preferenciais             RAIZ4          2021-09-10  Nível 2 de Governança Corporativa
+  Vale (control): 2 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao      Segmento
+613      2026-01-01  Ações Ordinárias             VALE3                 NaN  Novo Mercado
+614      2026-01-01        Debêntures               NaN                 NaN        Básico
+  parsed tickers: {'CSN': [], 'CSN Mineracao': [], 'B3': [], 'BTG': [], 'Odontoprev': ['SAUD3'], 'C&A': [], 'Carrefour': [], 'Raizen': [], 'Vale (control)': ['VALE3']}
+
+FCA 2025 data/cvm/fca_cia_aberta_2025.zip
+FCA rows 995 companies 657 columns ['CNPJ_Companhia', 'Data_Referencia', 'Versao', 'ID_Documento', 'Nome_Empresarial', 'Valor_Mobiliario', 'Sigla_Classe_Acao_Preferencial', 'Classe_Acao_Preferencial', 'Codigo_Negociacao', 'Composicao_BDR_Unit', 'Mercado', 'Sigla_Entidade_Administradora', 'Entidade_Administradora', 'Data_Inicio_Negociacao', 'Data_Fim_Negociacao', 'Segmento', 'Data_Inicio_Listagem', 'Data_Fim_Listagem']
+  CSN: 2 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao Segmento
+616      2025-01-01  Ações Ordinárias              4030                 NaN   Básico
+617      2025-01-01        Debêntures               NaN                 NaN   Básico
+  CSN Mineracao: 1 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao                           Segmento
+313      2025-01-01  Ações Ordinárias             25585                 NaN  Nível 2 de Governança Corporativa
+  B3: 2 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao      Segmento
+330      2025-01-01  Ações Ordinárias             B3SA3                 NaN  Novo Mercado
+331      2025-01-01        Debêntures               NaN                 NaN        Básico
+  BTG: 1 rows
+    Data_Referencia Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao                           Segmento
+597      2025-01-01            Units            000000                 NaN  Nível 2 de Governança Corporativa
+  Odontoprev: 1 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao      Segmento
+768      2025-01-01  Ações Ordinárias             ODPV3                 NaN  Novo Mercado
+  C&A: 1 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao      Segmento
+715      2025-01-01  Ações Ordinárias             CEAB3          2019-10-28  Novo Mercado
+  Carrefour: 1 rows
+    Data_Referencia Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao Segmento
+877      2025-01-01       Debêntures               NaN          2025-11-28   Básico
+  Raizen: 2 rows
+    Data_Referencia     Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao                           Segmento
+635      2025-01-01           Debêntures               NaN                 NaN                             Básico
+636      2025-01-01  Ações Preferenciais             RAIZ4          2021-09-10  Nível 2 de Governança Corporativa
+  Vale (control): 2 rows
+    Data_Referencia  Valor_Mobiliario Codigo_Negociacao Data_Fim_Negociacao      Segmento
+642      2025-01-01  Ações Ordinárias             VALE3                 NaN  Novo Mercado
+643      2025-01-01        Debêntures               NaN                 NaN        Básico
+  parsed tickers: {'CSN': [], 'CSN Mineracao': [], 'B3': [], 'BTG': [], 'Odontoprev': ['ODPV3'], 'C&A': [], 'Carrefour': [], 'Raizen': [], 'Vale (control)': ['VALE3']}
+
+DFP 2025: 674 companies; {'CSN': [['4030', 2025, 44797946000.0]], 'CSN Mineracao': [['25585', 2025, 18025121000.0]], 'B3': [['21610', 2025, 11121545000.0]], 'BTG': [['22616', 2025, 28145817000.0]], 'Odontoprev': [['20125', 2025, 2420159000.0]], 'C&A': [['24848', 2025, 7982958000.0]], 'Carrefour': [], 'Raizen': [['25917', 2025, 255268454000.0]], 'Vale (control)': [['4170', 2025, 213595000000.0]]}
+
+DFP 2024: 709 companies; {'CSN': [['4030', 2024, 43687460000.0]], 'CSN Mineracao': [['25585', 2024, 16496317000.0]], 'B3': [['21610', 2024, 10572738000.0]], 'BTG': [['22616', 2024, 34660017000.0]], 'Odontoprev': [['20125', 2024, 2281192000.0]], 'C&A': [['24848', 2024, 7636539000.0]], 'Carrefour': [['24171', 2024, 115636000000.0]], 'Raizen': [['25917', 2024, 220454239000.0]], 'Vale (control)': [['4170', 2024, 206005000000.0]]}
+
+parsed register:                 cnpj cd_cvm                                         sector     status      control  active  state_controlled  is_financial
+170   75315333000109  24171  Emp. Adm. Part. - Comércio (Atacado e Varejo)  CANCELADA  ESTRANGEIRO   False             False         False
+215   09346601000125  21610        Bolsas de Valores/Mercadorias e Futuros      ATIVO      PRIVADO    True             False         False
+248   30306294000145  22616                                         Bancos      ATIVO      PRIVADO    True             False          True
+424   58119199000151  20125                               Serviços Médicos      ATIVO      PRIVADO    True             False         False
+507   45242914000105  24848                             Têxtil e Vestuário      ATIVO      PRIVADO    True             False         False
+720   33042730000104   4030                        Metalurgia e Siderurgia      ATIVO      PRIVADO    True             False         False
+982   08902291000115  25585                               Extração Mineral      ATIVO      PRIVADO    True             False         False
+2088  33453598000123  25917                    Comércio (Atacado e Varejo)      ATIVO      PRIVADO    True             False         False
+2584  33592510000154   4170                               Extração Mineral      ATIVO      PRIVADO    True             False         False
