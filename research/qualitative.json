@@ -1,6 +1,6 @@
 {
  "note": "Qualitative research for information only, not used in scoring. Static fields refreshed yearly; bad press and risks updated weekly with news since 'updated'.",
- "last_run": "2026-12-14",
+ "last_run": "2026-12-15",
  "companies": {
   "US:796343": {
    "updated": "2026-12-14",
@@ -2768,6 +2768,34 @@
     "Weak consumer credit and high interest rates",
     "Inventory build-ups hurting cash generation",
     "Weather affecting seasonal collections"
+   ]
+  },
+  "US:1742770": {
+   "updated": "2026-12-15",
+   "static_updated": "2026-12-15",
+   "overview": "Viomi Technology is a Chinese maker of water purifiers and related home water products, listed in the US as ADRs; it has narrowed its business from a wider range of smart home appliances.",
+   "business_model": "Designs and sells water purifiers and filter replacements in China, through online platforms and to other brands as an OEM supplier; filter replacements give recurring sales.",
+   "competitors": [
+    "Midea",
+    "Haier",
+    "Xiaomi",
+    "A.O. Smith",
+    "Angel"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Sales mainly in China, in CNY (reported in RMB)"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Production and staff in China"
+   },
+   "bad_press": [],
+   "risks": [
+    "Price competition in Chinese home appliances",
+    "Dependence on online platforms and a few OEM customers",
+    "Weak Chinese consumer spending",
+    "US-listed Chinese company: delisting and governance risks"
    ]
   }
  }
