@@ -1,6 +1,6 @@
 {
  "note": "Qualitative research for information only, not used in scoring. Static fields refreshed yearly; bad press and risks updated weekly with news since 'updated'.",
- "last_run": "2026-12-21",
+ "last_run": "2026-12-22",
  "companies": {
   "US:796343": {
    "updated": "2026-12-21",
@@ -2836,6 +2836,30 @@
     "Cuts in corporate and US federal IT spending",
     "Pricing pressure on large contracts",
     "Currency swings against the US dollar"
+   ]
+  },
+  "US:1604665": {
+   "updated": "2026-12-22",
+   "static_updated": "2026-12-22",
+   "overview": "Westlake Chemical Partners is a master limited partnership controlled by Westlake Corp. It owns a stake in OpCo, which runs ethylene plants in Lake Charles, Louisiana and Calvert City, Kentucky.",
+   "business_model": "Sells most of its ethylene to Westlake under a long-term contract with a fixed margin per pound, which gives steady cash flow; pays most of it out as quarterly distributions.",
+   "competitors": [
+    "Other US Gulf Coast ethylene producers (Dow, LyondellBasell, ExxonMobil, Chevron Phillips)"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "US sales in US dollars"
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "US plants; ethane feedstock in US dollars"
+   },
+   "bad_press": [],
+   "risks": [
+    "Dependence on Westlake as its main customer and controlling sponsor",
+    "Plant outages and turnarounds cutting volumes",
+    "Ethylene contract renewal on worse terms",
+    "Conflicts of interest typical of sponsor-controlled MLPs"
    ]
   }
  }
