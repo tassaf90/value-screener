@@ -1,0 +1,394 @@
+$AEAE: possibly delisted; no timezone found
+$CWLXF: possibly delisted; no timezone found
+$ODRS: possibly delisted; no timezone found
+$BGFR: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$GPOD: possibly delisted; no timezone found
+$CPLX: possibly delisted; no timezone found
+$GCGJ: possibly delisted; no timezone found
+$WDSP: possibly delisted; no timezone found
+$LLPS: possibly delisted; no timezone found
+$TCRG: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$SCVE: possibly delisted; no timezone found
+$LGSP: possibly delisted; no timezone found
+$NPLY: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$ESMR: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$TEGO: possibly delisted; no timezone found
+$MDXR: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$PVIT: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$KNIH: possibly delisted; no timezone found
+$TPTI: possibly delisted; no timezone found
+$DSFT: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$MRCL: possibly delisted; no timezone found
+$THTG: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$RMGL: possibly delisted; no timezone found
+$HAMVF: possibly delisted; no timezone found
+$RADC: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$DNKC: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$YSGL: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$SMIO: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$VNYR: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$ELVX: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$SLTC: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$APLR: possibly delisted; no timezone found
+$VALWF: possibly delisted; no timezone found
+$BILPF: possibly delisted; no price data found  (1d 2005-01-01 -> 2026-12-23)
+$CPTKW: possibly delisted; no timezone found
+$PERFF: possibly delisted; no timezone found
+$BOBR3.SA: possibly delisted; no timezone found
+$APTI3.SA: possibly delisted; no timezone found
+$RSUL3.SA: possibly delisted; no timezone found
+$VSPT3.SA: possibly delisted; no timezone found
+$NEOE3.SA: possibly delisted; no timezone found
+$BAUH3.SA: possibly delisted; no timezone found
+$QVQP3.SA: possibly delisted; no timezone found
+$BRFS3.SA: possibly delisted; no timezone found
+$OPTS3.SA: possibly delisted; no timezone found
+$OPSE3.SA: possibly delisted; no timezone found
+$YBRA3.SA: possibly delisted; no timezone found
+$BETP3.SA: possibly delisted; no timezone found
+$STPB3.SA: possibly delisted; no timezone found
+$MRSA3.SA: possibly delisted; no timezone found
+$OPGM3.SA: possibly delisted; no timezone found
+$CSRN3.SA: possibly delisted; no timezone found
+$CELP3.SA: possibly delisted; no timezone found
+$PRPT3.SA: possibly delisted; no timezone found
+$IVPR3.SA: possibly delisted; no timezone found
+$CABI3.SA: possibly delisted; no timezone found
+$CRTE3.SA: possibly delisted; no timezone found
+$BRML3.SA: possibly delisted; no timezone found
+$IGTA3.SA: possibly delisted; no timezone found
+$JBSS3.SA: possibly delisted; no timezone found
+$CRDE3.SA: possibly delisted; no timezone found
+$BPHA3.SA: possibly delisted; no timezone found
+$QUSW3.SA: possibly delisted; no timezone found
+$MSRO3.SA: possibly delisted; no timezone found
+$CTCA3.SA: possibly delisted; no timezone found
+$INNC3.SA: possibly delisted; no timezone found
+$ZAMP3.SA: possibly delisted; no timezone found
+$PTCA3.SA: possibly delisted; no timezone found
+$BBML3.SA: possibly delisted; no timezone found
+$AESB3.SA: possibly delisted; no timezone found
+$HMOB3.SA: possibly delisted; no timezone found
+$RIOS3.SA: possibly delisted; no timezone found
+$KLAS3.SA: possibly delisted; no timezone found
+$KRSA3.SA: possibly delisted; no timezone found
+$AESO3.SA: possibly delisted; no timezone found
+$SRNA3.SA: possibly delisted; no timezone found
+$CGEE3.SA: possibly delisted; no timezone found
+$SALT3.SA: possibly delisted; no timezone found
+$CATA3.SA: possibly delisted; no timezone found
+$ODER3.SA: possibly delisted; no timezone found
+$MEND3.SA: possibly delisted; no timezone found
+$TRXR3.SA: possibly delisted; no timezone found
+$MGEL3.SA: possibly delisted; no timezone found
+$NEMO3.SA: possibly delisted; no timezone found
+$PTNT3.SA: possibly delisted; no timezone found
+2013 {'benchmarks': {'Ibovespa': -0.029122255227444827, 'S&P 500 (SPY)': 0.1346380132659395}, 'baseline_all_top10': 0.15086016753778617, 'baseline_BR_top10': None, 'growth_stability_all_top10': 0.22789599219889506, 'growth_stability_BR_top10': None}
+2014 {'benchmarks': {'Ibovespa': -0.13312136300917876, 'S&P 500 (SPY)': 0.01234296168710336}, 'baseline_all_top10': 0.11556278652507261, 'baseline_BR_top10': None, 'growth_stability_all_top10': 0.2642055569850637, 'growth_stability_BR_top10': None}
+2015 {'benchmarks': {'Ibovespa': 0.38931949250288356, 'S&P 500 (SPY)': 0.11997917770693167}, 'baseline_all_top10': 0.14786481948470104, 'baseline_BR_top10': 0.17810727483292257, 'growth_stability_all_top10': 0.1995876137398657, 'growth_stability_BR_top10': 0.16764975947402952}
+2016 {'benchmarks': {'Ibovespa': 0.2685672538894517, 'S&P 500 (SPY)': 0.21705394281512147}, 'baseline_all_top10': 0.07549785758552051, 'baseline_BR_top10': 0.2984546526646297, 'growth_stability_all_top10': 0.1483102375424573, 'growth_stability_BR_top10': 0.35838373781796784}
+2017 {'benchmarks': {'Ibovespa': 0.15032328996623123, 'S&P 500 (SPY)': -0.045690018221768436}, 'baseline_all_top10': -0.10337594415782307, 'baseline_BR_top10': 0.02966824529009051, 'growth_stability_all_top10': -0.10337594415782307, 'growth_stability_BR_top10': 0.036602341609666675}
+2018 {'benchmarks': {'Ibovespa': 0.3194670429073696, 'S&P 500 (SPY)': 0.31223919421824564}, 'baseline_all_top10': 0.3506205408897078, 'baseline_BR_top10': 0.7863498524385942, 'growth_stability_all_top10': 0.18610799671210115, 'growth_stability_BR_top10': 0.7863498524385943}
+2019 {'benchmarks': {'Ibovespa': 0.0288192887447829, 'S&P 500 (SPY)': 0.18331567899122825}, 'baseline_all_top10': 0.06421863410193461, 'baseline_BR_top10': -0.20957528863316616, 'growth_stability_all_top10': 0.06421863410193461, 'growth_stability_BR_top10': -0.20957528863316616}
+2020 {'benchmarks': {'Ibovespa': -0.12140210886292391, 'S&P 500 (SPY)': 0.2872875877436656}, 'baseline_all_top10': 0.374304464056558, 'baseline_BR_top10': 0.10775239402718258, 'growth_stability_all_top10': 0.3963993332775372, 'growth_stability_BR_top10': -0.02446775920477795}
+2021 {'benchmarks': {'Ibovespa': 0.04969376657571889, 'S&P 500 (SPY)': -0.18175342887619206}, 'baseline_all_top10': 0.02370073416624815, 'baseline_BR_top10': 0.010974293781140908, 'growth_stability_all_top10': -0.017568719037373635, 'growth_stability_BR_top10': 0.009469849852455558}
+2022 {'benchmarks': {'Ibovespa': 0.21951995346765907, 'S&P 500 (SPY)': 0.2617578981932309}, 'baseline_all_top10': 0.31782209307841114, 'baseline_BR_top10': 0.2919247898320091, 'growth_stability_all_top10': 0.24660921893724788, 'growth_stability_BR_top10': 0.29915235640163534}
+2023 {'benchmarks': {'Ibovespa': -0.10360323434064911, 'S&P 500 (SPY)': 0.24886438716554604}, 'baseline_all_top10': 0.07069920979493291, 'baseline_BR_top10': -0.13990820094530262, 'growth_stability_all_top10': 0.0889294204741387, 'growth_stability_BR_top10': -0.11166024866346289}
+2024 {'benchmarks': {'Ibovespa': 0.33954922973321255, 'S&P 500 (SPY)': 0.17719071684449594}, 'baseline_all_top10': 0.028097634344775645, 'baseline_BR_top10': 0.48628539491264455, 'growth_stability_all_top10': -0.00993206586718266, 'growth_stability_BR_top10': 0.4789838955199385}
+2025 {'benchmarks': {'Ibovespa': 0.036384406516679624, 'S&P 500 (SPY)': 0.08045810474280368}, 'baseline_all_top10': 0.03158900373168966, 'baseline_BR_top10': -0.04509021979381067, 'growth_stability_all_top10': 0.07694304667867588, 'growth_stability_BR_top10': -0.05206265671028456}
+{
+ "baseline_all_top5": {
+  "cumulative": 3.494766477918585,
+  "cagr": 0.12275505772385231,
+  "years_beating_ibov": 6
+ },
+ "baseline_all_top10": {
+  "cumulative": 3.3004387908549973,
+  "cagr": 0.11893864347294292,
+  "years_beating_ibov": 7
+ },
+ "baseline_all_top20": {
+  "cumulative": 3.674117753481177,
+  "cagr": 0.12614454016088983,
+  "years_beating_ibov": 7
+ },
+ "baseline_BR_top5": {
+  "cumulative": 1.6948237664622838,
+  "cagr": 0.07936508306053236,
+  "years_beating_ibov": 7
+ },
+ "baseline_BR_top10": {
+  "cumulative": 2.9279447639538225,
+  "cagr": 0.11115570741829828,
+  "years_beating_ibov": 7
+ },
+ "baseline_BR_top20": {
+  "cumulative": 3.0081252253548723,
+  "cagr": 0.11288688301254557,
+  "years_beating_ibov": 9
+ },
+ "growth_stability_all_top5": {
+  "cumulative": 2.5352644566424476,
+  "cagr": 0.1021756507812619,
+  "years_beating_ibov": 5
+ },
+ "growth_stability_all_top10": {
+  "cumulative": 3.8054667676264318,
+  "cagr": 0.12855152536760284,
+  "years_beating_ibov": 7
+ },
+ "growth_stability_all_top20": {
+  "cumulative": 3.1974035945425925,
+  "cagr": 0.1168500730775508,
+  "years_beating_ibov": 7
+ },
+ "growth_stability_BR_top5": {
+  "cumulative": 2.5837332920604674,
+  "cagr": 0.10333250687285167,
+  "years_beating_ibov": 7
+ },
+ "growth_stability_BR_top10": {
+  "cumulative": 2.6990612254318336,
+  "cagr": 0.10602813156403323,
+  "years_beating_ibov": 7
+ },
+ "growth_stability_BR_top20": {
+  "cumulative": 3.2203910382595033,
+  "cagr": 0.11732010780530078,
+  "years_beating_ibov": 9
+ },
+ "Ibovespa": {
+  "cumulative": 2.2420338497679926,
+  "cagr": 0.09484778904765356,
+  "years_beating_ibov": 0
+ },
+ "S&P 500 (SPY)": {
+  "cumulative": 3.897942849160631,
+  "cagr": 0.13020999978201986,
+  "years_beating_ibov": 7
+ }
+}
+{
+ "ret1y": {
+  "ic_mean": 1.0,
+  "ic_positive_years": 10,
+  "years": 10,
+  "top_minus_bottom_quintile": 1.361945989974578
+ },
+ "ret3y": {
+  "ic_mean": 0.6218556304796867,
+  "ic_positive_years": 8,
+  "years": 8,
+  "top_minus_bottom_quintile": 0.9094894971163839
+ },
+ "ret5y": {
+  "ic_mean": 0.40698982094160735,
+  "ic_positive_years": 6,
+  "years": 6,
+  "top_minus_bottom_quintile": 0.65153788176105
+ },
+ "ret10y": {
+  "ic_mean": 0.3952394945636204,
+  "ic_positive_years": 1,
+  "years": 1,
+  "top_minus_bottom_quintile": 0.9371610928052648
+ },
+ "momentum_12m": {
+  "ic_mean": 0.09588421826071009,
+  "ic_positive_years": 10,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.08993304004225654
+ },
+ "ebit_change_1y": {
+  "ic_mean": 0.054789185502351075,
+  "ic_positive_years": 6,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.054659740931689994
+ },
+ "avg_daily_value": {
+  "ic_mean": 0.05438511663290204,
+  "ic_positive_years": 8,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.004097285547997719
+ },
+ "roic_avg": {
+  "ic_mean": 0.07014661472715056,
+  "ic_positive_years": 8,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.11252177008535895
+ },
+ "roic_hit_rate": {
+  "ic_mean": 0.053227454824478354,
+  "ic_positive_years": 8,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.061304861133438
+ },
+ "roe_avg": {
+  "ic_mean": 0.10600047603925102,
+  "ic_positive_years": 10,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.21523847712934233
+ },
+ "gross_margin_std": {
+  "ic_mean": -0.05648672558168289,
+  "ic_positive_years": 4,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.02100812646378616
+ },
+ "fcf_positive_rate": {
+  "ic_mean": 0.07731951443754631,
+  "ic_positive_years": 7,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.06938082928165758
+ },
+ "fcf_conversion": {
+  "ic_mean": 0.06427853204089604,
+  "ic_positive_years": 7,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.01524413121110862
+ },
+ "revenue_cagr": {
+  "ic_mean": 0.012589495444362296,
+  "ic_positive_years": 6,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.02352607886889424
+ },
+ "eps_cagr": {
+  "ic_mean": -0.34135338345864646,
+  "ic_positive_years": 0,
+  "years": 1,
+  "top_minus_bottom_quintile": -0.3149756963929908
+ },
+ "net_debt_ebitda": {
+  "ic_mean": -0.08963783602900212,
+  "ic_positive_years": 2,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.03459636087854718
+ },
+ "debt_payback_years": {
+  "ic_mean": -0.06798114523145375,
+  "ic_positive_years": 4,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.045126796452001475
+ },
+ "interest_coverage": {
+  "ic_mean": 0.13501733590822518,
+  "ic_positive_years": 9,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.13361174649991714
+ },
+ "piotroski": {
+  "ic_mean": 0.12899577104586976,
+  "ic_positive_years": 9,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.07591210345146863
+ },
+ "altman_z": {
+  "ic_mean": 0.016234150505848154,
+  "ic_positive_years": 6,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.09431969238401167
+ },
+ "share_change": {
+  "ic_mean": -0.07680586795336361,
+  "ic_positive_years": 1,
+  "years": 3,
+  "top_minus_bottom_quintile": -0.06387542768661358
+ },
+ "capex_to_ocf": {
+  "ic_mean": -0.04877489316685673,
+  "ic_positive_years": 5,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.02666646513235633
+ },
+ "earnings_yield": {
+  "ic_mean": 0.190510160201299,
+  "ic_positive_years": 11,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.23149713274683173
+ },
+ "fcf_yield": {
+  "ic_mean": 0.13922910497777083,
+  "ic_positive_years": 8,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.06872626597488272
+ },
+ "fcfe_yield": {
+  "ic_mean": 0.1369135963493705,
+  "ic_positive_years": 8,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.1382462240493335
+ },
+ "dcf_discount": {
+  "ic_mean": 0.08168856458152302,
+  "ic_positive_years": 7,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.1061010531839393
+ },
+ "pe_vs_history": {
+  "ic_mean": 0.03115142668119603,
+  "ic_positive_years": 6,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.0013774154150802257
+ },
+ "pe": {
+  "ic_mean": -0.1582059768836469,
+  "ic_positive_years": 0,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.2096691798379772
+ },
+ "peg": {
+  "ic_mean": 0.04970923242303225,
+  "ic_positive_years": 7,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.006202222273143389
+ },
+ "dividend_yield": {
+  "ic_mean": 0.1914897401936117,
+  "ic_positive_years": 11,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.13921416378636475
+ },
+ "drawdown_52w": {
+  "ic_mean": -0.17516874599701296,
+  "ic_positive_years": 1,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.13010904947317284
+ },
+ "score_quality": {
+  "ic_mean": 0.0942695393406729,
+  "ic_positive_years": 8,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.0722389369085147
+ },
+ "score_price": {
+  "ic_mean": 0.225360281060519,
+  "ic_positive_years": 11,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.26586668085832027
+ },
+ "score_safety": {
+  "ic_mean": 0.1198234466883117,
+  "ic_positive_years": 9,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.06180734691128778
+ },
+ "score_capital": {
+  "ic_mean": 0.0422193843014628,
+  "ic_positive_years": 6,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.06055220456136526
+ },
+ "total": {
+  "ic_mean": 0.1699843960883972,
+  "ic_positive_years": 10,
+  "years": 11,
+  "top_minus_bottom_quintile": 0.10256729924014377
+ },
+ "market_cap": {
+  "ic_mean": 0.02809400072274505,
+  "ic_positive_years": 7,
+  "years": 11,
+  "top_minus_bottom_quintile": -0.09950353936303463
+ }
+}
