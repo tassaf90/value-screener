@@ -364,3 +364,25 @@ def test_dividend_yield_scored_in_brazil_only():
     us = scoring.score_company({**m, "dividend_yield": 0.10}, "US")["score_price"]
     assert us == scoring.score_company(m, "US")["score_price"]
     assert scoring.score_company({**m, "dividend_yield": 0.10}, "BR")["score_price"] > us
+
+
+def test_parse_tickers_handles_cvm_quirks(tmp_path):
+    import zipfile
+    from value_screener.sources import cvm
+    rows = [
+        ("09346601000125", "B3SA3", "", "Novo Mercado"),         # digit inside the code
+        ("45242914000105", "CEAB3", "2019-10-28", "Novo Mercado"),  # stale end date, still trades
+        ("33042730000104", "4030", "", "Basico"),                # CVM code instead of a ticker
+        ("30306294000145", "000000", "", "Nivel 2"),             # zeros
+        ("11111111000111", "ABCD4", "", ""),
+        ("11111111000111", "ABCD3", "2020-01-01", ""),           # ended class loses to an active one
+    ]
+    csv = "CNPJ_Companhia;Codigo_Negociacao;Data_Fim_Negociacao;Segmento\n" + "\n".join(";".join(r) for r in rows)
+    z = tmp_path / "fca.zip"
+    with zipfile.ZipFile(z, "w") as zf:
+        zf.writestr("fca_cia_aberta_valor_mobiliario_2026.csv", csv.encode("latin-1"))
+    t = dict(zip(cvm.parse_tickers(z)["cnpj"], cvm.parse_tickers(z)["ticker"]))
+    assert t["09346601000125"] == "B3SA3" and t["45242914000105"] == "CEAB3" and t["11111111000111"] == "ABCD4"
+    assert "33042730000104" not in t and "30306294000145" not in t
+    from value_screener import config
+    assert config.BR_TICKER_OVERRIDES["4030"] == "CSNA3"

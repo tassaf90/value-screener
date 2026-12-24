@@ -294,15 +294,18 @@ def parse_tickers(fca_zip: Path) -> pd.DataFrame:
         return pd.DataFrame(columns=["cnpj", "ticker", "segment"])
     cnpj, code = _col(vm, "CNPJ_Companhia", "CNPJ_CIA"), _col(vm, "Codigo_Negociacao")
     seg, end = _col(vm, "Segmento"), _col(vm, "Data_Fim_Negociacao")
-    df = pd.DataFrame({"cnpj": vm[cnpj].map(_cnpj), "ticker": vm[code].fillna("").str.strip().str.upper(),
+    df = pd.DataFrame({"cnpj": vm[cnpj].map(_cnpj), "ticker": vm[code].fillna("").astype(str).str.strip().str.upper(),
                        "segment": vm[seg].fillna("") if seg else ""})
-    if end:
-        df = df[vm[end].isna() | (vm[end].fillna("") == "")]
-    df = df[df["ticker"].str.match(r"^[A-Z]{4}\d{1,2}$")]
+    # The end-of-trading date is unreliable in the FCA (C&A and Raizen show dates from years ago although they
+    # still trade), so it only breaks ties: delisted companies drop out through the register and missing prices.
+    df["ended"] = vm[end].notna() & (vm[end].fillna("").astype(str) != "") if end else False
+    # B3 codes: 4 characters starting with a letter (B3SA3 has a digit), then the class number.
+    # Some filers put their CVM code or zeros here (CSN, BTG); those rows are dropped and the overrides apply.
+    df = df[df["ticker"].str.match(r"^[A-Z][A-Z0-9]{3}\d{1,2}$")]
     # Prefer ON (…3), then PN (…4), then units (…11).
     rank = {"3": 0, "4": 1, "11": 2}
     df["rank"] = df["ticker"].str.extract(r"(\d+)$")[0].map(rank).fillna(9)
-    return df.sort_values("rank").drop_duplicates("cnpj")[["cnpj", "ticker", "segment"]]
+    return df.sort_values(["ended", "rank"]).drop_duplicates("cnpj")[["cnpj", "ticker", "segment"]]
 
 
 # ---------------------------------------------------------------- ingestion
@@ -321,12 +324,14 @@ def ingest(conn, client: CvmClient, first_year: int = FIRST_YEAR, last_year: int
     allyears = pd.concat(years, ignore_index=True)
 
     register = parse_register(client.register())
-    tickers = pd.DataFrame(columns=["cnpj", "ticker", "segment"])
-    for year in range(last_year, last_year - 3, -1):
+    # Latest FCA first; older years fill in companies whose latest filing has no usable ticker.
+    found = []
+    for year in range(last_year, last_year - 4, -1):
         fca = client.fca_zip(year)
         if fca is not None:
-            tickers = parse_tickers(fca)
-            break
+            found.append(parse_tickers(fca))
+    tickers = (pd.concat(found, ignore_index=True).drop_duplicates("cnpj") if found
+               else pd.DataFrame(columns=["cnpj", "ticker", "segment"]))
 
     reg = register.set_index("cd_cvm")
     tick = tickers.set_index("cnpj")
@@ -336,7 +341,7 @@ def ingest(conn, client: CvmClient, first_year: int = FIRST_YEAR, last_year: int
         if info is not None and not info["active"]:
             continue
         cnpj = df["cnpj"].iloc[-1]
-        ticker = tick.loc[cnpj, "ticker"] if cnpj in tick.index else None
+        ticker = config.BR_TICKER_OVERRIDES.get(cd_cvm) or (tick.loc[cnpj, "ticker"] if cnpj in tick.index else None)
         if not ticker:
             continue  # not listed on B3 (debt-only issuers, delisted)
         cid = f"BR:{cd_cvm}"
@@ -345,7 +350,7 @@ def ingest(conn, client: CvmClient, first_year: int = FIRST_YEAR, last_year: int
             sector=None if info is None else info["sector"],
             is_financial=int(bool(info is not None and info["is_financial"])),
             state_controlled=int(bool(info is not None and info["state_controlled"])),
-            listing_segment=tick.loc[cnpj, "segment"] or None,
+            listing_segment=(tick.loc[cnpj, "segment"] or None) if cnpj in tick.index else None,
         )
         yearly = df.sort_values("period_end").drop_duplicates("fiscal_year", keep="last")
         db.replace_fundamentals(conn, cid, yearly)
