@@ -7,7 +7,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-HORIZONS = (1, 3, 5)
+HORIZONS = (1, 3, 5, 10)
 
 
 def forward(adj: pd.Series, start: pd.Timestamp, a0: float | None, years: int, last_on_or_before) -> float | None:
