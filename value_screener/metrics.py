@@ -253,6 +253,10 @@ def compute(df: pd.DataFrame, ctx: Context) -> dict:
         m["intrinsic_value"] = equity_value
         if base is not None:
             m["dcf_discount"] = (1 - mcap / equity_value) if equity_value and equity_value > 0 else -1.0
+        # Price-to-book, shown for information only. Negative or zero book equity gets 99 ("n/m").
+        eq = last.get("equity")
+        if _ok(eq):
+            m["pb"] = mcap / eq if eq > 0 else 99.0
         # P/E now vs its own history. Past market caps are rebuilt from split-adjusted
         # year-end closes, so buybacks and issuance are ignored (good enough for a screen).
         ni = last.get("net_income")

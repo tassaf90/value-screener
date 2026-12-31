@@ -358,6 +358,15 @@ def test_info_only_metric_not_scored():
     assert a["total"] == b["total"] and a["score_safety"] == b["score_safety"]
 
 
+def test_price_to_book_info_only():
+    from value_screener import scoring
+    m = {"earnings_yield": 0.08, "fcf_yield": 0.05}
+    for mk in ("US", "BR"):
+        base = scoring.score_company(m, mk)
+        assert scoring.score_company({**m, "pb": 0.5}, mk) == scoring.score_company({**m, "pb": 9.0}, mk)
+        assert scoring.score_company({**m, "pb": 0.5}, mk)["total"] == base["total"]
+
+
 def test_dividend_yield_scored_in_brazil_only():
     from value_screener import scoring
     m = {"earnings_yield": 0.08, "fcf_yield": 0.05}

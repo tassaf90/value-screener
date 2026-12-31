@@ -16,6 +16,7 @@ Every company gets a 0 to 100 score in four stages, then a weighted total:
 
 Shown for information only, not scored, because they did not predict 1-, 3- or 5-year returns in the backtests:
 Altman Z, 10-year revenue growth, PEG and the drop from the 52-week high (the former Pabrai stage, removed in December 2026).
+Price-to-book is also shown in the Price section for information only (negative book equity shows as n/m).
 
 There is no market cap filter. Only a small liquidity floor removes stocks you cannot buy.
 Banks, insurers and REITs are flagged and left out of the ranking for now.

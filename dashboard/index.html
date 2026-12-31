@@ -113,7 +113,7 @@ const pct = v => isNum(v) ? (Math.abs(v) >= 10 ? '>999%' : (v * 100).toFixed(Mat
 const fmt = (k, v) => {
   if (!isNum(v)) return '';
   const f = D.metrics[k]?.fmt;
-  if (v >= 99 && (k === 'pe' || k === 'peg' || k === 'net_debt_ebitda' || k === 'debt_payback_years')) return 'n/m';
+  if (v >= 99 && (k === 'pe' || k === 'peg' || k === 'pb' || k === 'net_debt_ebitda' || k === 'debt_payback_years')) return 'n/m';
   if (f === 'pct') return pct(v);
   if (f === 'x') return v.toFixed(1) + '×';
   if (f === 'yr') return v.toFixed(1);

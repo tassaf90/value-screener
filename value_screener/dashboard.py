@@ -18,13 +18,13 @@ LABELS = {
     "interest_coverage": "Interest coverage", "piotroski": "Piotroski F-score", "altman_z": "Altman Z-score",
     "share_change": "Share count change / yr", "capex_to_ocf": "Capex / operating cash flow",
     "earnings_yield": "EBIT / EV", "fcf_yield": "FCF / EV", "fcfe_yield": "FCFE yield", "dcf_discount": "Discount to DCF value",
-    "pe_vs_history": "P/E vs own history", "pe": "P/E", "peg": "PEG", "dividend_yield": "Dividend yield",
+    "pe_vs_history": "P/E vs own history", "pe": "P/E", "peg": "PEG", "dividend_yield": "Dividend yield", "pb": "Price / book",
     "drawdown_52w": "Off 52-week high",
 }
 # how to print each metric: pct, x (multiple), n (plain number), yr
 FORMAT = {k: "pct" for k in LABELS}
 FORMAT.update({"net_debt_ebitda": "x", "interest_coverage": "x", "piotroski": "n", "altman_z": "n",
-               "debt_payback_years": "yr", "pe": "n", "peg": "n"})
+               "debt_payback_years": "yr", "pe": "n", "peg": "n", "pb": "n"})
 STAGE_NAMES = {"quality": "Business quality", "price": "Price", "safety": "Financial safety",
                "capital": "Capital allocation"}
 

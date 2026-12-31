@@ -71,6 +71,7 @@ THRESHOLDS: dict[str, tuple[str, float, float]] = {
     "pe": ("price", 25.0, 10.0),            # price / last year's earnings
     "peg": ("price", 2.0, 0.8),             # P/E / EPS growth in % (real growth in Brazil)
     "dividend_yield": ("price", 0.02, 0.08),  # Brazil only
+    "pb": ("price", 3.0, 1.0),              # price / book equity; shown for information only
     # Shown for information only (see INFO_ONLY_METRICS)
     "drawdown_52w": ("price", 0.10, 0.40),
 }
@@ -81,7 +82,8 @@ BRAZIL_ONLY_METRICS = {"dividend_yield"}
 # - altman_z: no link to returns (negative over 5 years) and it penalises capital-heavy firms whatever their debt.
 # - drawdown_52w: a bigger drop from the 52-week high came before worse returns at every horizon in both markets.
 # - revenue_cagr (10-year revenue growth) and peg: about zero at every horizon in both markets.
-INFO_ONLY_METRICS = {"altman_z", "drawdown_52w", "revenue_cagr", "peg"}
+# - pb (price-to-book): kept out of the score by choice (Dec 2026 backtest: helped Brazil's top picks, hurt the US).
+INFO_ONLY_METRICS = {"altman_z", "drawdown_52w", "revenue_cagr", "peg", "pb"}
 
 # B3 tickers for companies whose CVM filing (FCA) gives no usable trading code (they file their CVM code or zeros).
 # Keyed by CVM code.
