@@ -1,6 +1,6 @@
 {
  "note": "Qualitative research for information only, not used in scoring. Static fields refreshed yearly; bad press and risks updated weekly with news since 'updated'.",
- "last_run": "2026-12-29",
+ "last_run": "2026-12-31",
  "companies": {
   "US:796343": {
    "updated": "2026-12-28",
@@ -2884,6 +2884,135 @@
    },
    "bad_press": [],
    "risks": "Legacy card and SIM volumes are shrinking as payments and phones go digital (eSIM, tokenised cards); net income fell 22% over the first nine months of 2026. Government ID contracts depend on state renewals and public tenders. Digital new business is growing (R$84m in 3Q26) but is still small relative to the legacy base."
+  },
+  "US:1324404": {
+   "updated": "2026-12-31",
+   "static_updated": "2026-12-31",
+   "overview": "CF Industries is one of the world's largest producers of nitrogen fertilizer (ammonia, urea, UAN) and is building low-carbon ammonia capacity, with plants mainly in the US, Canada and the UK.",
+   "business_model": "Converts cheap North American natural gas into nitrogen products sold to farmers, distributors and industrial users; profits swing with the gap between global nitrogen prices and US gas costs.",
+   "competitors": [
+    "Nutrien",
+    "Yara",
+    "Koch Fertilizer",
+    "OCI",
+    "Middle East and Russian exporters"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Mostly US sales priced in dollars; some UK and Canadian sales."
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Natural gas and plants mainly in North America, costs in dollars."
+   },
+   "bad_press": [
+    {
+     "date": "2026-04",
+     "headline": "Shares fall about 6% on 8 Apr as the US-Iran ceasefire eases Gulf supply fears, then about 10% on 17 Apr when Iran says Hormuz will reopen",
+     "impact": "Removes the war-driven spike in nitrogen prices that had lifted margins."
+    }
+   ],
+   "risks": "Earnings are highly cyclical: nitrogen prices fell back after the 2026 Gulf disruption, and the last twelve months include unusually strong prices. US natural gas price spikes, weak farm demand or new global capacity would squeeze margins. Large spending on low-carbon ammonia projects depends on US tax credits."
+  },
+  "US:1060822": {
+   "updated": "2026-12-31",
+   "static_updated": "2026-12-31",
+   "overview": "Carter's is the largest US maker of baby and young children's clothing (Carter's, OshKosh B'gosh, Little Planet), sold through its own stores, online and wholesale to retailers such as Target, Walmart and Amazon.",
+   "business_model": "Designs apparel made by contract factories in Asia; sells about half through its own retail and e-commerce and the rest wholesale and internationally (Canada, Mexico).",
+   "competitors": [
+    "Target and Walmart private labels",
+    "Old Navy / Gap Kids",
+    "The Children's Place",
+    "H&M",
+    "Amazon"
+   ],
+   "fx_revenue": {
+    "exposed": "Yes",
+    "which": "Canada and Mexico businesses earn in local currency."
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Products sourced from Asia (Vietnam, Cambodia, Bangladesh); costs in dollars but hit by US tariffs."
+   },
+   "bad_press": [
+    {
+     "date": "2025-10",
+     "headline": "Shares fall about 14.5% after Q3 results: tariff costs nearly halve adjusted operating income and 2025 guidance stays suspended",
+     "impact": "Tariffs on Asian-sourced apparel compress margins."
+    }
+   ],
+   "risks": "US tariffs on Asian imports are the main threat to margins. US births are declining and sales volumes have fallen for several years. Dependence on big wholesale customers (Target, Walmart, Amazon) limits pricing power. A new CEO took over in 2025 and is closing stores."
+  },
+  "US:885245": {
+   "updated": "2026-12-31",
+   "static_updated": "2026-12-31",
+   "overview": "Buckle is a US specialty retailer of casual clothing, denim, footwear and accessories for young men and women, with about 440 stores in 42 states.",
+   "business_model": "Sells branded and private-label apparel (BKE) through mall and outlet stores plus online; no debt and pays most of its earnings as regular and special dividends.",
+   "competitors": [
+    "American Eagle",
+    "Abercrombie & Fitch",
+    "Levi's own stores",
+    "Zumiez",
+    "Online fast fashion (Shein)"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "All sales in the US."
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Much of its merchandise is made abroad; dollar-priced but exposed to tariffs."
+   },
+   "bad_press": [],
+   "risks": "Depends on mall traffic and teen and young-adult fashion trends, which can turn quickly. Tariffs on imported clothing could squeeze margins. Comparable sales were roughly flat to slightly up in 2025-2026, so growth is limited; the high payout leaves little buffer if sales fall."
+  },
+  "BR:21610": {
+   "updated": "2026-12-31",
+   "static_updated": "2026-12-31",
+   "overview": "B3 is Brazil's only stock exchange and main market infrastructure: trading, clearing and depository for equities, derivatives, fixed income and OTC contracts, plus data and technology services.",
+   "business_model": "Earns fees on trading and post-trade volumes, depository and listing, plus recurring data, analytics and technology revenue; a near-monopoly with EBITDA margins around 68%.",
+   "competitors": [
+    "Potential new exchanges (ATG / Mubadala project, CSD BR)",
+    "Foreign exchanges for dual-listed stocks",
+    "OTC and bank platforms"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Revenue almost entirely in reais; trading volumes depend on foreign investor flows."
+   },
+   "fx_cost": {
+    "exposed": "No",
+    "which": "Costs mostly in reais; some technology contracts in dollars."
+   },
+   "bad_press": [],
+   "risks": "Revenue moves with equity trading volumes, which fall when interest rates are high and markets are stressed (as after the October 2026 election sell-off). A competing exchange could cut fees. Regulatory changes to fee structures are a further risk."
+  },
+  "BR:24295": {
+   "updated": "2026-12-31",
+   "static_updated": "2026-12-31",
+   "overview": "Vibra Energia (formerly BR Distribuidora) is Brazil's largest fuel distributor, supplying a network of about 8,000 Petrobras-branded service stations and large B2B clients (airlines, industry, mining), and is expanding into renewable power through Comerc.",
+   "business_model": "Buys fuel from refiners and importers and earns a margin per cubic metre on distribution and logistics; also sells lubricants (Lubrax) and runs a growing renewable-energy business.",
+   "competitors": [
+    "Raízen (Shell)",
+    "Ipiranga (Ultrapar)",
+    "Smaller regional and import-based distributors"
+   ],
+   "fx_revenue": {
+    "exposed": "No",
+    "which": "Sales in reais."
+   },
+   "fx_cost": {
+    "exposed": "Yes",
+    "which": "Imported fuel is priced in dollars; inventory gains and losses swing with oil prices and the real."
+   },
+   "bad_press": [
+    {
+     "date": "2026-03",
+     "headline": "Shares fall about 6% on 12 Mar after the government zeroes federal diesel taxes and creates a sector subsidy as Brent tops US$100",
+     "impact": "Raised concerns about margins and competition in fuel distribution."
+    }
+   ],
+   "risks": "Thin per-litre margins are exposed to government fuel-price interventions, tax changes and illegal competition (tax evasion, adulterated fuel). Oil price swings cause inventory losses. Spending on renewables (Comerc) raised debt, although leverage fell during 2026."
   }
  }
 }
