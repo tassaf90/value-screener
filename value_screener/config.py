@@ -94,5 +94,5 @@ BR_TICKER_OVERRIDES = {
 }
 
 # Use last-twelve-months income/cash flow and the latest quarterly balance sheet for current-level metrics.
-# Off until the comparison with full-year figures has been reviewed (see `compare-ltm`).
-USE_LTM = False
+# Turned on 2026-12-31 after reviewing the comparison (`compare-ltm` still compares both).
+USE_LTM = True

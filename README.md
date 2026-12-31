@@ -16,6 +16,9 @@ Every company gets a 0 to 100 score in four stages, then a weighted total:
 
 Shown for information only, not scored, because they did not predict 1-, 3- or 5-year returns in the backtests:
 Altman Z, 10-year revenue growth, PEG and the drop from the 52-week high (the former Pabrai stage, removed in December 2026).
+Current-level metrics (EBIT/EV, P/E, P/B, net debt/EBITDA, interest coverage, DCF net debt) use the last twelve months
+of income and cash flow (annual + year to date - prior year to date, from 10-Q / ITR filings) and the latest quarterly
+balance sheet. Averages, growth rates, FCF yields and Piotroski use full fiscal years. Each company page shows both dates.
 Price-to-book is also shown in the Price section for information only (negative book equity shows as n/m).
 
 There is no market cap filter. Only a small liquidity floor removes stocks you cannot buy.
@@ -73,7 +76,7 @@ value_screener/
   config.py        thresholds, weights, rates
   db.py            SQLite schema (data/screener.db)
   sources/sec.py   EDGAR companyfacts -> yearly rows
-  sources/cvm.py   CVM DFP zips, register and FCA tickers -> yearly rows
+  sources/cvm.py   CVM DFP zips, register and FCA tickers -> yearly rows; ITR zips -> last twelve months
   sources/market.py  Yahoo prices, BCB Selic and IPCA
   metrics.py       all metrics
   scoring.py       0-100 scores, weights, ranking
