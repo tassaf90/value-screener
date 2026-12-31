@@ -1,0 +1,2566 @@
+{
+ "US": {
+  "companies": 5774,
+  "with_newer_quarter": 4690,
+  "ltm_end_dates": {
+   "2026-09-30": 3783,
+   "2026-10-31": 169,
+   "2026-06-30": 103,
+   "2026-08-31": 78,
+   "2026-09-26": 60,
+   "2026-03-31": 55
+  },
+  "ranked_full_year": 2781,
+  "ranked_ltm": 2782,
+  "top20_kept": 16,
+  "entered_top20": [
+   "IT",
+   "CF",
+   "CRI",
+   "BKE"
+  ],
+  "left_top20": [
+   "VC",
+   "KFY",
+   "INVA",
+   "CRTO"
+  ],
+  "median_abs_rank_move": 39.0,
+  "median_abs_score_change": 0.72,
+  "rank_correlation": 0.969,
+  "biggest_risers": [
+   {
+    "ticker": "MGTX",
+    "rank_full_year": 2705,
+    "rank_ltm": 1510,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "ALEC",
+    "rank_full_year": 2613,
+    "rank_ltm": 1424,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "GPRE",
+    "rank_full_year": 2385,
+    "rank_ltm": 1323,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "AGEN",
+    "rank_full_year": 2527,
+    "rank_ltm": 1499,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "ECHO",
+    "rank_full_year": 2590,
+    "rank_ltm": 1578,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "SNAL",
+    "rank_full_year": 1568,
+    "rank_ltm": 582,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "ATNI",
+    "rank_full_year": 2073,
+    "rank_ltm": 1159,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "ALB",
+    "rank_full_year": 2425,
+    "rank_ltm": 1550,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "AD",
+    "rank_full_year": 1039,
+    "rank_ltm": 173,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "TDS",
+    "rank_full_year": 1325,
+    "rank_ltm": 460,
+    "ltm_end": "2026-09-30"
+   }
+  ],
+  "biggest_fallers": [
+   {
+    "ticker": "NVAX",
+    "rank_full_year": 1455,
+    "rank_ltm": 2683,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "GOAI",
+    "rank_full_year": 1446,
+    "rank_ltm": 2578,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "HNRG",
+    "rank_full_year": 1273,
+    "rank_ltm": 2381,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "VITL",
+    "rank_full_year": 683,
+    "rank_ltm": 1727,
+    "ltm_end": "2026-09-27"
+   },
+   {
+    "ticker": "EBS",
+    "rank_full_year": 1359,
+    "rank_ltm": 2394,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "BCRX",
+    "rank_full_year": 1151,
+    "rank_ltm": 2175,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "ATRA",
+    "rank_full_year": 1184,
+    "rank_ltm": 2163,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "SAR",
+    "rank_full_year": 1685,
+    "rank_ltm": 2664,
+    "ltm_end": "2026-08-31"
+   },
+   {
+    "ticker": "CTGO",
+    "rank_full_year": 1582,
+    "rank_ltm": 2488,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "WNC",
+    "rank_full_year": 227,
+    "rank_ltm": 1082,
+    "ltm_end": "2026-09-30"
+   }
+  ],
+  "top": [
+   {
+    "ticker": "ADBE",
+    "name": "ADOBE INC.",
+    "rank_full_year": 1,
+    "rank_ltm": 1,
+    "score_full_year": 98.6,
+    "score_ltm": 98.6,
+    "ltm_end": "2026-08-28",
+    "annual_end": "2025-11-28",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1098,
+      "ltm": 0.1151
+     },
+     "pe": {
+      "full_year": 11.015,
+      "ltm": 10.7821
+     },
+     "pb": {
+      "full_year": 6.757,
+      "ltm": 6.676
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0818,
+      "ltm": 0.1997
+     },
+     "interest_coverage": {
+      "full_year": 33.1027,
+      "ltm": 35.6577
+     },
+     "debt_payback_years": {
+      "full_year": 0.7553,
+      "ltm": 0.7739
+     },
+     "dcf_discount": {
+      "full_year": 0.4251,
+      "ltm": 0.4199
+     },
+     "pe_vs_history": {
+      "full_year": -0.7023,
+      "ltm": -0.7086
+     },
+     "peg": {
+      "full_year": 0.4878,
+      "ltm": 0.4775
+     }
+    }
+   },
+   {
+    "ticker": "VIPS",
+    "name": "Vipshop Holdings Ltd",
+    "rank_full_year": 4,
+    "rank_ltm": 2,
+    "score_full_year": 96.5,
+    "score_ltm": 96.5,
+    "ltm_end": NaN,
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.397,
+      "ltm": 0.397
+     },
+     "pe": {
+      "full_year": 5.1971,
+      "ltm": 5.1971
+     },
+     "pb": {
+      "full_year": 0.9179,
+      "ltm": 0.9179
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 90.3632,
+      "ltm": 90.3632
+     },
+     "debt_payback_years": {
+      "full_year": 0.7408,
+      "ltm": 0.7408
+     },
+     "dcf_discount": {
+      "full_year": 0.7343,
+      "ltm": 0.7343
+     },
+     "pe_vs_history": {
+      "full_year": -0.3635,
+      "ltm": -0.3635
+     },
+     "peg": {
+      "full_year": 0.27,
+      "ltm": 0.27
+     }
+    }
+   },
+   {
+    "ticker": "PYPL",
+    "name": "PayPal Holdings, Inc.",
+    "rank_full_year": 3,
+    "rank_ltm": 3,
+    "score_full_year": 97.2,
+    "score_ltm": 96.3,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1218,
+      "ltm": 0.1058
+     },
+     "pe": {
+      "full_year": 8.8637,
+      "ltm": 9.8126
+     },
+     "pb": {
+      "full_year": 2.2899,
+      "ltm": 2.3807
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.4852,
+      "ltm": 1.2838
+     },
+     "interest_coverage": {
+      "full_year": 13.7528,
+      "ltm": 11.9918
+     },
+     "debt_payback_years": {
+      "full_year": 2.077,
+      "ltm": 2.8795
+     },
+     "dcf_discount": {
+      "full_year": 0.486,
+      "ltm": 0.4538
+     },
+     "pe_vs_history": {
+      "full_year": -0.739,
+      "ltm": -0.711
+     },
+     "peg": {
+      "full_year": 0.5119,
+      "ltm": 0.5667
+     }
+    }
+   },
+   {
+    "ticker": "SGU",
+    "name": "STAR GROUP, L.P.",
+    "rank_full_year": 7,
+    "rank_ltm": 4,
+    "score_full_year": 94.4,
+    "score_ltm": 95.6,
+    "ltm_end": "2026-06-30",
+    "annual_end": "2025-09-30",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1974,
+      "ltm": 0.2427
+     },
+     "pe": {
+      "full_year": 5.6679,
+      "ltm": 4.7655
+     },
+     "pb": {
+      "full_year": null,
+      "ltm": null
+     },
+     "net_debt_ebitda": {
+      "full_year": 1.0831,
+      "ltm": 0.8455
+     },
+     "interest_coverage": {
+      "full_year": 5.9499,
+      "ltm": 7.6046
+     },
+     "debt_payback_years": {
+      "full_year": 2.0825,
+      "ltm": 1.9104
+     },
+     "dcf_discount": {
+      "full_year": 0.5454,
+      "ltm": 0.5541
+     },
+     "pe_vs_history": {
+      "full_year": -0.4726,
+      "ltm": -0.5565
+     },
+     "peg": {
+      "full_year": 1.0661,
+      "ltm": 0.8964
+     }
+    }
+   },
+   {
+    "ticker": "LULU",
+    "name": "lululemon athletica inc.",
+    "rank_full_year": 5,
+    "rank_ltm": 5,
+    "score_full_year": 95.4,
+    "score_ltm": 95.4,
+    "ltm_end": "2026-11-01",
+    "annual_end": "2026-02-01",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.2095,
+      "ltm": 0.1924
+     },
+     "pe": {
+      "full_year": 6.6875,
+      "ltm": 8.1075
+     },
+     "pb": {
+      "full_year": 2.1284,
+      "ltm": 2.2396
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 2150.4037,
+      "ltm": 1759.7977
+     },
+     "debt_payback_years": {
+      "full_year": 1.3002,
+      "ltm": 0.0
+     },
+     "dcf_discount": {
+      "full_year": 0.4532,
+      "ltm": 0.4839
+     },
+     "pe_vs_history": {
+      "full_year": -0.8682,
+      "ltm": -0.8402
+     },
+     "peg": {
+      "full_year": 0.2472,
+      "ltm": 0.2997
+     }
+    }
+   },
+   {
+    "ticker": "LFVN",
+    "name": "Lifevantage Corp",
+    "rank_full_year": 2,
+    "rank_ltm": 6,
+    "score_full_year": 97.8,
+    "score_ltm": 94.5,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2026-06-30",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1624,
+      "ltm": 0.0954
+     },
+     "pe": {
+      "full_year": 8.4015,
+      "ltm": 15.6605
+     },
+     "pb": {
+      "full_year": 1.2686,
+      "ltm": 1.2813
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 554.5455,
+      "ltm": 369.6
+     },
+     "debt_payback_years": {
+      "full_year": 1.0912,
+      "ltm": 1.0912
+     },
+     "dcf_discount": {
+      "full_year": 0.536,
+      "ltm": 0.5299
+     },
+     "pe_vs_history": {
+      "full_year": -0.6847,
+      "ltm": -0.4123
+     },
+     "peg": {
+      "full_year": 0.8055,
+      "ltm": 1.5015
+     }
+    }
+   },
+   {
+    "ticker": "YETI",
+    "name": "YETI Holdings, Inc.",
+    "rank_full_year": 10,
+    "rank_ltm": 7,
+    "score_full_year": 93.5,
+    "score_ltm": 94.3,
+    "ltm_end": "2026-10-03",
+    "annual_end": "2026-01-03",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.0982,
+      "ltm": 0.1061
+     },
+     "pe": {
+      "full_year": 13.835,
+      "ltm": 12.4512
+     },
+     "pb": {
+      "full_year": 3.5187,
+      "ltm": 3.5546
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 44.9783,
+      "ltm": 51.06
+     },
+     "debt_payback_years": {
+      "full_year": 0.3321,
+      "ltm": 0.3143
+     },
+     "dcf_discount": {
+      "full_year": 0.4131,
+      "ltm": 0.396
+     },
+     "pe_vs_history": {
+      "full_year": -0.5029,
+      "ltm": -0.5526
+     },
+     "peg": {
+      "full_year": 0.6797,
+      "ltm": 0.6117
+     }
+    }
+   },
+   {
+    "ticker": "EGAN",
+    "name": "EGAIN Corp",
+    "rank_full_year": 6,
+    "rank_ltm": 8,
+    "score_full_year": 95.2,
+    "score_ltm": 94.1,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2026-06-30",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1742,
+      "ltm": 0.1429
+     },
+     "pe": {
+      "full_year": 13.0997,
+      "ltm": 15.285
+     },
+     "pb": {
+      "full_year": 1.3807,
+      "ltm": 1.4042
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": null,
+      "ltm": null
+     },
+     "debt_payback_years": {
+      "full_year": 0.2223,
+      "ltm": 0.2223
+     },
+     "dcf_discount": {
+      "full_year": 0.5049,
+      "ltm": 0.5006
+     },
+     "pe_vs_history": {
+      "full_year": -0.6619,
+      "ltm": -0.6055
+     },
+     "peg": {
+      "full_year": null,
+      "ltm": null
+     }
+    }
+   },
+   {
+    "ticker": "IT",
+    "name": "GARTNER INC",
+    "rank_full_year": 21,
+    "rank_ltm": 9,
+    "score_full_year": 89.9,
+    "score_ltm": 93.9,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.0821,
+      "ltm": 0.1041
+     },
+     "pe": {
+      "full_year": 15.3752,
+      "ltm": 11.7505
+     },
+     "pb": {
+      "full_year": 35.0478,
+      "ltm": 99.0
+     },
+     "net_debt_ebitda": {
+      "full_year": 1.0461,
+      "ltm": 0.9152
+     },
+     "interest_coverage": {
+      "full_year": 8.1875,
+      "ltm": 8.6903
+     },
+     "debt_payback_years": {
+      "full_year": 2.2933,
+      "ltm": 2.2895
+     },
+     "dcf_discount": {
+      "full_year": 0.4687,
+      "ltm": 0.4665
+     },
+     "pe_vs_history": {
+      "full_year": -0.5332,
+      "ltm": -0.6432
+     },
+     "peg": {
+      "full_year": 0.4416,
+      "ltm": 0.3375
+     }
+    }
+   },
+   {
+    "ticker": "INMD",
+    "name": "InMode Ltd.",
+    "rank_full_year": 9,
+    "rank_ltm": 10,
+    "score_full_year": 93.9,
+    "score_ltm": 93.9,
+    "ltm_end": NaN,
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.2127,
+      "ltm": 0.2127
+     },
+     "pe": {
+      "full_year": 7.4145,
+      "ltm": 7.4145
+     },
+     "pb": {
+      "full_year": 1.0183,
+      "ltm": 1.0183
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": null,
+      "ltm": null
+     },
+     "debt_payback_years": {
+      "full_year": 0.0629,
+      "ltm": 0.0629
+     },
+     "dcf_discount": {
+      "full_year": 0.7623,
+      "ltm": 0.7623
+     },
+     "pe_vs_history": {
+      "full_year": -0.5205,
+      "ltm": -0.5205
+     },
+     "peg": {
+      "full_year": 0.3269,
+      "ltm": 0.3269
+     }
+    }
+   },
+   {
+    "ticker": "CF",
+    "name": "CF Industries Holdings, Inc.",
+    "rank_full_year": 25,
+    "rank_ltm": 11,
+    "score_full_year": 89.1,
+    "score_ltm": 92.8,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1327,
+      "ltm": 0.2002
+     },
+     "pe": {
+      "full_year": 8.9536,
+      "ltm": 6.2885
+     },
+     "pb": {
+      "full_year": 3.3275,
+      "ltm": 2.809
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.3856,
+      "ltm": 0.0944
+     },
+     "interest_coverage": {
+      "full_year": 14.8387,
+      "ltm": 11.0805
+     },
+     "debt_payback_years": {
+      "full_year": 1.6592,
+      "ltm": 1.6602
+     },
+     "dcf_discount": {
+      "full_year": 0.5935,
+      "ltm": 0.6019
+     },
+     "pe_vs_history": {
+      "full_year": -0.0703,
+      "ltm": -0.347
+     },
+     "peg": {
+      "full_year": 0.1457,
+      "ltm": 0.1023
+     }
+    }
+   },
+   {
+    "ticker": "HESM",
+    "name": "Hess Midstream LP",
+    "rank_full_year": 13,
+    "rank_ltm": 12,
+    "score_full_year": 91.8,
+    "score_ltm": 92.6,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.129,
+      "ltm": 0.1315
+     },
+     "pe": {
+      "full_year": 11.4676,
+      "ltm": 10.743
+     },
+     "pb": {
+      "full_year": null,
+      "ltm": null
+     },
+     "net_debt_ebitda": {
+      "full_year": 3.0847,
+      "ltm": 2.9312
+     },
+     "interest_coverage": {
+      "full_year": null,
+      "ltm": null
+     },
+     "debt_payback_years": {
+      "full_year": 5.643,
+      "ltm": 5.3842
+     },
+     "dcf_discount": {
+      "full_year": 0.4766,
+      "ltm": 0.488
+     },
+     "pe_vs_history": {
+      "full_year": -0.7373,
+      "ltm": -0.7539
+     },
+     "peg": {
+      "full_year": 0.4351,
+      "ltm": 0.4076
+     }
+    }
+   },
+   {
+    "ticker": "CRI",
+    "name": "CARTERS INC",
+    "rank_full_year": 61,
+    "rank_ltm": 13,
+    "score_full_year": 82.5,
+    "score_ltm": 92.1,
+    "ltm_end": "2026-10-03",
+    "annual_end": "2026-01-03",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1071,
+      "ltm": 0.2248
+     },
+     "pe": {
+      "full_year": 13.6823,
+      "ltm": 5.7058
+     },
+     "pb": {
+      "full_year": 1.3578,
+      "ltm": 1.1914
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.4498,
+      "ltm": 0.3262
+     },
+     "interest_coverage": {
+      "full_year": 4.2052,
+      "ltm": 6.672
+     },
+     "debt_payback_years": {
+      "full_year": 2.2101,
+      "ltm": 2.1837
+     },
+     "dcf_discount": {
+      "full_year": 0.5911,
+      "ltm": 0.5872
+     },
+     "pe_vs_history": {
+      "full_year": 0.1346,
+      "ltm": -0.5269
+     },
+     "peg": {
+      "full_year": 99.0,
+      "ltm": 99.0
+     }
+    }
+   },
+   {
+    "ticker": "CTSH",
+    "name": "COGNIZANT TECHNOLOGY SOLUTIONS CORP",
+    "rank_full_year": 16,
+    "rank_ltm": 14,
+    "score_full_year": 90.9,
+    "score_ltm": 92.0,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1306,
+      "ltm": 0.126
+     },
+     "pe": {
+      "full_year": 12.2322,
+      "ltm": 10.6016
+     },
+     "pb": {
+      "full_year": 1.8167,
+      "ltm": 1.8524
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0092
+     },
+     "interest_coverage": {
+      "full_year": 91.5946,
+      "ltm": 73.234
+     },
+     "debt_payback_years": {
+      "full_year": 0.2685,
+      "ltm": 0.7235
+     },
+     "dcf_discount": {
+      "full_year": 0.2472,
+      "ltm": 0.2178
+     },
+     "pe_vs_history": {
+      "full_year": -0.2298,
+      "ltm": -0.3325
+     },
+     "peg": {
+      "full_year": 1.6278,
+      "ltm": 1.4108
+     }
+    }
+   },
+   {
+    "ticker": "DOX",
+    "name": "AMDOCS LTD",
+    "rank_full_year": 11,
+    "rank_ltm": 15,
+    "score_full_year": 92.0,
+    "score_ltm": 92.0,
+    "ltm_end": NaN,
+    "annual_end": "2026-09-30",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1231,
+      "ltm": 0.1231
+     },
+     "pe": {
+      "full_year": 9.6466,
+      "ltm": 9.6466
+     },
+     "pb": {
+      "full_year": 1.4576,
+      "ltm": 1.4576
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.9213,
+      "ltm": 0.9213
+     },
+     "interest_coverage": {
+      "full_year": 12.8491,
+      "ltm": 12.8491
+     },
+     "debt_payback_years": {
+      "full_year": 1.5556,
+      "ltm": 1.5556
+     },
+     "dcf_discount": {
+      "full_year": 0.3458,
+      "ltm": 0.3458
+     },
+     "pe_vs_history": {
+      "full_year": -0.3739,
+      "ltm": -0.3739
+     },
+     "peg": {
+      "full_year": 1.2754,
+      "ltm": 1.2754
+     }
+    }
+   },
+   {
+    "ticker": "GNTX",
+    "name": "GENTEX CORP",
+    "rank_full_year": 19,
+    "rank_ltm": 16,
+    "score_full_year": 90.5,
+    "score_ltm": 91.5,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1215,
+      "ltm": 0.128
+     },
+     "pe": {
+      "full_year": 10.5053,
+      "ltm": 10.1921
+     },
+     "pb": {
+      "full_year": 1.6251,
+      "ltm": 1.6276
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": null,
+      "ltm": 100.0
+     },
+     "debt_payback_years": {
+      "full_year": 0.0098,
+      "ltm": 0.0
+     },
+     "dcf_discount": {
+      "full_year": 0.2322,
+      "ltm": 0.2315
+     },
+     "pe_vs_history": {
+      "full_year": -0.2797,
+      "ltm": -0.3011
+     },
+     "peg": {
+      "full_year": 2.7751,
+      "ltm": 2.6924
+     }
+    }
+   },
+   {
+    "ticker": "CRUS",
+    "name": "CIRRUS LOGIC, INC.",
+    "rank_full_year": 14,
+    "rank_ltm": 17,
+    "score_full_year": 91.5,
+    "score_ltm": 91.1,
+    "ltm_end": "2026-09-26",
+    "annual_end": "2026-03-28",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1002,
+      "ltm": 0.0984
+     },
+     "pe": {
+      "full_year": 12.6927,
+      "ltm": 12.7142
+     },
+     "pb": {
+      "full_year": 2.4718,
+      "ltm": 2.3994
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 512.6726,
+      "ltm": 452.3392
+     },
+     "debt_payback_years": {
+      "full_year": 0.2787,
+      "ltm": 0.2787
+     },
+     "dcf_discount": {
+      "full_year": 0.1086,
+      "ltm": 0.0963
+     },
+     "pe_vs_history": {
+      "full_year": -0.2981,
+      "ltm": -0.2969
+     },
+     "peg": {
+      "full_year": 1.2476,
+      "ltm": 1.2497
+     }
+    }
+   },
+   {
+    "ticker": "ODD",
+    "name": "Oddity Tech Ltd",
+    "rank_full_year": 20,
+    "rank_ltm": 18,
+    "score_full_year": 90.3,
+    "score_ltm": 90.3,
+    "ltm_end": NaN,
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1637,
+      "ltm": 0.1637
+     },
+     "pe": {
+      "full_year": 4.6939,
+      "ltm": 4.6939
+     },
+     "pb": {
+      "full_year": 1.311,
+      "ltm": 1.311
+     },
+     "net_debt_ebitda": {
+      "full_year": 1.5884,
+      "ltm": 1.5884
+     },
+     "interest_coverage": {
+      "full_year": null,
+      "ltm": null
+     },
+     "debt_payback_years": {
+      "full_year": 6.0084,
+      "ltm": 6.0084
+     },
+     "dcf_discount": {
+      "full_year": 0.4915,
+      "ltm": 0.4915
+     },
+     "pe_vs_history": {
+      "full_year": null,
+      "ltm": null
+     },
+     "peg": {
+      "full_year": 0.0755,
+      "ltm": 0.0755
+     }
+    }
+   },
+   {
+    "ticker": "ASO",
+    "name": "Academy Sports & Outdoors, Inc.",
+    "rank_full_year": 15,
+    "rank_ltm": 19,
+    "score_full_year": 91.0,
+    "score_ltm": 90.3,
+    "ltm_end": "2026-10-31",
+    "annual_end": "2026-01-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1419,
+      "ltm": 0.1558
+     },
+     "pe": {
+      "full_year": 9.1651,
+      "ltm": 8.6637
+     },
+     "pb": {
+      "full_year": 1.5903,
+      "ltm": 1.5812
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.2448,
+      "ltm": 0.4231
+     },
+     "interest_coverage": {
+      "full_year": 14.598,
+      "ltm": 18.4861
+     },
+     "debt_payback_years": {
+      "full_year": 1.6585,
+      "ltm": 1.7072
+     },
+     "dcf_discount": {
+      "full_year": 0.3821,
+      "ltm": 0.3657
+     },
+     "pe_vs_history": {
+      "full_year": 0.3119,
+      "ltm": 0.2401
+     },
+     "peg": {
+      "full_year": 0.2644,
+      "ltm": 0.25
+     }
+    }
+   },
+   {
+    "ticker": "BKE",
+    "name": "BUCKLE INC",
+    "rank_full_year": 26,
+    "rank_ltm": 20,
+    "score_full_year": 88.8,
+    "score_ltm": 89.6,
+    "ltm_end": "2026-10-31",
+    "annual_end": "2026-01-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1229,
+      "ltm": 0.1312
+     },
+     "pe": {
+      "full_year": 9.5021,
+      "ltm": 9.052
+     },
+     "pb": {
+      "full_year": 4.6934,
+      "ltm": 3.8137
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.4684,
+      "ltm": 0.3467
+     },
+     "interest_coverage": {
+      "full_year": null,
+      "ltm": null
+     },
+     "debt_payback_years": {
+      "full_year": 1.8486,
+      "ltm": 1.8486
+     },
+     "dcf_discount": {
+      "full_year": 0.3803,
+      "ltm": 0.3859
+     },
+     "pe_vs_history": {
+      "full_year": -0.2392,
+      "ltm": -0.2752
+     },
+     "peg": {
+      "full_year": 0.9983,
+      "ltm": 0.951
+     }
+    }
+   },
+   {
+    "ticker": "VC",
+    "name": "VISTEON CORP",
+    "rank_full_year": 8,
+    "rank_ltm": 44,
+    "score_full_year": 94.0,
+    "score_ltm": 85.3,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.2217,
+      "ltm": 0.1104
+     },
+     "pe": {
+      "full_year": 10.2163,
+      "ltm": 99.0
+     },
+     "pb": {
+      "full_year": 1.3096,
+      "ltm": 1.4533
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 27.0,
+      "ltm": 17.4167
+     },
+     "debt_payback_years": {
+      "full_year": 0.8179,
+      "ltm": 0.8261
+     },
+     "dcf_discount": {
+      "full_year": 0.4968,
+      "ltm": 0.4554
+     },
+     "pe_vs_history": {
+      "full_year": -0.5318,
+      "ltm": null
+     },
+     "peg": {
+      "full_year": 0.9031,
+      "ltm": null
+     }
+    }
+   },
+   {
+    "ticker": "KFY",
+    "name": "KORN FERRY",
+    "rank_full_year": 12,
+    "rank_ltm": 46,
+    "score_full_year": 91.9,
+    "score_ltm": 84.4,
+    "ltm_end": "2026-10-31",
+    "annual_end": "2026-04-30",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1237,
+      "ltm": 0.0869
+     },
+     "pe": {
+      "full_year": 13.4346,
+      "ltm": 14.6664
+     },
+     "pb": {
+      "full_year": 1.8895,
+      "ltm": 1.6449
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 1.0159
+     },
+     "interest_coverage": {
+      "full_year": 15.1271,
+      "ltm": 14.7222
+     },
+     "debt_payback_years": {
+      "full_year": 1.3985,
+      "ltm": 3.6455
+     },
+     "dcf_discount": {
+      "full_year": 0.4059,
+      "ltm": 0.2702
+     },
+     "pe_vs_history": {
+      "full_year": -0.3829,
+      "ltm": -0.3263
+     },
+     "peg": {
+      "full_year": 1.0725,
+      "ltm": 1.1708
+     }
+    }
+   },
+   {
+    "ticker": "INVA",
+    "name": "Innoviva, Inc.",
+    "rank_full_year": 17,
+    "rank_ltm": 42,
+    "score_full_year": 90.6,
+    "score_ltm": 85.6,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1633,
+      "ltm": 0.1749
+     },
+     "pe": {
+      "full_year": 4.7682,
+      "ltm": 6.6841
+     },
+     "pb": {
+      "full_year": 1.1024,
+      "ltm": 1.1367
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 9.8063,
+      "ltm": 8.6414
+     },
+     "debt_payback_years": {
+      "full_year": 1.4918,
+      "ltm": 1.4918
+     },
+     "dcf_discount": {
+      "full_year": 0.6874,
+      "ltm": 0.6897
+     },
+     "pe_vs_history": {
+      "full_year": -0.0952,
+      "ltm": 0.2684
+     },
+     "peg": {
+      "full_year": 0.474,
+      "ltm": 0.6644
+     }
+    }
+   },
+   {
+    "ticker": "CRTO",
+    "name": "Criteo S.A.",
+    "rank_full_year": 18,
+    "rank_ltm": 89,
+    "score_full_year": 90.5,
+    "score_ltm": 79.7,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1837,
+      "ltm": 0.1015
+     },
+     "pe": {
+      "full_year": 9.0429,
+      "ltm": 17.0653
+     },
+     "pb": {
+      "full_year": 1.1378,
+      "ltm": 1.1429
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 82.3913,
+      "ltm": 40.365
+     },
+     "debt_payback_years": {
+      "full_year": 0.8357,
+      "ltm": 0.8357
+     },
+     "dcf_discount": {
+      "full_year": 0.4266,
+      "ltm": 0.4092
+     },
+     "pe_vs_history": {
+      "full_year": -0.3644,
+      "ltm": 0.1995
+     },
+     "peg": {
+      "full_year": 1.2442,
+      "ltm": 2.3481
+     }
+    }
+   }
+  ]
+ },
+ "BR": {
+  "companies": 343,
+  "with_newer_quarter": 330,
+  "ltm_end_dates": {
+   "2026-09-30": 320,
+   "2026-03-31": 5,
+   "2026-06-30": 4,
+   "2025-09-30": 1
+  },
+  "ranked_full_year": 154,
+  "ranked_ltm": 156,
+  "top20_kept": 17,
+  "entered_top20": [
+   "PLPL3",
+   "B3SA3",
+   "VBBR3"
+  ],
+  "left_top20": [
+   "BRAP3",
+   "VITT3",
+   "VLID3"
+  ],
+  "median_abs_rank_move": 4.5,
+  "median_abs_score_change": 1.5,
+  "rank_correlation": 0.962,
+  "biggest_risers": [
+   {
+    "ticker": "PRIO3",
+    "rank_full_year": 104,
+    "rank_ltm": 58,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "USIM3",
+    "rank_full_year": 82,
+    "rank_ltm": 41,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "VBBR3",
+    "rank_full_year": 59,
+    "rank_ltm": 20,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "LWSA3",
+    "rank_full_year": 76,
+    "rank_ltm": 37,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "ASAI3",
+    "rank_full_year": 73,
+    "rank_ltm": 40,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "PRNR3",
+    "rank_full_year": 137,
+    "rank_ltm": 111,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "CBAV3",
+    "rank_full_year": 144,
+    "rank_ltm": 118,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "UGPA3",
+    "rank_full_year": 54,
+    "rank_ltm": 33,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "GGBR3",
+    "rank_full_year": 85,
+    "rank_ltm": 65,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "AZUL3",
+    "rank_full_year": 118,
+    "rank_ltm": 98,
+    "ltm_end": "2026-09-30"
+   }
+  ],
+  "biggest_fallers": [
+   {
+    "ticker": "KEPL3",
+    "rank_full_year": 42,
+    "rank_ltm": 85,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "UNIP3",
+    "rank_full_year": 58,
+    "rank_ltm": 91,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "SAPR3",
+    "rank_full_year": 49,
+    "rank_ltm": 81,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "AMER3",
+    "rank_full_year": 114,
+    "rank_ltm": 139,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "BRAV3",
+    "rank_full_year": 112,
+    "rank_ltm": 135,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "LOGN3",
+    "rank_full_year": 53,
+    "rank_ltm": 75,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "YDUQ3",
+    "rank_full_year": 29,
+    "rank_ltm": 49,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "VALE3",
+    "rank_full_year": 26,
+    "rank_ltm": 44,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "CMIN3",
+    "rank_full_year": 31,
+    "rank_ltm": 48,
+    "ltm_end": "2026-09-30"
+   },
+   {
+    "ticker": "SOJA3",
+    "rank_full_year": 95,
+    "rank_ltm": 112,
+    "ltm_end": "2026-09-30"
+   }
+  ],
+  "top": [
+   {
+    "ticker": "CAMB3",
+    "name": "CAMBUCI S.A.",
+    "rank_full_year": 1,
+    "rank_ltm": 1,
+    "score_full_year": 89.6,
+    "score_ltm": 88.8,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.3518,
+      "ltm": 0.2584
+     },
+     "pe": {
+      "full_year": 3.803,
+      "ltm": 4.5039
+     },
+     "pb": {
+      "full_year": 0.8511,
+      "ltm": 0.8166
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 12.4071,
+      "ltm": 14.2712
+     },
+     "debt_payback_years": {
+      "full_year": 0.0231,
+      "ltm": 0.0117
+     },
+     "dcf_discount": {
+      "full_year": 0.3592,
+      "ltm": 0.3451
+     },
+     "pe_vs_history": {
+      "full_year": -0.3652,
+      "ltm": -0.2482
+     },
+     "peg": {
+      "full_year": 0.1232,
+      "ltm": 0.1459
+     }
+    }
+   },
+   {
+    "ticker": "TGMA3",
+    "name": "TEGMA GESTAO LOGISTICA S.A.",
+    "rank_full_year": 2,
+    "rank_ltm": 2,
+    "score_full_year": 84.4,
+    "score_ltm": 85.6,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1505,
+      "ltm": 0.1754
+     },
+     "pe": {
+      "full_year": 8.5786,
+      "ltm": 7.1588
+     },
+     "pb": {
+      "full_year": 2.3896,
+      "ltm": 2.0119
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.2269,
+      "ltm": 0.0095
+     },
+     "interest_coverage": {
+      "full_year": 9.3379,
+      "ltm": 10.3122
+     },
+     "debt_payback_years": {
+      "full_year": 1.1325,
+      "ltm": 1.3234
+     },
+     "dcf_discount": {
+      "full_year": -0.9974,
+      "ltm": -0.8485
+     },
+     "pe_vs_history": {
+      "full_year": -0.2489,
+      "ltm": -0.3732
+     },
+     "peg": {
+      "full_year": 0.5916,
+      "ltm": 0.4937
+     }
+    }
+   },
+   {
+    "ticker": "LEVE3",
+    "name": "MAHLE METAL LEVE S.A.",
+    "rank_full_year": 6,
+    "rank_ltm": 3,
+    "score_full_year": 81.3,
+    "score_ltm": 82.7,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1716,
+      "ltm": 0.1765
+     },
+     "pe": {
+      "full_year": 7.1292,
+      "ltm": 6.5033
+     },
+     "pb": {
+      "full_year": 5.0243,
+      "ltm": 3.8894
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.957,
+      "ltm": 0.8376
+     },
+     "interest_coverage": {
+      "full_year": 1.9342,
+      "ltm": 3.0007
+     },
+     "debt_payback_years": {
+      "full_year": 2.8164,
+      "ltm": 2.3459
+     },
+     "dcf_discount": {
+      "full_year": -0.5492,
+      "ltm": -0.4852
+     },
+     "pe_vs_history": {
+      "full_year": -0.2396,
+      "ltm": -0.3063
+     },
+     "peg": {
+      "full_year": 0.4314,
+      "ltm": 0.3935
+     }
+    }
+   },
+   {
+    "ticker": "CURY3",
+    "name": "CURY CONSTRUTORA E INCORPORADORA S.A.",
+    "rank_full_year": 4,
+    "rank_ltm": 4,
+    "score_full_year": 82.5,
+    "score_ltm": 82.3,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.16,
+      "ltm": 0.1967
+     },
+     "pe": {
+      "full_year": 7.6241,
+      "ltm": 6.2018
+     },
+     "pb": {
+      "full_year": 4.9597,
+      "ltm": 3.7755
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 5.8212,
+      "ltm": 5.9551
+     },
+     "debt_payback_years": {
+      "full_year": 2.8107,
+      "ltm": 3.3902
+     },
+     "dcf_discount": {
+      "full_year": -1.1851,
+      "ltm": -1.187
+     },
+     "pe_vs_history": {
+      "full_year": -0.3182,
+      "ltm": -0.4454
+     },
+     "peg": {
+      "full_year": 0.2713,
+      "ltm": 0.2207
+     }
+    }
+   },
+   {
+    "ticker": "LREN3",
+    "name": "LOJAS RENNER S.A.",
+    "rank_full_year": 5,
+    "rank_ltm": 5,
+    "score_full_year": 81.6,
+    "score_ltm": 81.1,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.2727,
+      "ltm": 0.2524
+     },
+     "pe": {
+      "full_year": 5.5654,
+      "ltm": 5.5524
+     },
+     "pb": {
+      "full_year": 0.7758,
+      "ltm": 0.7943
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 3.9303,
+      "ltm": 3.8022
+     },
+     "debt_payback_years": {
+      "full_year": 0.2042,
+      "ltm": 0.4554
+     },
+     "dcf_discount": {
+      "full_year": 0.2741,
+      "ltm": 0.2507
+     },
+     "pe_vs_history": {
+      "full_year": -0.8147,
+      "ltm": -0.8152
+     },
+     "peg": {
+      "full_year": 1.5662,
+      "ltm": 1.5625
+     }
+    }
+   },
+   {
+    "ticker": "CSED3",
+    "name": "CRUZEIRO DO SUL EDUCACIONAL S.A.",
+    "rank_full_year": 3,
+    "rank_ltm": 6,
+    "score_full_year": 82.7,
+    "score_ltm": 78.8,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.3511,
+      "ltm": 0.2034
+     },
+     "pe": {
+      "full_year": 3.9909,
+      "ltm": 18.7394
+     },
+     "pb": {
+      "full_year": 0.7448,
+      "ltm": 0.7682
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.6315,
+      "ltm": 0.7515
+     },
+     "interest_coverage": {
+      "full_year": 1.395,
+      "ltm": 0.8168
+     },
+     "debt_payback_years": {
+      "full_year": 2.4506,
+      "ltm": 2.4851
+     },
+     "dcf_discount": {
+      "full_year": 0.6241,
+      "ltm": 0.6342
+     },
+     "pe_vs_history": {
+      "full_year": -0.8496,
+      "ltm": -0.2938
+     },
+     "peg": {
+      "full_year": 0.1279,
+      "ltm": 0.6005
+     }
+    }
+   },
+   {
+    "ticker": "ABEV3",
+    "name": "AMBEV S.A.",
+    "rank_full_year": 8,
+    "rank_ltm": 7,
+    "score_full_year": 76.8,
+    "score_ltm": 77.6,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1091,
+      "ltm": 0.1101
+     },
+     "pe": {
+      "full_year": 14.49,
+      "ltm": 14.2515
+     },
+     "pb": {
+      "full_year": 2.6097,
+      "ltm": 2.5336
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 3.7668,
+      "ltm": 4.7119
+     },
+     "debt_payback_years": {
+      "full_year": 0.1696,
+      "ltm": 0.1359
+     },
+     "dcf_discount": {
+      "full_year": -0.506,
+      "ltm": -0.4841
+     },
+     "pe_vs_history": {
+      "full_year": -0.2507,
+      "ltm": -0.263
+     },
+     "peg": {
+      "full_year": 99.0,
+      "ltm": 99.0
+     }
+    }
+   },
+   {
+    "ticker": "CSUD3",
+    "name": "CSU DIGITAL S.A.",
+    "rank_full_year": 7,
+    "rank_ltm": 8,
+    "score_full_year": 79.3,
+    "score_ltm": 76.6,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1795,
+      "ltm": 0.1609
+     },
+     "pe": {
+      "full_year": 5.4631,
+      "ltm": 6.0649
+     },
+     "pb": {
+      "full_year": 1.2457,
+      "ltm": 1.1705
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.2743,
+      "ltm": 0.4306
+     },
+     "interest_coverage": {
+      "full_year": 9.6336,
+      "ltm": 4.9569
+     },
+     "debt_payback_years": {
+      "full_year": 1.5266,
+      "ltm": 1.6053
+     },
+     "dcf_discount": {
+      "full_year": -0.2598,
+      "ltm": -0.337
+     },
+     "pe_vs_history": {
+      "full_year": -0.391,
+      "ltm": -0.3239
+     },
+     "peg": {
+      "full_year": 0.8299,
+      "ltm": 0.9213
+     }
+    }
+   },
+   {
+    "ticker": "PETR3",
+    "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+    "rank_full_year": 10,
+    "rank_ltm": 9,
+    "score_full_year": 73.5,
+    "score_ltm": 73.9,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1548,
+      "ltm": 0.2222
+     },
+     "pe": {
+      "full_year": 5.492,
+      "ltm": 4.3176
+     },
+     "pb": {
+      "full_year": 1.4547,
+      "ltm": 1.2014
+     },
+     "net_debt_ebitda": {
+      "full_year": 1.4495,
+      "ltm": 1.0347
+     },
+     "interest_coverage": {
+      "full_year": 43.93,
+      "ltm": null
+     },
+     "debt_payback_years": {
+      "full_year": 3.1038,
+      "ltm": 2.9299
+     },
+     "dcf_discount": {
+      "full_year": 0.2508,
+      "ltm": 0.2805
+     },
+     "pe_vs_history": {
+      "full_year": -0.5081,
+      "ltm": -0.6133
+     },
+     "peg": {
+      "full_year": null,
+      "ltm": null
+     }
+    }
+   },
+   {
+    "ticker": "SMTO3",
+    "name": "SAO MARTINHO S.A.",
+    "rank_full_year": 9,
+    "rank_ltm": 10,
+    "score_full_year": 73.8,
+    "score_ltm": 73.8,
+    "ltm_end": NaN,
+    "annual_end": "2026-03-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1092,
+      "ltm": 0.1092
+     },
+     "pe": {
+      "full_year": 6.485,
+      "ltm": 6.485
+     },
+     "pb": {
+      "full_year": 0.7363,
+      "ltm": 0.7363
+     },
+     "net_debt_ebitda": {
+      "full_year": 2.9628,
+      "ltm": 2.9628
+     },
+     "interest_coverage": {
+      "full_year": 1.0263,
+      "ltm": 1.0263
+     },
+     "debt_payback_years": {
+      "full_year": 5.4609,
+      "ltm": 5.4609
+     },
+     "dcf_discount": {
+      "full_year": 0.3592,
+      "ltm": 0.3592
+     },
+     "pe_vs_history": {
+      "full_year": -0.4569,
+      "ltm": -0.4569
+     },
+     "peg": {
+      "full_year": 2.8235,
+      "ltm": 2.8235
+     }
+    }
+   },
+   {
+    "ticker": "MDIA3",
+    "name": "M.DIAS BRANCO S.A. IND COM DE ALIMENTOS",
+    "rank_full_year": 12,
+    "rank_ltm": 11,
+    "score_full_year": 72.7,
+    "score_ltm": 73.6,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1478,
+      "ltm": 0.144
+     },
+     "pe": {
+      "full_year": 7.8223,
+      "ltm": 8.7346
+     },
+     "pb": {
+      "full_year": 0.6265,
+      "ltm": 0.5989
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 1.1937,
+      "ltm": 1.165
+     },
+     "debt_payback_years": {
+      "full_year": 1.2874,
+      "ltm": 1.3423
+     },
+     "dcf_discount": {
+      "full_year": 0.2206,
+      "ltm": 0.2775
+     },
+     "pe_vs_history": {
+      "full_year": -0.5748,
+      "ltm": -0.5252
+     },
+     "peg": {
+      "full_year": 99.0,
+      "ltm": 99.0
+     }
+    }
+   },
+   {
+    "ticker": "MULT3",
+    "name": "MULTIPLAN - EMPREEND IMOBILIARIOS S.A.",
+    "rank_full_year": 16,
+    "rank_ltm": 12,
+    "score_full_year": 71.7,
+    "score_ltm": 73.6,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1019,
+      "ltm": 0.1316
+     },
+     "pe": {
+      "full_year": 11.9596,
+      "ltm": 8.8148
+     },
+     "pb": {
+      "full_year": 2.1667,
+      "ltm": 1.9592
+     },
+     "net_debt_ebitda": {
+      "full_year": 2.3302,
+      "ltm": 1.7639
+     },
+     "interest_coverage": {
+      "full_year": 2.6428,
+      "ltm": 3.1893
+     },
+     "debt_payback_years": {
+      "full_year": 4.044,
+      "ltm": 3.993
+     },
+     "dcf_discount": {
+      "full_year": -2.1213,
+      "ltm": -1.9696
+     },
+     "pe_vs_history": {
+      "full_year": -0.2997,
+      "ltm": -0.4838
+     },
+     "peg": {
+      "full_year": 1.0005,
+      "ltm": 0.7374
+     }
+    }
+   },
+   {
+    "ticker": "DEXP3",
+    "name": "DEXXOS PARTICIPA\u00c7\u00d5ES S.A.",
+    "rank_full_year": 17,
+    "rank_ltm": 13,
+    "score_full_year": 71.3,
+    "score_ltm": 73.4,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.3163,
+      "ltm": 0.3046
+     },
+     "pe": {
+      "full_year": 5.4986,
+      "ltm": 5.0103
+     },
+     "pb": {
+      "full_year": 0.7883,
+      "ltm": 0.6991
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 3.116,
+      "ltm": 3.8076
+     },
+     "debt_payback_years": {
+      "full_year": 1.8789,
+      "ltm": 2.0683
+     },
+     "dcf_discount": {
+      "full_year": 0.1321,
+      "ltm": 0.1677
+     },
+     "pe_vs_history": {
+      "full_year": -0.0239,
+      "ltm": -0.1105
+     },
+     "peg": {
+      "full_year": 2.8598,
+      "ltm": 2.6059
+     }
+    }
+   },
+   {
+    "ticker": "CPFE3",
+    "name": "CPFL ENERGIA S.A.",
+    "rank_full_year": 13,
+    "rank_ltm": 14,
+    "score_full_year": 72.7,
+    "score_ltm": 73.2,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1466,
+      "ltm": 0.1496
+     },
+     "pe": {
+      "full_year": 8.5799,
+      "ltm": 7.9453
+     },
+     "pb": {
+      "full_year": 2.0962,
+      "ltm": 1.9758
+     },
+     "net_debt_ebitda": {
+      "full_year": 1.944,
+      "ltm": 1.9388
+     },
+     "interest_coverage": {
+      "full_year": 2.2364,
+      "ltm": 2.0742
+     },
+     "debt_payback_years": {
+      "full_year": 4.1055,
+      "ltm": 4.4462
+     },
+     "dcf_discount": {
+      "full_year": -1.0008,
+      "ltm": -1.0664
+     },
+     "pe_vs_history": {
+      "full_year": -0.0536,
+      "ltm": -0.1236
+     },
+     "peg": {
+      "full_year": 0.4865,
+      "ltm": 0.4506
+     }
+    }
+   },
+   {
+    "ticker": "SEER3",
+    "name": "SER EDUCACIONAL S.A.",
+    "rank_full_year": 15,
+    "rank_ltm": 15,
+    "score_full_year": 72.4,
+    "score_ltm": 73.0,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.2274,
+      "ltm": 0.2701
+     },
+     "pe": {
+      "full_year": 6.9986,
+      "ltm": 5.1165
+     },
+     "pb": {
+      "full_year": 1.1176,
+      "ltm": 0.995
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.6791,
+      "ltm": 0.4661
+     },
+     "interest_coverage": {
+      "full_year": 1.4013,
+      "ltm": 1.6552
+     },
+     "debt_payback_years": {
+      "full_year": 4.5434,
+      "ltm": 4.1113
+     },
+     "dcf_discount": {
+      "full_year": -1.8913,
+      "ltm": -1.3551
+     },
+     "pe_vs_history": {
+      "full_year": -0.6552,
+      "ltm": -0.7479
+     },
+     "peg": {
+      "full_year": 99.0,
+      "ltm": 99.0
+     }
+    }
+   },
+   {
+    "ticker": "PLPL3",
+    "name": "PLANO & PLANO DESENVOLVIMENTO IMOBILI\u00c1RIO S.A.",
+    "rank_full_year": null,
+    "rank_ltm": 16,
+    "score_full_year": null,
+    "score_ltm": 72.7,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": null,
+      "ltm": 0.3534
+     },
+     "pe": {
+      "full_year": null,
+      "ltm": 2.6862
+     },
+     "pb": {
+      "full_year": null,
+      "ltm": 0.6825
+     },
+     "net_debt_ebitda": {
+      "full_year": null,
+      "ltm": 0.8088
+     },
+     "interest_coverage": {
+      "full_year": null,
+      "ltm": 2.9345
+     },
+     "debt_payback_years": {
+      "full_year": null,
+      "ltm": 6.2802
+     },
+     "dcf_discount": {
+      "full_year": null,
+      "ltm": -0.3457
+     },
+     "pe_vs_history": {
+      "full_year": null,
+      "ltm": -0.5594
+     },
+     "peg": {
+      "full_year": null,
+      "ltm": 0.1073
+     }
+    }
+   },
+   {
+    "ticker": "TFCO4",
+    "name": "TRACK & FIELD CO S.A.",
+    "rank_full_year": 18,
+    "rank_ltm": 17,
+    "score_full_year": 70.5,
+    "score_ltm": 70.2,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1415,
+      "ltm": 0.1539
+     },
+     "pe": {
+      "full_year": 9.5969,
+      "ltm": 9.0921
+     },
+     "pb": {
+      "full_year": 2.4157,
+      "ltm": 2.142
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.5382,
+      "ltm": 0.4875
+     },
+     "interest_coverage": {
+      "full_year": 5.998,
+      "ltm": 5.3256
+     },
+     "debt_payback_years": {
+      "full_year": 2.6383,
+      "ltm": 2.8129
+     },
+     "dcf_discount": {
+      "full_year": -5.1326,
+      "ltm": -5.0905
+     },
+     "pe_vs_history": {
+      "full_year": -0.5186,
+      "ltm": -0.5439
+     },
+     "peg": {
+      "full_year": 0.3118,
+      "ltm": 0.2954
+     }
+    }
+   },
+   {
+    "ticker": "B3SA3",
+    "name": "B3 S.A. - BRASIL, BOLSA, BALC\u00c3O",
+    "rank_full_year": 28,
+    "rank_ltm": 18,
+    "score_full_year": 64.3,
+    "score_ltm": 69.4,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.0871,
+      "ltm": 0.0996
+     },
+     "pe": {
+      "full_year": 16.7532,
+      "ltm": 13.453
+     },
+     "pb": {
+      "full_year": 4.4002,
+      "ltm": 4.0648
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 3.4924,
+      "ltm": 4.0319
+     },
+     "debt_payback_years": {
+      "full_year": 2.6226,
+      "ltm": 2.6258
+     },
+     "dcf_discount": {
+      "full_year": -0.6556,
+      "ltm": -0.5801
+     },
+     "pe_vs_history": {
+      "full_year": -0.1363,
+      "ltm": -0.3065
+     },
+     "peg": {
+      "full_year": 1.5615,
+      "ltm": 1.2539
+     }
+    }
+   },
+   {
+    "ticker": "GRND3",
+    "name": "GRENDENE S.A.",
+    "rank_full_year": 11,
+    "rank_ltm": 19,
+    "score_full_year": 73.4,
+    "score_ltm": 68.8,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1497,
+      "ltm": 0.0883
+     },
+     "pe": {
+      "full_year": 4.8969,
+      "ltm": 5.6117
+     },
+     "pb": {
+      "full_year": 1.0011,
+      "ltm": 0.9593
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 3.1967,
+      "ltm": 2.6898
+     },
+     "debt_payback_years": {
+      "full_year": 0.1365,
+      "ltm": 0.5681
+     },
+     "dcf_discount": {
+      "full_year": 0.209,
+      "ltm": -0.0151
+     },
+     "pe_vs_history": {
+      "full_year": -0.6171,
+      "ltm": -0.5612
+     },
+     "peg": {
+      "full_year": 99.0,
+      "ltm": 99.0
+     }
+    }
+   },
+   {
+    "ticker": "VBBR3",
+    "name": "VIBRA ENERGIA S/A",
+    "rank_full_year": 59,
+    "rank_ltm": 20,
+    "score_full_year": 52.2,
+    "score_ltm": 68.6,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.0808,
+      "ltm": 0.2028
+     },
+     "pe": {
+      "full_year": 20.2855,
+      "ltm": 5.651
+     },
+     "pb": {
+      "full_year": 1.9355,
+      "ltm": 1.5772
+     },
+     "net_debt_ebitda": {
+      "full_year": 3.3202,
+      "ltm": 1.1837
+     },
+     "interest_coverage": {
+      "full_year": 1.4219,
+      "ltm": 3.6165
+     },
+     "debt_payback_years": {
+      "full_year": 5.0716,
+      "ltm": 4.3592
+     },
+     "dcf_discount": {
+      "full_year": -7.1704,
+      "ltm": -3.1139
+     },
+     "pe_vs_history": {
+      "full_year": 1.256,
+      "ltm": -0.3715
+     },
+     "peg": {
+      "full_year": 0.7523,
+      "ltm": 0.2096
+     }
+    }
+   },
+   {
+    "ticker": "BRAP3",
+    "name": "BRADESPAR S.A.",
+    "rank_full_year": 14,
+    "rank_ltm": 27,
+    "score_full_year": 72.4,
+    "score_ltm": 66.1,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.0868,
+      "ltm": 0.0483
+     },
+     "pe": {
+      "full_year": 9.9749,
+      "ltm": 17.6237
+     },
+     "pb": {
+      "full_year": 0.7134,
+      "ltm": 0.6626
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "interest_coverage": {
+      "full_year": 890.3925,
+      "ltm": 425.7339
+     },
+     "debt_payback_years": {
+      "full_year": 0.0,
+      "ltm": 0.0
+     },
+     "dcf_discount": {
+      "full_year": 0.3791,
+      "ltm": 0.4123
+     },
+     "pe_vs_history": {
+      "full_year": 1.3065,
+      "ltm": 3.0752
+     },
+     "peg": {
+      "full_year": 99.0,
+      "ltm": 99.0
+     }
+    }
+   },
+   {
+    "ticker": "VITT3",
+    "name": "VITTIA S.A.",
+    "rank_full_year": 19,
+    "rank_ltm": 21,
+    "score_full_year": 69.2,
+    "score_ltm": 68.5,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.1386,
+      "ltm": 0.1135
+     },
+     "pe": {
+      "full_year": 5.9013,
+      "ltm": 6.5604
+     },
+     "pb": {
+      "full_year": 0.6058,
+      "ltm": 0.6269
+     },
+     "net_debt_ebitda": {
+      "full_year": 1.3584,
+      "ltm": 1.818
+     },
+     "interest_coverage": {
+      "full_year": 1.6828,
+      "ltm": 1.7416
+     },
+     "debt_payback_years": {
+      "full_year": 2.6369,
+      "ltm": 3.255
+     },
+     "dcf_discount": {
+      "full_year": -0.2482,
+      "ltm": -0.3565
+     },
+     "pe_vs_history": {
+      "full_year": -0.5281,
+      "ltm": -0.4754
+     },
+     "peg": {
+      "full_year": 99.0,
+      "ltm": 99.0
+     }
+    }
+   },
+   {
+    "ticker": "VLID3",
+    "name": "VALID SOLU\u00c7\u00d5ES S.A.",
+    "rank_full_year": 20,
+    "rank_ltm": 22,
+    "score_full_year": 68.5,
+    "score_ltm": 68.3,
+    "ltm_end": "2026-09-30",
+    "annual_end": "2025-12-31",
+    "metrics": {
+     "earnings_yield": {
+      "full_year": 0.2401,
+      "ltm": 0.2332
+     },
+     "pe": {
+      "full_year": 4.5431,
+      "ltm": 5.3353
+     },
+     "pb": {
+      "full_year": 0.7094,
+      "ltm": 0.6939
+     },
+     "net_debt_ebitda": {
+      "full_year": 0.0472,
+      "ltm": 0.2628
+     },
+     "interest_coverage": {
+      "full_year": 1.1758,
+      "ltm": 1.322
+     },
+     "debt_payback_years": {
+      "full_year": 1.8532,
+      "ltm": 1.7178
+     },
+     "dcf_discount": {
+      "full_year": 0.4468,
+      "ltm": 0.4222
+     },
+     "pe_vs_history": {
+      "full_year": -0.6713,
+      "ltm": -0.6139
+     },
+     "peg": {
+      "full_year": 0.2515,
+      "ltm": 0.2953
+     }
+    }
+   }
+  ]
+ }
+}
