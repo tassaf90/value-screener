@@ -395,3 +395,65 @@ def test_parse_tickers_handles_cvm_quirks(tmp_path):
     assert "33042730000104" not in t and "30306294000145" not in t
     from value_screener import config
     assert config.BR_TICKER_OVERRIDES["4030"] == "CSNA3"
+
+
+def _fact(start, end, val, form="10-Q", filed="2026-11-01"):
+    f = {"end": end, "val": val, "form": form, "filed": filed}
+    if start:
+        f["start"] = start
+    return f
+
+
+def test_sec_ltm_from_year_to_date():
+    import pandas as pd
+    from value_screener.sources import sec
+    facts = {"facts": {"us-gaap": {
+        "Revenues": {"units": {"USD": [
+            _fact("2025-01-01", "2025-12-31", 1000, "10-K", "2026-02-20"),
+            _fact("2026-01-01", "2026-09-30", 900),          # 9 months this year
+            _fact("2025-01-01", "2025-09-30", 700),          # same 9 months last year
+            _fact("2026-07-01", "2026-09-30", 320)]}},       # the quarter alone is ignored
+        "NetIncomeLoss": {"units": {"USD": [
+            _fact("2025-01-01", "2025-12-31", 100, "10-K", "2026-02-20"),
+            _fact("2026-01-01", "2026-09-30", 50), _fact("2025-01-01", "2025-09-30", 80)]}},
+        "StockholdersEquity": {"units": {"USD": [
+            _fact(None, "2025-12-31", 500, "10-K"), _fact(None, "2026-09-30", 650)]}},
+    }}}
+    annual = pd.DataFrame([{"period_end": "2024-12-31"}, {"period_end": "2025-12-31"}])
+    row = sec.parse_ltm(facts, annual)
+    assert row["period_end"] == "2026-09-30" and row["annual_end"] == "2025-12-31"
+    assert row["revenue"] == 1200 and row["net_income"] == 70 and row["equity"] == 650
+    # no quarter after the annual report -> nothing
+    annual2 = pd.DataFrame([{"period_end": "2026-12-31"}])
+    assert sec.parse_ltm(facts, annual2) is None
+
+
+def test_ltm_used_only_for_current_metrics():
+    import pandas as pd
+    from value_screener import metrics
+    years = pd.DataFrame([{"fiscal_year": y, "period_end": f"{y}-12-31", "net_income": 100.0, "ebit": 150.0,
+                           "equity": 1000.0, "total_assets": 2000.0, "revenue": 1000.0, "ocf": 120.0, "capex": 20.0,
+                           "total_debt": 0.0, "cash": 50.0, "shares_diluted": 100.0, "eps_diluted": 1.0}
+                          for y in range(2018, 2026)])
+    ctx = metrics.Context(market="US", price=20.0, shares_outstanding=100.0)
+    base = metrics.compute(years, ctx)
+    ltm = {"period_end": "2026-09-30", "net_income": 50.0, "ebit": 80.0, "equity": 1000.0}
+    new = metrics.compute(years, ctx, ltm)
+    assert base["pe"] == 20.0 and new["pe"] == 40.0 and new["ltm_end"] == "2026-09-30"
+    assert new["roe_avg"] == base["roe_avg"]            # averages stay on full years
+    old_ltm = {**ltm, "period_end": "2025-06-30"}       # older than the annual report: ignored
+    assert metrics.compute(years, ctx, old_ltm)["pe"] == 20.0
+
+
+def test_cvm_ltm_row():
+    import pandas as pd
+    from value_screener.sources import cvm
+    def lines(vals, stmt_of):
+        return pd.DataFrame([{"CD_CONTA": k, "VALUE": v, "DESC": "x", "STMT": stmt_of(k)} for k, v in vals.items()])
+    stmt = lambda k: "DRE" if k.startswith("3") else ("DFC_MI" if k.startswith("6") else ("BPA" if k.startswith("1") else "BPP"))
+    cur = lines({"3.01": 900.0, "3.11": 50.0, "6.01": 60.0, "2.03": 650.0, "1": 2000.0}, stmt)
+    prior = lines({"3.01": 700.0, "3.11": 80.0, "6.01": 40.0, "2.03": 500.0}, stmt)
+    annual = {"period_end": "2025-12-31", "revenue": 1000.0, "net_income": 100.0, "ocf": 90.0}
+    row = cvm.ltm_row(annual, "2026-09-30", cur, prior)
+    assert row["revenue"] == 1200 and row["net_income"] == 70 and row["ocf"] == 110 and row["equity"] == 650
+    assert cvm.ltm_row({**annual, "period_end": "2024-12-31"}, "2026-09-30", cur, prior) is None

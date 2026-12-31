@@ -1,0 +1,107 @@
+name: Compare last-twelve-months figures (test, does not touch results)
+
+on:
+  push:
+    branches: [ltm-compare]
+
+permissions:
+  contents: write   # to publish results to the `results` branch
+
+defaults:
+  run:
+    shell: bash   # bash -eo pipefail, so `| tee` keeps failures
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      MODE: full
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          mkdir -p logs output
+          pip install -r requirements.txt 2>&1 | tail -20 | tee -a logs/run.log
+
+      - name: Tests
+        run: python -m pytest -q 2>&1 | tee -a logs/run.log
+
+      - name: Check the SEC contact secret
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "::error::Add a repository secret named SEC_USER_AGENT (your name and email). See the README." | tee -a logs/run.log
+            exit 1
+          fi
+
+      # Keep downloaded filings between runs so later runs are much faster.
+      - uses: actions/cache@v4
+        with:
+          path: data/sec
+          key: sec-${{ github.run_id }}
+          restore-keys: sec-
+      - uses: actions/cache@v4
+        with:
+          path: data/prices
+          key: prices-${{ github.run_id }}
+          restore-keys: prices-
+      - uses: actions/cache@v4
+        with:
+          path: data/cvm
+          key: cvm-${{ github.run_id }}
+          restore-keys: cvm-
+
+      - name: Ingest US (SEC EDGAR)
+        run: |
+          if [ "$MODE" = "quick" ]; then
+            python -m value_screener -v ingest-sec --tickers AAPL KO MSFT COST TXRH NVR GOOGL V MA ADBE 2>&1 | tee -a logs/run.log
+          else
+            python -m value_screener -v ingest-sec 2>&1 | tee -a logs/run.log
+          fi
+
+      - name: Ingest Brazil (CVM)
+        run: |
+          if [ "$MODE" = "quick" ]; then
+            python -m value_screener -v ingest-cvm --first-year 2015 2>&1 | tee -a logs/run.log
+          else
+            python -m value_screener -v ingest-cvm 2>&1 | tee -a logs/run.log
+          fi
+
+      - name: Prices and rates
+        run: python -m value_screener -v prices 2>&1 | tee -a logs/run.log
+
+      - name: Compare
+        run: |
+          python -m value_screener compare-ltm --out output/ltm_compare 2>&1 | tee -a logs/run.log
+          cat output/ltm_compare/ltm_compare.md >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY' 2>&1 | tee output/ltm_compare/ltm_sample.txt
+          import sqlite3
+          c = sqlite3.connect("data/screener.db")
+          print(c.execute("SELECT substr(company_id,1,2), count(*), max(period_end) FROM fundamentals_ltm GROUP BY 1").fetchall())
+          for t in ("ADBE", "PYPL", "LULU", "NVR", "AAPL", "CAMB3", "PETR3", "BEEF3", "CURY3", "TGMA3"):
+              r = c.execute("SELECT c.ticker, l.period_end, l.annual_end, l.revenue, l.ebit, l.net_income, l.ocf, l.capex, l.equity, l.total_debt, l.cash "
+                            "FROM companies c JOIN fundamentals_ltm l USING (company_id) WHERE c.ticker = ?", (t,)).fetchone()
+              a = c.execute("SELECT f.period_end, f.revenue, f.ebit, f.net_income, f.ocf, f.capex, f.equity, f.total_debt, f.cash FROM companies c "
+                            "JOIN fundamentals f USING (company_id) WHERE c.ticker = ? ORDER BY fiscal_year DESC LIMIT 1", (t,)).fetchone()
+              print(t, "LTM", r, "| annual", a)
+          PY
+
+      - name: Publish to the ltm-results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/res && cp -r output logs /tmp/res/ 2>/dev/null || true
+          echo "run ${{ github.run_number }}, ${{ job.status }}, $(date -u +%FT%TZ)" > /tmp/res/STATUS.txt
+          find /tmp/res -name '*.csv' -size +40M -delete
+          cd /tmp/res
+          git init -q -b ltm-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "LTM comparison ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ltm-results

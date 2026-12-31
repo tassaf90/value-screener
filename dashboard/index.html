@@ -119,6 +119,17 @@ const fmt = (k, v) => {
   if (f === 'yr') return v.toFixed(1);
   return v.toFixed(k === 'peg' ? 2 : 1);
 };
+const dmy = d => { if (!d) return ''; const t = new Date(String(d).slice(0, 10) + 'T00:00:00Z');
+  return isNaN(t) ? esc(d) : t.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}); };
+// Which financial statements the figures come from.
+const refDates = c => {
+  if (!c.annual_end && !c.ltm_end) return '';
+  const txt = c.ltm_end
+    ? 'Reference dates: income statement and cash flow for the last twelve months to <b>' + dmy(c.ltm_end) + '</b>, balance sheet at <b>' + dmy(c.ltm_end) +
+      '</b>. Averages, growth and the charts use full fiscal years to ' + dmy(c.annual_end) + '.'
+    : 'Reference date: annual report to <b>' + dmy(c.annual_end) + '</b> (no newer quarterly report).';
+  return '<p style="font-size:14px;margin:8px 0 0;color:var(--q)">' + txt + '</p>';
+};
 const money = (v, mk) => {
   if (!isNum(v)) return '';
   const a = Math.abs(v), cur = mk === 'BR' ? 'R$' : '$';
@@ -307,6 +318,7 @@ function company(id) {
     '<p class="lede">' + esc(c.ticker) + ' · ' + (c.market === 'BR' ? 'Brazil' : 'US') + (c.sector ? ' · ' + esc(c.sector) : '') + (c.segment ? ' · ' + esc(c.segment) : '') +
     ' · price ' + (isNum(c.price) ? c.price.toFixed(2) : 'n/a') + ' · market cap ' + (money(c.market_cap, c.market) || 'n/a') + ' · ' + (c.years || 0) + ' years of data · coverage ' + pct(c.coverage) + '</p>' +
     (c.flags ? '<p class="flag" style="font-size:14px;margin:8px 0 0">' + esc(c.flags) + '</p>' : '') +
+    refDates(c) +
     '<div class="stages"><div class="stg"><b>Total' + (c.mrank ? ' (#' + c.mrank + ' in ' + (c.market === 'BR' ? 'Brazil' : 'US') + ')' : '') + '</b><div class="bar"><i style="width:' + (c.total || 0) + '%"></i></div><b>' + (isNum(c.total) ? Math.round(c.total) : '') + '</b></div>' +
     STG.map(s => '<div class="stg"><span>' + esc(D.stages[s]) + '</span><div class="bar"><i style="width:' + (c.scores[s] || 0) + '%;opacity:.75"></i></div><span>' + (isNum(c.scores[s]) ? Math.round(c.scores[s]) : 'n/a') + '</span></div>').join('') + '</div>' +
     pxBlock(c) + qualBlock(c) +

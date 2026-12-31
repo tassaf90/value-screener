@@ -92,3 +92,7 @@ BR_TICKER_OVERRIDES = {
     "25585": "CMIN3",   # CSN Mineracao
     "22616": "BPAC11",  # Banco BTG Pactual (units)
 }
+
+# Use last-twelve-months income/cash flow and the latest quarterly balance sheet for current-level metrics.
+# Off until the comparison with full-year figures has been reviewed (see `compare-ltm`).
+USE_LTM = False

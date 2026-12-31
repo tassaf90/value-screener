@@ -121,6 +121,8 @@ def export(conn, ranking: pd.DataFrame, out: Path, previous: Path | None = None)
             "rank": _clean(r.get("rank")), "eligible": bool(r["eligible"]), "review": bool(r.get("review")), "flags": r.get("flags") or "",
             "total": _clean(r.get("total")), "coverage": _clean(r.get("coverage")),
             "years": _clean(r.get("years")), "price": _clean(r.get("price")),
+            # reference dates: last annual report, and the end of the last-twelve-months figures when used
+            "annual_end": _clean(r.get("annual_end")), "ltm_end": _clean(r.get("ltm_end")),
             "market_cap": _clean(r.get("market_cap")),
             "scores": {s: _clean(r.get(f"score_{s}")) for s in scoring.STAGES},
             "m": {k: _clean(r.get(k)) for k in names},

@@ -146,8 +146,18 @@ def fcfe_year(r) -> float | None:
     return fcf - other + (raised - repaid)
 
 
-def compute(df: pd.DataFrame, ctx: Context) -> dict:
-    """All metrics for one company. `df` = yearly fundamentals, any order."""
+LTM_FIELDS = ["revenue", "cogs", "gross_profit", "ebit", "interest_expense", "pretax_income", "income_tax",
+              "net_income", "ocf", "capex", "depreciation", "dividends_paid", "debt_repaid", "debt_raised",
+              "fin_outflows", "total_assets", "current_assets", "current_liabilities", "total_liabilities", "equity",
+              "retained_earnings", "cash", "total_debt"]
+
+
+def compute(df: pd.DataFrame, ctx: Context, ltm: dict | None = None) -> dict:
+    """All metrics for one company. `df` = yearly fundamentals, any order.
+
+    `ltm` (optional): last-twelve-months income and cash flow plus the latest balance sheet. When it is newer
+    than the last annual report it replaces that year's figures in the current-level metrics (debt, coverage,
+    price ratios). Averages, growth rates and year-on-year checks (Piotroski) stay on full fiscal years."""
     df = df.sort_values("fiscal_year").tail(WINDOW).reset_index(drop=True)
     m: dict = {"years": len(df)}
     if df.empty:
@@ -155,6 +165,13 @@ def compute(df: pd.DataFrame, ctx: Context) -> dict:
     rows = [r.to_dict() for _, r in df.iterrows()]
     last = rows[-1]
     prev = rows[-2] if len(rows) > 1 else None
+    m["annual_end"] = str(last.get("period_end") or "") or None
+    cur = dict(last)  # latest figures: the annual report, updated by the last twelve months when newer
+    if ltm and str(ltm.get("period_end") or "") > str(last.get("period_end") or ""):
+        for k in LTM_FIELDS:
+            if _ok(ltm.get(k)):
+                cur[k] = ltm[k]
+        m["ltm_end"] = str(ltm["period_end"])
     years_span = int(df["fiscal_year"].iloc[-1] - df["fiscal_year"].iloc[0])
 
     # ---- Business quality
@@ -188,9 +205,9 @@ def compute(df: pd.DataFrame, ctx: Context) -> dict:
     m["eps_cagr"] = growth("eps_diluted")
 
     # ---- Financial safety
-    ebitda = (last["ebit"] + (last.get("depreciation") or 0)) if _ok(last.get("ebit")) else None
-    debt = last.get("total_debt") if _ok(last.get("total_debt")) else 0.0
-    cash = last.get("cash") if _ok(last.get("cash")) else 0.0
+    ebitda = (cur["ebit"] + (cur.get("depreciation") or 0)) if _ok(cur.get("ebit")) else None
+    debt = cur.get("total_debt") if _ok(cur.get("total_debt")) else 0.0
+    cash = cur.get("cash") if _ok(cur.get("cash")) else 0.0
     net_debt = debt - cash
     if net_debt <= 0:
         m["net_debt_ebitda"] = 0.0
@@ -205,10 +222,10 @@ def compute(df: pd.DataFrame, ctx: Context) -> dict:
         m["debt_payback_years"] = debt / fcf3
     else:
         m["debt_payback_years"] = 99.0
-    interest = last.get("interest_expense")
-    if _ok(interest) and interest > 0 and _ok(last.get("ebit")):
-        m["interest_coverage"] = last["ebit"] / interest
-    elif debt <= 0 and _ok(last.get("ebit")) and last["ebit"] > 0:
+    interest = cur.get("interest_expense")
+    if _ok(interest) and interest > 0 and _ok(cur.get("ebit")):
+        m["interest_coverage"] = cur["ebit"] / interest
+    elif debt <= 0 and _ok(cur.get("ebit")) and cur["ebit"] > 0:
         m["interest_coverage"] = 100.0
     else:
         m["interest_coverage"] = None
@@ -231,10 +248,10 @@ def compute(df: pd.DataFrame, ctx: Context) -> dict:
     shares = ctx.shares_outstanding or last.get("shares_diluted")
     mcap = ctx.price * shares if _ok(ctx.price) and _ok(shares) else None
     m["market_cap"] = mcap
-    m["altman_z"] = altman_z(last, mcap)
+    m["altman_z"] = altman_z(cur, mcap)
     if mcap:
         ev = mcap + net_debt
-        ebit = last.get("ebit")
+        ebit = cur.get("ebit")
         if _ok(ebit):
             m["earnings_yield"] = ebit / ev if ev > 0 else (1.0 if ebit > 0 else None)
         # FCF to the whole firm, against enterprise value (market cap + net debt)
@@ -254,12 +271,12 @@ def compute(df: pd.DataFrame, ctx: Context) -> dict:
         if base is not None:
             m["dcf_discount"] = (1 - mcap / equity_value) if equity_value and equity_value > 0 else -1.0
         # Price-to-book, shown for information only. Negative or zero book equity gets 99 ("n/m").
-        eq = last.get("equity")
+        eq = cur.get("equity")
         if _ok(eq):
             m["pb"] = mcap / eq if eq > 0 else 99.0
         # P/E now vs its own history. Past market caps are rebuilt from split-adjusted
         # year-end closes, so buybacks and issuance are ignored (good enough for a screen).
-        ni = last.get("net_income")
+        ni = cur.get("net_income")
         if _ok(ni):
             # Loss-makers get a P/E of 99, which scores zero.
             m["pe"] = mcap / ni if ni > 0 else 99.0

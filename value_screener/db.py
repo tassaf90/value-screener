@@ -59,6 +59,15 @@ CREATE TABLE IF NOT EXISTS fundamentals (
     {", ".join(f"{f} REAL" for f in FIELDS)},
     PRIMARY KEY (company_id, fiscal_year)
 );
+-- Latest figures newer than the last annual report: income statement and cash flow over the last twelve
+-- months (annual + year-to-date - prior year-to-date) and the balance sheet at the latest quarter end.
+CREATE TABLE IF NOT EXISTS fundamentals_ltm (
+    company_id TEXT PRIMARY KEY,
+    period_end TEXT,          -- latest quarter end
+    annual_end TEXT,          -- end of the annual report the twelve months build on
+    currency TEXT,
+    {", ".join(f"{f} REAL" for f in FIELDS)}
+);
 CREATE TABLE IF NOT EXISTS market (
     company_id TEXT PRIMARY KEY,
     as_of TEXT,
@@ -125,6 +134,18 @@ def replace_fundamentals(conn: sqlite3.Connection, company_id: str, df: pd.DataF
         f"INSERT INTO fundamentals ({', '.join(out.columns)}) VALUES ({marks})",
         out.itertuples(index=False, name=None),
     )
+
+
+def replace_ltm(conn: sqlite3.Connection, company_id: str, row: dict | None) -> None:
+    """Store (or clear) one company's last-twelve-months row."""
+    conn.execute("DELETE FROM fundamentals_ltm WHERE company_id = ?", (company_id,))
+    if not row:
+        return
+    cols = ["period_end", "annual_end", "currency", *FIELDS]
+    vals = [row.get(c) for c in cols]
+    vals = [None if (isinstance(v, float) and v != v) else v for v in vals]
+    conn.execute(f"INSERT INTO fundamentals_ltm (company_id, {', '.join(cols)}) VALUES ({', '.join('?' * (len(cols) + 1))})",
+                 [company_id, *vals])
 
 
 def upsert_market(conn: sqlite3.Connection, **row) -> None:

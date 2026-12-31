@@ -57,8 +57,13 @@ def fix_share_units(f: pd.DataFrame, market_shares) -> pd.DataFrame:
     return f
 
 
-def build_ranking(conn) -> pd.DataFrame:
+def build_ranking(conn, use_ltm: bool | None = None) -> pd.DataFrame:
+    use_ltm = config.USE_LTM if use_ltm is None else use_ltm
     companies = pd.read_sql("SELECT * FROM companies", conn)
+    ltm_by = {}
+    if use_ltm:
+        ltm = pd.read_sql("SELECT * FROM fundamentals_ltm", conn)
+        ltm_by = {r["company_id"]: r for r in ltm.to_dict("records")}
     funds = pd.read_sql("SELECT * FROM fundamentals", conn)
     market = pd.read_sql("SELECT * FROM market", conn).set_index("company_id")
     closes = pd.read_sql("SELECT * FROM prices_yearly", conn)
@@ -87,7 +92,7 @@ def build_ranking(conn) -> pd.DataFrame:
         )
         if c.market == "BR":
             f = fix_share_units(f, ctx.shares_outstanding)
-        m = metrics.compute(f, ctx)
+        m = metrics.compute(f, ctx, ltm_by.get(c.company_id))
         s = score_company(m, c.market)
         flags = []
         if c.is_financial:

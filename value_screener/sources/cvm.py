@@ -25,6 +25,7 @@ log = logging.getLogger(__name__)
 
 BASE = "https://dados.cvm.gov.br/dados/CIA_ABERTA"
 DFP_URL = BASE + "/DOC/DFP/DADOS/dfp_cia_aberta_{year}.zip"
+ITR_URL = BASE + "/DOC/ITR/DADOS/itr_cia_aberta_{year}.zip"
 FCA_URL = BASE + "/DOC/FCA/DADOS/fca_cia_aberta_{year}.zip"
 CAD_URL = BASE + "/CAD/DADOS/cad_cia_aberta.csv"
 
@@ -97,6 +98,10 @@ class CvmClient:
     def dfp_zip(self, year: int, refresh: bool = False) -> Path | None:
         # Recent years change as late filings arrive, so always refresh the last two.
         return self._download(DFP_URL.format(year=year), refresh or year >= date.today().year - 1)
+
+    def itr_zip(self, year: int) -> Path | None:
+        """Quarterly statements (Q1-Q3). Always refreshed: new quarters arrive through the year."""
+        return self._download(ITR_URL.format(year=year), True)
 
     def fca_zip(self, year: int, refresh: bool = False) -> Path | None:
         return self._download(FCA_URL.format(year=year), refresh)
@@ -308,6 +313,75 @@ def parse_tickers(fca_zip: Path) -> pd.DataFrame:
     return df.sort_values(["ended", "rank"]).drop_duplicates("cnpj")[["cnpj", "ticker", "segment"]]
 
 
+# ---------------------------------------------------------------- last twelve months (ITR)
+
+DURATION_FIELDS = ["revenue", "cogs", "gross_profit", "ebit", "interest_expense", "pretax_income", "income_tax",
+                   "net_income", "ocf", "capex", "debt_repaid", "debt_raised", "fin_outflows", "depreciation",
+                   "dividends_paid"]
+INSTANT_FIELDS = ["total_assets", "current_assets", "current_liabilities", "equity", "cash", "total_debt",
+                  "total_liabilities", "retained_earnings"]
+
+
+def read_itr_zip(path: Path) -> dict[str, tuple[str, pd.DataFrame, pd.DataFrame]]:
+    """Latest quarterly filing per company: cd_cvm -> (quarter end, year-to-date lines, same lines a year earlier).
+
+    Income statement and cash flow lines are kept for the year-to-date period only (the ITR also has the
+    three-month quarter); balance sheet lines are the quarter end (ULTIMO) and the prior year end (PENULTIMO)."""
+    frames = []
+    with zipfile.ZipFile(path) as zf:
+        for stmt in STATEMENTS:
+            for scope in ("con", "ind"):
+                df = _read_member(zf, rf"_{stmt}_{scope}_\d{{4}}\.csv$")
+                if df is not None and not df.empty:
+                    df["SCOPE"] = scope
+                    df["STMT"] = stmt
+                    frames.append(df)
+    if not frames:
+        return {}
+    lines = pd.concat(frames, ignore_index=True)
+    lines["ORD"] = lines["ORDEM_EXERC"].map(_norm)
+    lines["VERSAO"] = pd.to_numeric(lines["VERSAO"], errors="coerce")
+    latest_ref = lines.groupby("CD_CVM")["DT_REFER"].transform("max")
+    lines = lines[lines["DT_REFER"] == latest_ref]
+    lines = lines[lines["VERSAO"] == lines.groupby("CD_CVM")["VERSAO"].transform("max")]
+    has_con = lines[lines["SCOPE"] == "con"].groupby("CD_CVM").size()
+    lines = lines[(lines["SCOPE"] == "con") | ~lines["CD_CVM"].isin(has_con.index)].copy()
+    scale = lines["ESCALA_MOEDA"].map(_norm).map({"mil": 1000.0}).fillna(1.0)
+    lines["VALUE"] = pd.to_numeric(lines["VL_CONTA"], errors="coerce") * scale
+    lines["DESC"] = lines["DS_CONTA"].map(_norm)
+    if "DT_INI_EXERC" not in lines:
+        lines["DT_INI_EXERC"] = None
+    out = {}
+    for cd, sub in lines.groupby("CD_CVM"):
+        q_end = str(sub["DT_REFER"].iloc[0])
+        parts = []
+        for order in ("ultimo", "penultimo"):
+            o = sub[sub["ORD"] == order]
+            flow = o[o["DT_INI_EXERC"].notna() & (o["DT_INI_EXERC"].astype(str) != "")]
+            if not flow.empty:  # year to date = the longest period, i.e. the earliest start
+                flow = flow[flow["DT_INI_EXERC"] == flow.groupby("STMT")["DT_INI_EXERC"].transform("min")]
+            stock = o[o["DT_INI_EXERC"].isna() | (o["DT_INI_EXERC"].astype(str) == "")]
+            parts.append(pd.concat([flow, stock]))
+        out[str(cd).lstrip("0") or "0"] = (q_end, parts[0], parts[1])
+    return out
+
+
+def ltm_row(annual: dict, q_end: str, cur: pd.DataFrame, prior: pd.DataFrame) -> dict | None:
+    """Annual + year to date - prior year to date for flows; quarter-end balance sheet."""
+    a_end = str(annual.get("period_end", ""))
+    if a_end >= q_end or a_end[:4] != str(int(q_end[:4]) - 1):  # needs the annual report of the year before
+        return None
+    c, p = company_year(cur), company_year(prior[prior["STMT"].isin(["DRE", "DFC_MI", "DFC_MD"])])
+    row = {"period_end": q_end, "annual_end": str(annual.get("period_end")), "currency": "BRL"}
+    for f in DURATION_FIELDS:
+        a = annual.get(f)
+        ok = all(v is not None and not pd.isna(v) for v in (a, c.get(f), p.get(f)))
+        row[f] = float(a + c[f] - p[f]) if ok else None
+    for f in INSTANT_FIELDS:
+        row[f] = c.get(f)
+    return row
+
+
 # ---------------------------------------------------------------- ingestion
 
 def ingest(conn, client: CvmClient, first_year: int = FIRST_YEAR, last_year: int | None = None) -> int:
@@ -333,6 +407,15 @@ def ingest(conn, client: CvmClient, first_year: int = FIRST_YEAR, last_year: int
     tickers = (pd.concat(found, ignore_index=True).drop_duplicates("cnpj") if found
                else pd.DataFrame(columns=["cnpj", "ticker", "segment"]))
 
+    quarters: dict = {}
+    for year in (last_year - 1, last_year):  # the newer year wins
+        try:
+            itr = client.itr_zip(year)
+            if itr is not None:
+                quarters.update(read_itr_zip(itr))
+        except Exception as exc:
+            log.warning("CVM ITR %d: %s", year, exc)
+
     reg = register.set_index("cd_cvm")
     tick = tickers.set_index("cnpj")
     stored = 0
@@ -354,6 +437,13 @@ def ingest(conn, client: CvmClient, first_year: int = FIRST_YEAR, last_year: int
         )
         yearly = df.sort_values("period_end").drop_duplicates("fiscal_year", keep="last")
         db.replace_fundamentals(conn, cid, yearly)
+        ltm = None
+        if cd_cvm in quarters:
+            try:
+                ltm = ltm_row(yearly.iloc[-1].to_dict(), *quarters[cd_cvm])
+            except Exception as exc:
+                log.warning("CVM LTM %s: %s", ticker, exc)
+        db.replace_ltm(conn, cid, ltm)
         stored += 1
     conn.commit()
     return stored

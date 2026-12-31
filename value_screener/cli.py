@@ -39,6 +39,8 @@ def main(argv=None) -> None:
     mq.add_argument("file", type=Path)
     ds = sub.add_parser("debug-sec", help="list the XBRL tags a US filer reports, with their latest annual value")
     ds.add_argument("ciks", nargs="+", type=int)
+    cl = sub.add_parser("compare-ltm", help="rank with full-year figures and with last-twelve-months figures, and compare")
+    cl.add_argument("--out", type=Path, default=Path("output/ltm_compare"))
     sub.add_parser("all", help="ingest-sec, ingest-cvm, prices and rank in one go")
 
     args = p.parse_args(argv)
@@ -83,6 +85,10 @@ def main(argv=None) -> None:
     if args.cmd == "debug-cvm":
         from . import debug
         debug.dump(args.year, args.cd_cvm, Path("output/debug"))
+        return
+    if args.cmd == "compare-ltm":
+        from . import compare_ltm
+        print(compare_ltm.run(conn, args.out))
         return
     if args.cmd in ("rank", "all"):
         df = scoring.build_ranking(conn)

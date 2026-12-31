@@ -140,7 +140,7 @@ class SecClient:
         return df.drop_duplicates("cik").reset_index(drop=True)
 
     def companyfacts(self, cik: int) -> dict:
-        return self.get_json(FACTS_URL.format(cik=cik), f"facts_{cik}.json", max_age_days=80)
+        return self.get_json(FACTS_URL.format(cik=cik), f"facts_{cik}.json", max_age_days=14)  # fresh enough for new quarterly reports
 
     def sic(self, cik: int) -> int | None:
         sub = self.get_json(SUBMISSIONS_URL.format(cik=cik), f"sub_{cik}.json", max_age_days=180)
@@ -264,6 +264,135 @@ def parse_companyfacts(facts_json: dict) -> pd.DataFrame:
     return df.reset_index(drop=True)
 
 
+# ---------------------------------------------------------------- last twelve months
+
+def _all_points(facts: dict, tag: str, unit: str, duration: bool) -> dict:
+    """Facts of one tag from any form (10-K and 10-Q). Durations keyed (start, end), instants keyed end;
+    the latest filing wins."""
+    node = facts.get("us-gaap", {}).get(tag) or facts.get("ifrs-full", {}).get(tag)
+    if not node:
+        return {}
+    points: dict = {}
+    for f in node.get("units", {}).get(unit, []):
+        if duration != ("start" in f):
+            continue
+        key = (f["start"], f["end"]) if duration else f["end"]
+        filed = f.get("filed", "")
+        if key not in points or filed > points[key][0]:
+            points[key] = (filed, float(f["val"]))
+    return {k: v for k, (_, v) in points.items()}
+
+
+def _near(a: str, b: str, days: int = 7) -> bool:
+    return abs(_days(a, b)) <= days
+
+
+def _shift_year(d: str) -> str:
+    x = date.fromisoformat(d)
+    try:
+        return x.replace(year=x.year - 1).isoformat()
+    except ValueError:  # 29 February
+        return x.replace(year=x.year - 1, day=28).isoformat()
+
+
+def _ytd(points: dict, start_after: str, end: str) -> float | None:
+    """Value of the duration that starts just after `start_after` and ends at `end` (both within a week)."""
+    for (s, e), v in points.items():
+        if _near(e, end, 8) and 1 <= _days(start_after, s) <= 8:
+            return v
+    return None
+
+
+def _fy(points: dict, end: str) -> float | None:
+    for (s, e), v in points.items():
+        if e == end and 330 <= _days(s, e) <= 400:
+            return v
+    return None
+
+
+def parse_ltm(facts_json: dict, annual: pd.DataFrame) -> dict | None:
+    """Last twelve months = last annual + year-to-date - same period a year earlier, each from the same tag;
+    balance sheet items at the latest quarter end. None when no quarter is newer than the last annual report."""
+    if annual is None or annual.empty:
+        return None
+    facts = facts_json.get("facts", {})
+    ends = sorted(str(e) for e in annual["period_end"].dropna())
+    fy_end = ends[-1]
+    # 52/53-week years move the year end by a few days, so use the real previous year end when there is one.
+    prior_fy_end = ends[-2] if len(ends) > 1 and 350 <= _days(ends[-2], fy_end) <= 380 else _shift_year(fy_end)
+    cache: dict = {}
+
+    def pts(tag, unit, duration):
+        key = (tag, unit, duration)
+        if key not in cache:
+            cache[key] = _all_points(facts, tag, unit, duration)
+        return cache[key]
+
+    # Latest quarter end: a year-to-date duration of an anchor field that starts right after the fiscal year end.
+    q_end = None
+    for field in ("revenue", "net_income", "ocf"):
+        for tag in DURATION_TAGS[field]:
+            for (s, e) in pts(tag, "USD", True):
+                if 1 <= _days(fy_end, s) <= 8 and 80 <= _days(s, e) <= 300 and (q_end is None or e > q_end):
+                    q_end = e
+    if q_end is None:
+        return None
+    prior_q_end = _shift_year(q_end)
+
+    def dur(tags, unit="USD"):
+        for tag in tags:
+            p = pts(tag, unit, True)
+            fy, cur = _fy(p, fy_end), _ytd(p, fy_end, q_end)
+            prev = _ytd(p, prior_fy_end, prior_q_end)
+            if fy is not None and cur is not None and prev is not None:
+                return fy + cur - prev
+        return None
+
+    def inst(tags):
+        for tag in tags:
+            v = pts(tag, "USD", False).get(q_end)
+            if v is not None:
+                return v
+        return None
+
+    row: dict = {"period_end": q_end, "annual_end": fy_end, "currency": "USD"}
+    for field, tags in DURATION_TAGS.items():
+        if field not in ("shares_diluted", "eps_diluted"):
+            row[field] = dur(tags)
+    for field, tags in INSTANT_TAGS.items():
+        row[field] = inst(tags)
+    long_term = inst(DEBT_PARTS[0])
+    if long_term is None:
+        parts = [inst(t) for t in DEBT_SPLIT]
+        long_term = sum(p for p in parts if p is not None) if any(p is not None for p in parts) else None
+    short_term = inst(DEBT_PARTS[1])
+    row["total_debt"] = None if long_term is None and short_term is None else (long_term or 0.0) + (short_term or 0.0)
+
+    def sum_parts(groups):
+        vals = [dur(g) for g in groups]
+        vals = [abs(v) for v in vals if v is not None]
+        return sum(vals) if vals else None
+    row["debt_repaid"] = sum_parts(REPAYMENT_TAGS)
+    row["debt_raised"] = sum_parts(BORROWING_TAGS)
+    net_st = dur(NET_SHORT_TERM_TAG)
+    if net_st is not None:
+        key = "debt_raised" if net_st > 0 else "debt_repaid"
+        row[key] = (row[key] or 0.0) + abs(net_st)
+    other = sum_parts(OTHER_FIN_OUT_TAGS)
+    row["fin_outflows"] = (None if row["debt_repaid"] is None and other is None
+                           else (row["debt_repaid"] or 0.0) + (other or 0.0))
+    if row["gross_profit"] is None and row["revenue"] is not None and row["cogs"] is not None:
+        row["gross_profit"] = row["revenue"] - row["cogs"]
+    for pos in ("interest_expense", "capex", "dividends_paid"):
+        if row[pos] is not None:
+            row[pos] = abs(row[pos])
+    if row["ebit"] is None and row["pretax_income"] is not None:
+        row["ebit"] = row["pretax_income"] + (row["interest_expense"] or 0.0)
+    if row["total_liabilities"] is None and row["total_assets"] is not None and row["equity"] is not None:
+        row["total_liabilities"] = row["total_assets"] - row["equity"]
+    return row
+
+
 # ---------------------------------------------------------------- ingestion
 
 def ingest(conn, client: SecClient, limit: int | None = None, tickers: Iterable[str] | None = None,
@@ -299,6 +428,11 @@ def ingest(conn, client: SecClient, limit: int | None = None, tickers: Iterable[
         db.upsert_company(conn, company_id=cid, market="US", name=meta.name, ticker=meta.ticker,
                           sic=sic, is_financial=int(is_financial_sic(sic)))
         db.replace_fundamentals(conn, cid, df)
+        try:
+            db.replace_ltm(conn, cid, parse_ltm(facts_json, df))
+        except Exception as exc:  # the twelve-month figures are a bonus; never lose the company over them
+            log.warning("SEC LTM %s: %s", meta.ticker, exc)
+            db.replace_ltm(conn, cid, None)
         stored += 1
         if stored % 100 == 0:
             conn.commit()
